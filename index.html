@@ -1,0 +1,672 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>또박또박 성경 필사</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 기본은 다크 모드. 오른쪽 위 버튼으로 밝은 화면 전환 */
+  :root {
+    --bg: #15171b; --paper: #1e2126; --ink: #eceff4; --muted: #8b929c; --faint: #4a5059;
+    --line: #2e333a; --accent: #e0a96d; --accent-soft: #3a2f24; --on-accent: #1a1410;
+    --bad: #ff7b6b; --bad-bg: #4a2420; --comp: #b3a6ff; --ghost: #5e6570; --shadow: none;
+    color-scheme: dark;
+  }
+  :root[data-theme="light"] {
+    --bg: #f6f1e7; --paper: #fffdf8; --ink: #2b2620; --muted: #8a8174; --faint: #c9c0b1;
+    --line: #e6dccb; --accent: #8b5e34; --accent-soft: #f1e4d3; --on-accent: #fffdf8;
+    --bad: #c0392b; --bad-bg: #fbe3df; --comp: #6b5bb5; --ghost: #bdb3a3;
+    --shadow: 0 1px 2px rgba(60,40,20,.06), 0 8px 24px rgba(60,40,20,.06);
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.5; }
+  .wrap { max-width: 980px; margin: 0 auto; padding-block: 24px 48px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  h1 { font-family: 'Gowun Batang', serif; font-size: 28px; margin: 0; letter-spacing: -0.5px; }
+  h1 small { font-family: 'Noto Sans KR', sans-serif; font-size: 14px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+  .tools { display: flex; gap: 4px; align-items: center; color: var(--muted); font-size: 13px; }
+
+  button { font: inherit; cursor: pointer; border: 1px solid var(--line); background: var(--paper); color: var(--ink); padding: 6px 12px; border-radius: 8px; }
+  button:hover { border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  button.primary { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 500; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* ── 목차 + 전체 진행도 ── */
+  .toc { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .overall { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .overall .big { font-family: 'Gowun Batang', serif; font-size: 20px; font-weight: 700; white-space: nowrap; }
+  .overall .big small { font-family: 'Noto Sans KR', sans-serif; font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 4px; }
+  .overall .bar { flex: 1 1 240px; height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .overall .bar div { height: 100%; background: var(--accent); border-radius: 99px; min-width: 2px; }
+  .where { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: var(--accent-soft); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+  .where b { color: var(--accent); }
+  .where .sub { font-size: 12px; color: var(--muted); margin-left: 6px; }
+  .toc-toggle { margin-left: auto; font-size: 13px; }
+
+  .testament { margin-top: 16px; }
+  .testament h4 { margin: 0 0 8px; font-size: 13px; font-weight: 500; color: var(--muted); display: flex; justify-content: space-between; }
+  .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 6px; }
+  .book { text-align: left; padding: 6px 8px 7px; font-size: 13px; line-height: 1.3; border-radius: 8px; }
+  .book .nm { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book .ct { display: block; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .book .mini { height: 3px; background: var(--line); border-radius: 9px; margin-top: 4px; overflow: hidden; }
+  .book .mini div { height: 100%; background: var(--accent); }
+  .book.sel { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .book.full { background: var(--accent-soft); }
+  .book.here .nm::after { content: ' ✎'; color: var(--accent); }
+
+  .chapters { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .chapters h4 { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
+  .chapters h4 span { color: var(--muted); font-weight: 400; font-size: 12px; margin-left: 6px; }
+  .chap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 4px; }
+  .chap { padding: 5px 0; font-size: 12px; text-align: center; font-variant-numeric: tabular-nums; border-radius: 6px; }
+  .chap.done { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+  .chap.part { background: linear-gradient(to top, var(--accent-soft) var(--p, 50%), var(--paper) var(--p, 50%)); border-color: var(--accent); border-style: dashed; }
+  .chap.cur { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .legend { display: flex; gap: 14px; font-size: 11px; color: var(--muted); margin-top: 8px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; margin-right: 4px; border: 1px solid var(--accent); }
+
+  /* ── 통계 ── */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+  .stat { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; }
+  .stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  /* ── 필사 판 ── */
+  .board { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px 18px; box-shadow: var(--shadow); cursor: text; }
+  .board-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+  .board-head h2 { font-family: 'Gowun Batang', serif; font-size: 22px; margin: 0; }
+  .board-head .src { font-size: 12px; color: var(--muted); }
+  .focus-hint { display: none; color: var(--accent); }
+  .board:not(.focused) .focus-hint { display: inline; }
+
+  /* 장 전체를 흐리게 깔고, 친 글자가 그 위에 덧입혀짐 */
+  .text { position: relative; font-family: 'Gowun Batang', serif; font-size: var(--fs, 22px); line-height: 1.8;
+    max-height: 62vh; overflow-y: auto; padding: 0 4px 0 2.4em; }
+  .line { position: relative; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; padding: 1px 0; color: var(--ghost); }
+  .vn { position: absolute; left: -2.4em; width: 2em; text-align: right; font-size: .55em; line-height: 3.3; color: var(--muted); font-family: 'Noto Sans KR', sans-serif; user-select: none; }
+  .ch { position: relative; border-radius: 2px; }
+  .ch.ok { color: var(--ink); }
+  .ch.bad, .ch.comp { color: transparent; }
+  .ch.bad { background: var(--bad-bg); }
+  .ch .y { position: absolute; left: 0; top: 0; width: 100%; text-align: center; white-space: pre; }
+  .ch.bad .y { color: var(--bad); }
+  .ch.comp .y { color: var(--comp); }
+  .board.focused .ch.cursor { box-shadow: inset 2px 0 0 var(--accent); animation: blink 1s steps(1) infinite; }
+  .ch.extra { color: var(--bad); background: var(--bad-bg); text-decoration: line-through; }
+  @keyframes blink { 50% { box-shadow: none; } }
+  /* 실제 입력칸은 투명하게 지금 치는 줄 위에 겹쳐 둠 (한글 입력기 동작용) */
+  #typer { position: absolute; left: 0; top: 0; width: 100%; height: 1.8em; opacity: 0; border: 0; padding: 0;
+    font-size: var(--fs, 22px); caret-color: transparent; cursor: text; background: transparent; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .progress { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+  .progress div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .actions { display: flex; gap: 8px; margin: 12px 0 28px; flex-wrap: wrap; }
+  .actions .spacer { flex: 1; }
+
+  /* ── 오늘 친 장 ── */
+  .records h3 { font-family: 'Gowun Batang', serif; font-size: 18px; margin: 0 0 10px; }
+  .summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; }
+  td.num { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 14px; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+
+  dialog { border: 0; border-radius: 16px; padding: 28px; background: var(--paper); color: var(--ink); max-width: 420px; width: calc(100% - 32px); box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  dialog::backdrop { background: rgba(10,10,10,.5); }
+  dialog h3 { font-family: 'Gowun Batang', serif; margin: 0 0 4px; font-size: 22px; }
+  dialog .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+  dialog .big { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+  dialog .msg { font-size: 14px; margin-bottom: 16px; }
+
+  footer { margin-top: 32px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+
+  @media (max-width: 600px) {
+    .wrap { padding-block: 16px 40px; }
+    header { align-items: center; }
+    h1 { font-size: 22px; }
+    h1 small { display: none; }
+    .stats { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .stat { padding: 6px 8px; }
+    .stat b { font-size: 17px; }
+    .stat span { font-size: 10.5px; }
+    .board, .toc { padding: 14px; border-radius: 12px; }
+    .overall .big { font-size: 17px; }
+    .where { font-size: 14px; }
+    .where button { width: 100%; }
+    .books { grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 5px; }
+    .book { padding: 5px 6px 6px; font-size: 12px; }
+    .chap-grid { grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); }
+    .chap { padding: 7px 0; }
+    .text { max-height: 55vh; padding-left: 2em; }
+    .vn { left: -2em; width: 1.7em; }
+    .hint span:last-child { display: none; }
+    .actions button { flex: 1 1 auto; }
+    .actions .spacer { display: none; }
+    .summary { gap: 6px; }
+    th, td { padding: 7px 6px; font-size: 13px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .board.focused .ch.cursor { animation: none; }
+    .progress div { transition: none; }
+  }
+</style>
+<div class="wrap">
+  <header>
+    <h1>또박또박 성경 필사<small>한 자 한 자, 마음을 담아</small></h1>
+    <div class="tools">
+      <button id="themeBtn" aria-label="화면 밝기 전환"></button>
+      &nbsp;글자 크기
+      <button id="fsDown" aria-label="글자 작게">가-</button>
+      <button id="fsUp" aria-label="글자 크게">가+</button>
+    </div>
+  </header>
+
+  <!-- 목차 + 진행도 -->
+  <section class="toc" aria-label="성경 목차">
+    <div class="overall">
+      <span class="big" id="ovText"></span>
+      <div class="bar" role="progressbar" aria-label="전체 필사 진행도"><div id="ovBar"></div></div>
+      <button class="toc-toggle" id="tocToggle"></button>
+    </div>
+    <div class="where">
+      <span id="whereText"></span>
+      <button class="primary" id="resumeBtn">이어 쓰기 →</button>
+    </div>
+    <div id="tocBody">
+      <div class="testament"><h4><span>구약 39권</span><span id="otCount"></span></h4><div class="books" id="otBooks"></div></div>
+      <div class="testament"><h4><span>신약 27권</span><span id="ntCount"></span></h4><div class="books" id="ntBooks"></div></div>
+      <div class="chapters">
+        <h4 id="chapHead"></h4>
+        <div class="chap-grid" id="chapGrid"></div>
+        <div class="legend">
+          <span><i style="background:var(--accent)"></i>다 쓴 장</span>
+          <span><i style="border-style:dashed;background:var(--accent-soft)"></i>쓰다 만 장</span>
+          <span><i style="border:2px solid var(--ink)"></i>지금 펼친 장</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><b id="sCpm">0</b><span>타수 (분당)</span></div>
+    <div class="stat"><b id="sAcc">100%</b><span>정확도</span></div>
+    <div class="stat"><b id="sProg">0 / 0</b><span>이 장 진행 (절)</span></div>
+    <div class="stat"><b id="sTime">0:00</b><span>시간</span></div>
+  </div>
+
+  <main class="board" id="board">
+    <div class="board-head">
+      <h2 id="pTitle"></h2>
+      <span class="src"><span class="focus-hint">글 위를 클릭하면 쓸 수 있어요 · </span>성경전서 개역한글판 (대한성서공회)</span>
+    </div>
+    <div class="text" id="text">
+      <div id="lines"></div>
+      <input id="typer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="흐린 글자를 따라 입력하세요">
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="hint"><span>한 줄을 다 치면 <b>Enter</b> 또는 <b>Space</b>로 다음 줄. 쓴 곳까지 자동으로 기억해요.</span><span>잠시 쉰 시간은 기록에서 빠져요</span></div>
+  </main>
+
+  <div class="actions">
+    <button id="prevChap">← 이전 장</button>
+    <button id="restartBtn">이 장 처음부터</button>
+    <span class="spacer"></span>
+    <button id="nextBtn" class="primary">다음 장 →</button>
+  </div>
+
+  <section class="records">
+    <h3>오늘 쓴 장</h3>
+    <div class="summary">
+      <div class="stat"><b id="rToday">0</b><span>오늘 쓴 글자</span></div>
+      <div class="stat"><b id="rTodayCh">0</b><span>오늘 마친 장</span></div>
+      <div class="stat"><b id="rBest">0</b><span>최고 타수</span></div>
+    </div>
+    <div id="recTable"></div>
+  </section>
+
+  <footer>
+    성경 본문은 저작권 보호기간이 끝난 <b>성경전서 개역한글판 (대한성서공회)</b>을 고치지 않고 그대로 사용합니다.
+    쓴 곳과 기록은 이 컴퓨터의 브라우저 안에만 저장되며 다른 곳으로 전송되지 않습니다.
+  </footer>
+</div>
+
+<dialog id="result">
+  <h3>한 장을 마쳤어요!</h3>
+  <div class="sub" id="rTitle"></div>
+  <div class="big">
+    <div class="stat"><b id="rCpm">0</b><span>타수 (분당)</span></div>
+    <div class="stat"><b id="rAcc">0%</b><span>정확도</span></div>
+    <div class="stat"><b id="rTime">0:00</b><span>걸린 시간</span></div>
+    <div class="stat"><b id="rChars">0</b><span>글자 수</span></div>
+  </div>
+  <div class="msg" id="rMsg"></div>
+  <div class="actions" style="margin:0">
+    <button id="rClose">닫기</button>
+    <span class="spacer"></span>
+    <button id="rNext" class="primary">다음 장 →</button>
+  </div>
+</dialog>
+
+<script>
+function app(BIBLE) {
+  const OT = 39; // 구약 권 수
+  const TOTAL = BIBLE.reduce((s, b) => s + b.c.length, 0);
+  const IDLE_MS = 8000; // 이보다 오래 멈추면 쉬는 시간으로 보고 기록에서 뺌
+
+  const $ = (s) => document.querySelector(s);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  };
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const keyOf = (b, c) => `${b}:${c}`;
+  const pad2 = (n) => String(n).padStart(2, '0');
+
+  // ── 텍스트 정리 / 줄 나누기 ──
+  function normalize(t) {
+    return t.replace(/[‘’]/g, "'").replace(/[“”「」『』]/g, '"').replace(/[—–]/g, '-').replace(/…/g, '...').replace(/\s+/g, ' ').trim();
+  }
+  function splitLong(text, max = 46) {
+    const out = [];
+    let l = normalize(text);
+    while (l.length > max) {
+      let cut = l.lastIndexOf(' ', max);
+      if (cut < max * 0.5) cut = max;
+      out.push(l.slice(0, cut).trim());
+      l = l.slice(cut).trim();
+    }
+    if (l) out.push(l);
+    return out;
+  }
+  // 한 장을 줄로: 절마다 한 줄(긴 절은 나눔), 각 줄이 몇 절인지도 함께
+  function chapterLines(b, c) {
+    const L = [], V = [], first = [];
+    BIBLE[b].c[c].forEach((v, i) => splitLong(v).forEach((l, j) => { L.push(l); V.push(i + 1); first.push(j === 0); }));
+    return { L, V, first };
+  }
+
+  // ── 한글 타수 계산 (두벌식 기준 키 입력 수) ──
+  const COMPOUND_JUNG = new Set([9, 10, 11, 14, 15, 16, 19]);
+  const COMPOUND_JONG = new Set([3, 5, 6, 9, 10, 11, 12, 13, 14, 15, 18]);
+  function strokes(ch) {
+    const c = ch.charCodeAt(0);
+    if (c >= 0xac00 && c <= 0xd7a3) {
+      const s = c - 0xac00, jung = Math.floor((s % 588) / 28), jong = s % 28;
+      return 1 + (COMPOUND_JUNG.has(jung) ? 2 : 1) + (jong ? (COMPOUND_JONG.has(jong) ? 2 : 1) : 0);
+    }
+    return 1;
+  }
+  function score(target, typed, excludeLast) {
+    const n = excludeLast ? typed.length - 1 : typed.length;
+    let keys = 0, correct = 0;
+    for (let i = 0; i < n && i < target.length; i++) {
+      if (typed[i] === target[i]) { correct++; keys += strokes(target[i]); }
+    }
+    return { keys, correct, judged: Math.max(0, n) };
+  }
+
+  // ── 저장되는 상태 ──
+  let bpos = store.get('tt.bible', { b: 0, c: 0 });          // 지금 펼친 장
+  let bibleDone = new Set(store.get('tt.bibleDone', []));     // 다 쓴 장
+  let partial = store.get('tt.partial', {});                  // 쓰다 만 장: { 'b:c': [친 줄들] }
+  let last = store.get('tt.last', null);                      // 마지막으로 쓴 곳 { b, c, v, done, t }
+  let tocOpen = store.get('tt.tocOpen', window.innerWidth >= 600); // 휴대폰에서는 접어 둔 채 시작
+  let fs = store.get('tt.fs', window.innerWidth < 600 ? 18 : 22);
+  if (!BIBLE[bpos.b] || !BIBLE[bpos.b].c[bpos.c]) bpos = { b: 0, c: 0 };
+  let tocBook = bpos.b;
+
+  // ── 연습 상태 ──
+  let lines = [], verseOf = [], firstOf = [], idx = 0, done = [];
+  let composing = false, pendingEnter = false;
+  let acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
+  let active = 0, lastInput = 0, started = false, finished = false;
+
+  const typer = $('#typer');
+  document.documentElement.style.setProperty('--fs', fs + 'px');
+
+  // ── 목차 ──
+  function doneIn(b) { return BIBLE[b].c.reduce((n, _, c) => n + (bibleDone.has(keyOf(b, c)) ? 1 : 0), 0); }
+  function bookBtn(b) {
+    const bk = BIBLE[b], n = doneIn(b), total = bk.c.length;
+    const cls = ['book', b === tocBook ? 'sel' : '', n === total ? 'full' : '', b === bpos.b ? 'here' : ''].join(' ');
+    return `<button class="${cls}" data-book="${b}" title="${bk.n}"><span class="nm">${bk.n}</span>` +
+      `<span class="ct">${n} / ${total}장</span><div class="mini"><div style="width:${n / total * 100}%"></div></div></button>`;
+  }
+  function verseText(b, c, v) { return `${BIBLE[b].n} ${c + 1}장 ${v}절`; }
+  function whereInfo() {
+    if (!last || !BIBLE[last.b]) return { text: '아직 쓴 곳이 없어요. <b>창세기 1장</b>부터 시작해 보세요.', go: { b: 0, c: 0 } };
+    const d = new Date(last.t);
+    const when = new Date().toDateString() === d.toDateString() ? `오늘 ${pad2(d.getHours())}:${pad2(d.getMinutes())}` : `${d.getMonth() + 1}월 ${d.getDate()}일`;
+    if (last.done) {
+      let b = last.b, c = last.c + 1;
+      if (c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
+      return { text: `마지막으로 <b>${BIBLE[last.b].n} ${last.c + 1}장</b>을 끝까지 썼어요.<span class="sub">${when}</span>`, go: { b, c }, label: `${BIBLE[b].n} ${c + 1}장 쓰기 →` };
+    }
+    return { text: `<b>${verseText(last.b, last.c, last.v)}</b>까지 썼어요.<span class="sub">${when}</span>`, go: { b: last.b, c: last.c }, label: '이어 쓰기 →' };
+  }
+  function renderToc() {
+    const n = bibleDone.size;
+    $('#ovText').innerHTML = `${n.toLocaleString()}장<small>/ ${TOTAL.toLocaleString()}장 · ${(n / TOTAL * 100).toFixed(1)}%</small>`;
+    $('#ovBar').style.width = (n / TOTAL * 100) + '%';
+    const w = whereInfo();
+    $('#whereText').innerHTML = w.text;
+    $('#resumeBtn').textContent = w.label || '시작하기 →';
+    $('#resumeBtn').dataset.go = JSON.stringify(w.go);
+    $('#resumeBtn').hidden = w.go.b === bpos.b && w.go.c === bpos.c && !finished;
+
+    $('#tocBody').hidden = !tocOpen;
+    $('#tocToggle').textContent = tocOpen ? '목차 접기 ▲' : '목차 펼치기 ▼';
+    if (!tocOpen) return;
+    const range = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
+    const sum = (bs) => bs.reduce((s, b) => s + doneIn(b), 0);
+    const tot = (bs) => bs.reduce((s, b) => s + BIBLE[b].c.length, 0);
+    const ot = range(0, OT), nt = range(OT, BIBLE.length);
+    $('#otBooks').innerHTML = ot.map(bookBtn).join('');
+    $('#ntBooks').innerHTML = nt.map(bookBtn).join('');
+    $('#otCount').textContent = `${sum(ot)} / ${tot(ot)}장`;
+    $('#ntCount').textContent = `${sum(nt)} / ${tot(nt)}장`;
+
+    const bk = BIBLE[tocBook];
+    $('#chapHead').innerHTML = `${bk.n}<span>${doneIn(tocBook)} / ${bk.c.length}장 · 장을 누르면 펼쳐져요</span>`;
+    $('#chapGrid').innerHTML = bk.c.map((vs, c) => {
+      const k = keyOf(tocBook, c);
+      let cls = 'chap', style = '', title = `${bk.n} ${c + 1}장`;
+      if (bibleDone.has(k)) { cls += ' done'; title += ' · 다 씀'; }
+      else if (partial[k] && partial[k].length) {
+        const total = chapterLines(tocBook, c).L.length;
+        cls += ' part'; style = ` style="--p:${Math.round(partial[k].length / total * 100)}%"`;
+        title += ` · ${partial[k].length}/${total}줄 씀`;
+      }
+      if (tocBook === bpos.b && c === bpos.c) cls += ' cur';
+      return `<button class="${cls}"${style} data-chap="${c}" title="${title}">${c + 1}</button>`;
+    }).join('');
+  }
+
+  // ── 장 펼치기 ──
+  function openChapter(b, c) {
+    bpos = { b, c }; tocBook = b;
+    store.set('tt.bible', bpos);
+    ({ L: lines, V: verseOf, first: firstOf } = chapterLines(b, c));
+    const saved = partial[keyOf(b, c)] || [];
+    done = saved.slice(0, lines.length - 1).map((typed, i) => ({ target: lines[i], typed }));
+    idx = done.length;
+    acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
+    active = 0; lastInput = 0; started = false; finished = false;
+    typer.value = ''; composing = false; pendingEnter = false;
+    $('#pTitle').textContent = `${BIBLE[b].n} ${c + 1}장`;
+    $('#prevChap').disabled = b === 0 && c === 0;
+    renderToc(); renderBoard(); renderStats();
+    typer.focus({ preventScroll: true });
+  }
+  function moveChapter(d) {
+    let { b, c } = bpos;
+    c += d;
+    if (c < 0) { if (b === 0) return; b--; c = BIBLE[b].c.length - 1; }
+    if (c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
+    openChapter(b, c);
+  }
+
+  // ── 필사 판 그리기 ──
+  function lineHtml(target, typed, current) {
+    let h = '';
+    for (let i = 0; i < target.length; i++) {
+      let cls = 'ch', over = '';
+      if (i < typed.length) {
+        if (current && composing && i === typed.length - 1) cls += ' comp';
+        else cls += typed[i] === target[i] ? ' ok' : ' bad';
+        if (!cls.endsWith(' ok')) over = `<span class="y">${esc(typed[i])}</span>`;
+      }
+      if (current && i === (composing ? typed.length - 1 : typed.length)) cls += ' cursor';
+      h += `<span class="${cls}">${esc(target[i])}${over}</span>`;
+    }
+    if (typed.length > target.length) h += `<span class="ch extra">${esc(typed.slice(target.length))}</span>`;
+    if (current && typed.length >= target.length && !composing) h += '<span class="ch cursor"> </span>';
+    return h;
+  }
+  function renderBoard() {
+    $('#lines').innerHTML = lines.map((t, i) => {
+      const vn = firstOf[i] ? `<span class="vn">${verseOf[i]}</span>` : '';
+      if (i < done.length) return `<div class="line">${vn}${lineHtml(t, done[i].typed, false)}</div>`;
+      if (i === idx && !finished) return `<div class="line" id="current">${vn}${lineHtml(t, typer.value, true)}</div>`;
+      return `<div class="line">${vn}${esc(t)}</div>`;
+    }).join('');
+    const cur = $('#current');
+    if (cur) {
+      typer.style.top = cur.offsetTop + 'px';
+      typer.style.height = cur.offsetHeight + 'px';
+      const box = $('#text');
+      if (cur.offsetTop < box.scrollTop || cur.offsetTop + cur.offsetHeight > box.scrollTop + box.clientHeight) {
+        box.scrollTop = cur.offsetTop - box.clientHeight / 3;
+      }
+    }
+    $('#bar').style.width = lines.length ? (idx / lines.length * 100) + '%' : '0';
+  }
+
+  // ── 통계 ──
+  function elapsedMs() {
+    if (!started) return 0;
+    const gap = Date.now() - lastInput;
+    return active + (!finished && gap < IDLE_MS ? gap : 0);
+  }
+  function fmtTime(ms) { const s = Math.round(ms / 1000); return Math.floor(s / 60) + ':' + pad2(s % 60); }
+  function renderStats() {
+    const cur = finished ? { keys: 0, correct: 0, judged: 0 } : score(lines[idx] ?? '', typer.value, composing);
+    const keys = acc.keys + cur.keys, correct = acc.correct + cur.correct, judged = acc.judged + cur.judged;
+    const ms = elapsedMs();
+    $('#sCpm').textContent = ms > 1500 ? Math.round(keys / (ms / 60000)) : 0;
+    $('#sAcc').textContent = (judged ? Math.round(correct / judged * 100) : 100) + '%';
+    const totalV = verseOf[verseOf.length - 1] || 0;
+    const doneV = idx >= lines.length ? totalV : (idx > 0 ? (verseOf[idx] !== verseOf[idx - 1] ? verseOf[idx - 1] : verseOf[idx] - 1) : 0);
+    $('#sProg').textContent = `${doneV} / ${totalV}`;
+    $('#sTime').textContent = fmtTime(ms);
+  }
+  setInterval(() => { if (started && !finished) renderStats(); }, 500);
+  function touch() {
+    const now = Date.now();
+    if (!started) { started = true; lastInput = now; return; }
+    const gap = now - lastInput;
+    if (gap < IDLE_MS) active += gap;
+    lastInput = now;
+  }
+
+  // ── 줄 넘기기 ──
+  function commitLine() {
+    if (finished || !lines.length) return;
+    const target = lines[idx];
+    const typed = typer.value.replace(/\s+$/, '');
+    if (!typed) return;
+    const s = score(target, typed, false);
+    acc.keys += s.keys; acc.correct += s.correct;
+    acc.judged += Math.max(typed.length, target.length);
+    acc.chars += target.length;
+    done.push({ target, typed });
+    idx++;
+    typer.value = '';
+    const k = keyOf(bpos.b, bpos.c);
+    last = { b: bpos.b, c: bpos.c, v: verseOf[idx - 1], done: idx >= lines.length, t: Date.now() };
+    store.set('tt.last', last);
+    if (idx >= lines.length) {
+      delete partial[k];
+      store.set('tt.partial', partial);
+      finish();
+    } else {
+      partial[k] = done.map((d) => d.typed);
+      store.set('tt.partial', partial);
+      renderBoard(); renderStats(); renderToc();
+    }
+  }
+  function update() {
+    if (finished) return;
+    if (!composing && /^\s/.test(typer.value)) typer.value = typer.value.replace(/^\s+/, '');
+    const target = lines[idx];
+    const v = typer.value;
+    if (!composing) {
+      if (v === target) return commitLine();
+      if (v.length > target.length && /\s$/.test(v)) return commitLine();
+    }
+    renderBoard(); renderStats();
+  }
+  typer.addEventListener('compositionstart', () => { composing = true; });
+  typer.addEventListener('compositionend', () => {
+    composing = false;
+    update();
+    if (pendingEnter) { pendingEnter = false; commitLine(); }
+  });
+  typer.addEventListener('input', (e) => {
+    if (finished) return;
+    touch();
+    composing = !!e.isComposing;
+    update();
+  });
+  typer.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (e.isComposing || e.keyCode === 229) { pendingEnter = true; setTimeout(() => { pendingEnter = false; }, 400); return; }
+      commitLine();
+    }
+  });
+  $('#board').addEventListener('click', () => typer.focus());
+  typer.addEventListener('focus', () => $('#board').classList.add('focused'));
+  typer.addEventListener('blur', () => $('#board').classList.remove('focused'));
+
+  // ── 한 장 완료 ──
+  function finish() {
+    finished = true;
+    const title = `${BIBLE[bpos.b].n} ${bpos.c + 1}장`;
+    bibleDone.add(keyOf(bpos.b, bpos.c));
+    store.set('tt.bibleDone', [...bibleDone]);
+    renderBoard(); renderToc();
+    $('#bar').style.width = '100%';
+    const ms = Math.max(active, 1000);
+    const cpm = Math.round(acc.keys / (ms / 60000));
+    const accuracy = acc.judged ? Math.round(acc.correct / acc.judged * 100) : 100;
+    renderStats();
+    $('#sCpm').textContent = cpm;
+    $('#sTime').textContent = fmtTime(ms);
+
+    const recs = store.get('tt.records', []);
+    const prevBest = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
+    recs.unshift({ t: Date.now(), title, cpm, acc: accuracy, ms, chars: acc.chars });
+    store.set('tt.records', recs.slice(0, 500));
+
+    $('#rTitle').textContent = `${title} · 전체 ${bibleDone.size.toLocaleString()} / ${TOTAL.toLocaleString()}장`;
+    $('#rCpm').textContent = cpm;
+    $('#rAcc').textContent = accuracy + '%';
+    $('#rTime').textContent = fmtTime(ms);
+    $('#rChars').textContent = acc.chars.toLocaleString();
+    let msg;
+    if (cpm > prevBest && prevBest > 0) msg = `🎉 최고 타수 경신! (이전 ${prevBest}타)`;
+    else if (accuracy === 100) msg = '한 글자도 틀리지 않았어요. 정말 또박또박!';
+    else if (accuracy >= 95) msg = '아주 정확하게 쓰셨어요.';
+    else msg = '속도보다 정확도를 먼저 챙기면 타수는 저절로 올라가요.';
+    $('#rMsg').textContent = msg;
+    renderRecords();
+    $('#result').showModal();
+  }
+
+  // ── 오늘 쓴 장 ──
+  function renderRecords() {
+    const recs = store.get('tt.records', []);
+    const today = new Date().toDateString();
+    const todays = recs.filter((r) => new Date(r.t).toDateString() === today);
+    $('#rToday').textContent = todays.reduce((s, r) => s + r.chars, 0).toLocaleString();
+    $('#rTodayCh').textContent = todays.length;
+    $('#rBest').textContent = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
+    if (!todays.length) { $('#recTable').innerHTML = '<div class="empty">오늘은 아직 끝까지 쓴 장이 없어요. 한 장을 마치면 여기에 쌓여요.</div>'; return; }
+    $('#recTable').innerHTML = `<table><thead><tr><th>시각</th><th>장</th><th>타수</th><th>정확도</th><th>걸린 시간</th></tr></thead><tbody>${
+      todays.map((r) => {
+        const d = new Date(r.t);
+        return `<tr><td class="num">${pad2(d.getHours())}:${pad2(d.getMinutes())}</td><td>${esc(r.title)}</td><td class="num">${r.cpm}</td><td class="num">${r.acc}%</td><td class="num">${fmtTime(r.ms)}</td></tr>`;
+      }).join('')}</tbody></table>`;
+  }
+
+  // ── 이벤트 ──
+  $('#otBooks').parentElement.parentElement.addEventListener('click', (e) => {
+    const bb = e.target.closest('button[data-book]');
+    if (bb) { tocBook = +bb.dataset.book; renderToc(); return; }
+    const cb = e.target.closest('button[data-chap]');
+    if (cb) { openChapter(tocBook, +cb.dataset.chap); $('#board').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  $('#tocToggle').addEventListener('click', () => { tocOpen = !tocOpen; store.set('tt.tocOpen', tocOpen); renderToc(); });
+  $('#resumeBtn').addEventListener('click', (e) => {
+    const go = JSON.parse(e.currentTarget.dataset.go);
+    openChapter(go.b, go.c);
+    $('#board').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  $('#prevChap').addEventListener('click', () => moveChapter(-1));
+  $('#nextBtn').addEventListener('click', () => moveChapter(1));
+  // 쓴 내용이 있으면 한 번 더 눌러야 지워짐 (팝업 대신 버튼에서 확인)
+  let restartArmed = null;
+  $('#restartBtn').addEventListener('click', (e) => {
+    const btn = e.currentTarget;
+    if (done.length && !restartArmed) {
+      btn.textContent = '쓴 부분이 지워져요. 한 번 더 누르면 처음부터';
+      restartArmed = setTimeout(() => { restartArmed = null; btn.textContent = '이 장 처음부터'; }, 4000);
+      return;
+    }
+    clearTimeout(restartArmed); restartArmed = null; btn.textContent = '이 장 처음부터';
+    delete partial[keyOf(bpos.b, bpos.c)]; store.set('tt.partial', partial);
+    openChapter(bpos.b, bpos.c);
+  });
+  $('#rClose').addEventListener('click', () => $('#result').close());
+  $('#rNext').addEventListener('click', () => { $('#result').close(); moveChapter(1); });
+
+  const curTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
+  const themeLabel = () => { $('#themeBtn').textContent = curTheme() === 'dark' ? '☀ 밝게' : '☾ 어둡게'; };
+  themeLabel();
+  $('#themeBtn').addEventListener('click', () => {
+    const t = curTheme() === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t; store.set('tt.theme', t); themeLabel();
+  });
+  function setFs(v) {
+    fs = Math.min(36, Math.max(16, v)); store.set('tt.fs', fs);
+    document.documentElement.style.setProperty('--fs', fs + 'px');
+    renderBoard();
+  }
+  $('#fsDown').addEventListener('click', () => setFs(fs - 2));
+  $('#fsUp').addEventListener('click', () => setFs(fs + 2));
+
+  openChapter(bpos.b, bpos.c);
+  renderRecords();
+}
+
+// ── 성경 본문 불러오기 (게시된 페이지: bible.json / 내 컴퓨터에서 바로 열 때: bible.js) ──
+(async () => {
+  const say = (msg) => { document.getElementById('pTitle').textContent = msg; document.getElementById('ovText').textContent = msg; };
+  say('성경 본문을 불러오는 중…');
+  let data = null;
+  try {
+    const res = await fetch('bible.json');
+    if (!res.ok || !res.body) throw new Error('no json');
+    const reader = res.body.getReader();
+    const chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      say(`성경 본문을 불러오는 중… ${(got / 1048576).toFixed(1)} / 4.3MB`);
+    }
+    data = JSON.parse(await new Blob(chunks).text());
+  } catch {
+    data = await new Promise((ok) => {
+      const s = document.createElement('script');
+      s.src = 'bible.js';
+      s.onload = () => ok(window.BIBLE);
+      s.onerror = () => ok(null);
+      document.body.appendChild(s);
+    });
+  }
+  if (!data || !data.length) { say('성경 본문을 불러오지 못했어요. 페이지를 새로고침해 주세요.'); return; }
+  app(data);
+})();
+</script>

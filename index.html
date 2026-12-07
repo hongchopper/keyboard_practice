@@ -93,6 +93,8 @@
   .board { margin-top: 56px; cursor: text; }
   .board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 28px; }
   .board-head h2 { font-family: var(--serif); font-size: 36px; line-height: 1.25; letter-spacing: -.5px; margin: 0; }
+  .head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
+  #verSel { font: inherit; font-size: 13px; height: 34px; padding: 0 8px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
   .stats { display: flex; gap: 22px; }
   .stats .stat { display: flex; flex-direction: column; align-items: flex-end; }
   .stat b { font-size: 17px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -274,7 +276,8 @@
 
   <main class="board" id="board">
     <div class="board-head">
-      <h2 id="pTitle"></h2>
+      <div class="head"><h2 id="pTitle"></h2>
+        <select id="verSel" aria-label="번역본"><option value="krv">개역한글</option><option value="web">English (WEB)</option></select></div>
       <div class="stats">
         <div class="stat left" id="sLeftBox" hidden><b id="sLeft" role="timer"></b><span>남은 시간</span></div>
         <div class="stat" id="sCpmBox"><b id="sCpm">0</b><span>타수</span></div>
@@ -397,6 +400,13 @@ function app(BIBLE) {
   };
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const keyOf = (b, c) => `${b}:${c}`;
+  // 번역본: 장 구성은 같고 본문만 다름. 쓴 기록은 번역본마다 따로 (영어는 열쇠 앞에 'web:')
+  const TEXT = { krv: BIBLE };
+  const VER_NAME = { krv: '개역한글', web: 'WEB' };
+  let ver = 'krv';
+  const saveKey = (b, c) => (ver === 'krv' ? '' : ver + ':') + keyOf(b, c);
+  const chapName = (b, c, v = ver) => (v === 'krv' || !TEXT[v] ? `${BIBLE[b].n} ${c + 1}장` : `${TEXT[v][b].n} ${c + 1}`);
+  const countDone = () => [...bibleDone].filter((k) => k.startsWith('web:') === (ver === 'web')).length;
   const pad2 = (n) => String(n).padStart(2, '0');
 
   // ── 텍스트 정리 / 줄 나누기 ──
@@ -418,7 +428,7 @@ function app(BIBLE) {
   // 한 장을 줄로: 절마다 한 줄(긴 절은 나눔), 각 줄이 몇 절인지도 함께
   function chapterLines(b, c) {
     const L = [], V = [], first = [];
-    BIBLE[b].c[c].forEach((v, i) => splitLong(v).forEach((l, j) => { L.push(l); V.push(i + 1); first.push(j === 0); }));
+    TEXT[ver][b].c[c].forEach((v, i) => splitLong(v, ver === 'krv' ? 46 : 80).forEach((l, j) => { L.push(l); V.push(i + 1); first.push(j === 0); }));
     return { L, V, first };
   }
 
@@ -469,11 +479,11 @@ function app(BIBLE) {
   document.documentElement.style.setProperty('--fs', fs + 'px');
 
   // ── 목차 ──
-  function doneIn(b) { return BIBLE[b].c.reduce((n, _, c) => n + (bibleDone.has(keyOf(b, c)) ? 1 : 0), 0); }
+  function doneIn(b) { return BIBLE[b].c.reduce((n, _, c) => n + (bibleDone.has(saveKey(b, c)) ? 1 : 0), 0); }
   function chapGrid(b) {
     const bk = BIBLE[b];
     return '<div class="chap-grid">' + bk.c.map((_, c) => {
-      const k = keyOf(b, c);
+      const k = saveKey(b, c);
       let cls = 'chap', style = '', title = `${bk.n} ${c + 1}장`;
       if (bibleDone.has(k)) { cls += ' done'; title += ' · 다 씀'; }
       else if (partial[k] && partial[k].length) {
@@ -495,17 +505,17 @@ function app(BIBLE) {
   function verseText(b, c, v) { return `${BIBLE[b].n} ${c + 1}장 ${v}절`; }
   function whereInfo() {
     if (!last || !BIBLE[last.b]) return null; // 아직 쓴 곳이 없으면 아무것도 보여 주지 않음
-    const d = new Date(last.t);
+    const d = new Date(last.t), lv = last.ver || 'krv', tag = lv === ver ? '' : ` (${VER_NAME[lv]})`;
     const when = new Date().toDateString() === d.toDateString() ? `오늘 ${pad2(d.getHours())}:${pad2(d.getMinutes())}` : `${d.getMonth() + 1}월 ${d.getDate()}일`;
     if (last.done) {
       let b = last.b, c = last.c + 1;
       if (c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
-      return { text: `마지막으로 <b>${BIBLE[last.b].n} ${last.c + 1}장</b>을 끝까지 썼어요.<span class="sub">${when}</span>`, go: { b, c }, label: `${BIBLE[b].n} ${c + 1}장 쓰기 →` };
+      return { text: `마지막으로 <b>${BIBLE[last.b].n} ${last.c + 1}장${tag}</b>을 끝까지 썼어요.<span class="sub">${when}</span>`, go: { b, c, ver: lv }, label: `${BIBLE[b].n} ${c + 1}장 쓰기 →` };
     }
-    return { text: `<b>${verseText(last.b, last.c, last.v)}</b>까지 썼어요.<span class="sub">${when}</span>`, go: { b: last.b, c: last.c }, label: '이어 쓰기 →' };
+    return { text: `<b>${verseText(last.b, last.c, last.v)}${tag}</b>까지 썼어요.<span class="sub">${when}</span>`, go: { b: last.b, c: last.c, ver: lv }, label: '이어 쓰기 →' };
   }
   function renderToc() {
-    const n = bibleDone.size;
+    const n = countDone();
     $('#ovText').innerHTML = `${n.toLocaleString()}장<small>/ ${TOTAL.toLocaleString()}장 · ${(n / TOTAL * 100).toFixed(1)}%</small>`;
     $('#ovBar').style.width = (n / TOTAL * 100) + '%';
     const w = whereInfo();
@@ -514,7 +524,7 @@ function app(BIBLE) {
       $('#whereText').innerHTML = w.text;
       $('#resumeBtn').textContent = w.label;
       $('#resumeBtn').dataset.go = JSON.stringify(w.go);
-      $('#resumeBtn').hidden = w.go.b === bpos.b && w.go.c === bpos.c && !finished;
+      $('#resumeBtn').hidden = w.go.b === bpos.b && w.go.c === bpos.c && w.go.ver === ver && !finished;
     }
 
     const range = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
@@ -552,13 +562,13 @@ function app(BIBLE) {
     bpos = { b, c }; tocBook = b; tocNT = b >= OT;
     store.set('tt.bible', bpos);
     ({ L: lines, V: verseOf, first: firstOf } = chapterLines(b, c));
-    const saved = (!timed && partial[keyOf(b, c)]) || [];
+    const saved = (!timed && partial[saveKey(b, c)]) || [];
     done = saved.slice(0, lines.length - 1).map((typed, i) => ({ target: lines[i], typed }));
     idx = done.length;
     acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
     active = 0; lastInput = 0; started = false; finished = false;
     typer.value = ''; composing = false; pendingEnter = false;
-    $('#pTitle').textContent = `${BIBLE[b].n} ${c + 1}장`;
+    $('#pTitle').textContent = chapName(b, c);
     $('#prevChap').disabled = b === 0 && c === 0;
     renderToc(); revealBook(); renderBoard(); renderStats();
     typer.focus({ preventScroll: true });
@@ -675,10 +685,10 @@ function app(BIBLE) {
     done.push({ target, typed });
     idx++;
     typer.value = '';
-    const k = keyOf(bpos.b, bpos.c);
+    const k = saveKey(bpos.b, bpos.c);
     const full = idx >= lines.length, v = verseOf[idx - 1];
     if (!timed || full) {
-      last = { b: bpos.b, c: bpos.c, v, done: full, t: Date.now() };
+      last = { b: bpos.b, c: bpos.c, v, done: full, t: Date.now(), ver };
       store.set('tt.last', last);
       markTyped(bpos.b, bpos.c, full || verseOf[idx] !== v ? v : v - 1, full);
     }
@@ -697,6 +707,7 @@ function app(BIBLE) {
   }
   function update() {
     if (finished) return;
+    if (!composing && /[‘’“”—–]/.test(typer.value)) typer.value = typer.value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, '-'); // 휴대폰이 바꿔 넣는 둥근 따옴표
     if (!composing && /^\s/.test(typer.value)) typer.value = typer.value.replace(/^\s+/, '');
     const target = lines[idx];
     const v = typer.value;
@@ -732,8 +743,8 @@ function app(BIBLE) {
   // ── 한 장 완료 ──
   function finish() {
     finished = true;
-    const title = `${BIBLE[bpos.b].n} ${bpos.c + 1}장`;
-    bibleDone.add(keyOf(bpos.b, bpos.c));
+    const title = chapName(bpos.b, bpos.c);
+    bibleDone.add(saveKey(bpos.b, bpos.c));
     store.set('tt.bibleDone', [...bibleDone]);
     renderBoard(); renderToc();
     $('#bar').style.width = '100%';
@@ -749,7 +760,7 @@ function app(BIBLE) {
     store.set('tt.records', recs.slice(0, 500));
     changed(500);
 
-    $('#rTitle').textContent = `${title} · 전체 ${bibleDone.size.toLocaleString()} / ${TOTAL.toLocaleString()}장`;
+    $('#rTitle').textContent = `${title} · 전체 ${countDone().toLocaleString()} / ${TOTAL.toLocaleString()}장`;
     $('#rCpm').textContent = cpm;
     $('#rAcc').textContent = accuracy + '%';
     $('#rChars').textContent = acc.chars.toLocaleString();
@@ -779,7 +790,7 @@ function app(BIBLE) {
     showLeft(left);
     if (left <= 0) timeUp();
   }
-  const bestKey = (b, c, min) => `${b}:${c}:${min}`;
+  const bestKey = (b, c, min) => `${saveKey(b, c)}:${min}`;
   // 끝까지 쓴 기록은 남은 시간, 못 쓴 기록은 맞게 쓴 글자 수로 비교. 이전 기록을 넘으면 true
   function saveBest(left, chars) {
     const all = store.get('tt.timed', {}), k = bestKey(bpos.b, bpos.c, timed.min), old = all[k];
@@ -794,7 +805,7 @@ function app(BIBLE) {
     typer.blur(); showLeft(0);
     $('#quitBtn').hidden = true;
     $('#rHead').textContent = '시간이 다 됐어요';
-    $('#rTitle').textContent = `${BIBLE[bpos.b].n} ${bpos.c + 1}장 · ${timed.min}분 도전`;
+    $('#rTitle').textContent = `${chapName(bpos.b, bpos.c)} · ${timed.min}분 도전`;
     $('#rCpm').textContent = Math.round(keys / (Math.max(active, 1000) / 60000));
     $('#rAcc').textContent = (judged ? Math.round(correct / judged * 100) : 100) + '%';
     $('#rChars').textContent = correct.toLocaleString();
@@ -1055,7 +1066,7 @@ function app(BIBLE) {
     const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, records: m.records || [], timed: m.timed || {} };
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
-    if (!timed && !finished && (partial[keyOf(bpos.b, bpos.c)] || []).length > idx) openChapter(bpos.b, bpos.c);
+    if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx) openChapter(bpos.b, bpos.c);
     renderToc(); renderRecords(); renderPill(); renderMe();
     if ($('#chal').open) renderChal();
   }
@@ -1325,8 +1336,27 @@ function app(BIBLE) {
   window.addEventListener('resize', () => { if (!isNarrow()) setDrawer(false); renderBoard(); });
   $('#resumeBtn').addEventListener('click', (e) => {
     const go = JSON.parse(e.currentTarget.dataset.go);
-    openChapter(go.b, go.c);
+    setVer(go.ver, go.b, go.c);
   });
+  // 번역본 바꾸기. 영어 본문은 처음 고를 때만 내려받음
+  async function setVer(v, b = bpos.b, c = bpos.c) {
+    if (!TEXT[v]) {
+      $('#verSel').disabled = true;
+      $('#pTitle').textContent = '영어 성경을 불러오는 중…';
+      await new Promise((ok) => {
+        const el = document.createElement('script');
+        el.src = 'bible-web.js'; el.onload = el.onerror = ok;
+        document.body.appendChild(el);
+      });
+      $('#verSel').disabled = false;
+      if (window.BIBLE_WEB) TEXT.web = window.BIBLE_WEB;
+      else { v = ver; toast('영어 성경을 불러오지 못했어요. 다시 해주세요.'); }
+    }
+    ver = v; store.set('tt.ver', v); $('#verSel').value = v;
+    openChapter(b, c);
+  }
+  $('#verSel').addEventListener('click', (e) => e.stopPropagation()); // 본문으로 초점이 넘어가지 않게
+  $('#verSel').addEventListener('change', (e) => setVer(e.target.value));
   $('#prevChap').addEventListener('click', () => moveChapter(-1));
   $('#nextBtn').addEventListener('click', () => moveChapter(1));
   $('#rClose').addEventListener('click', () => $('#result').close());
@@ -1361,6 +1391,7 @@ function app(BIBLE) {
   applySide(); applyOpt(); renderPill();
   openChapter(bpos.b, bpos.c);
   renderRecords();
+  if (store.get('tt.ver', 'krv') === 'web') setVer('web'); else $('#verSel').value = 'krv';
 }
 
 // ── 성경 본문 불러오기 (게시된 페이지: bible.json / 내 컴퓨터에서 바로 열 때: bible.js) ──

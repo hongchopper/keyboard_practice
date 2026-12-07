@@ -18,6 +18,7 @@
 | `index.html` | 사이트 전체 (화면, 스타일, 동작) |
 | `bible.json` | 성경 본문 데이터. 웹 주소로 열 때 사용 |
 | `bible.js` | 같은 데이터. `index.html`을 내 컴퓨터에서 더블클릭해 열 때 사용 |
+| `bible-web.js` | 영어 성경(World English Bible). 영어를 고를 때만 불러옴 |
 | `firestore.rules` | Firebase 보안 규칙. Firebase 콘솔의 Firestore 규칙 탭에 붙여 넣어 씁니다 |
 
 로그인하지 않으면 기록은 각자의 브라우저 저장소(localStorage)에만 저장됩니다.
@@ -29,4 +30,5 @@
 - 본문: **성경전서 개역한글판 (대한성서공회)**, 1961.
   저작재산권 보호기간이 끝나 퍼블릭 도메인입니다. 본문은 고치지 않고 그대로 사용합니다.
 - 데이터: [crizin/bible-db](https://github.com/crizin/bible-db)의 `data/krv/krv_holybible.jsonl`을 변환했습니다.
+- 영어: **World English Bible**, 퍼블릭 도메인. [eBible.org](https://ebible.org/find/show.php?id=engwebp)의 본문을 그대로 사용하며, 화면에서는 치기 쉽게 둥근 따옴표와 긴 줄표만 키보드 글자로 보여 줍니다.
 - 개역개정판(1998)은 대한성서공회 저작권이 있으므로 이 사이트에 포함하지 않았습니다.

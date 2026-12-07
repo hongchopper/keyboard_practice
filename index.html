@@ -50,7 +50,9 @@
   .tools { display: flex; align-items: center; margin-right: -12px; white-space: nowrap; }
 
   /* 해·달 토글: 동그라미가 있는 쪽이 지금 화면 */
-  .theme, .theme:hover, .tools .theme { position: relative; display: flex; align-items: center; justify-content: space-between; width: 60px; height: 32px; padding: 0 8px; margin-right: 8px; border-radius: 99px; background: var(--line); color: var(--muted); }
+  .theme, #settings .theme:hover { position: relative; display: flex; align-items: center; justify-content: space-between; width: 60px; height: 32px; padding: 0 8px; border-radius: 99px; background: var(--line); color: var(--muted); }
+  .gear { display: flex; padding: 8px; }
+  .gear svg { width: 22px; height: 22px; }
   .theme svg { position: relative; width: 16px; height: 16px; }
   .theme .knob { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); transform: translateX(28px); transition: transform .2s; }
   :root[data-theme="light"] .theme .knob { transform: none; }
@@ -214,7 +216,6 @@
     .wrap { padding-block: 18px 88px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
     h1 { font-size: 15px; }
     .tools button { padding-inline: 8px; }
-    h1 .lbl { display: none; }
     .toc { margin-top: 28px; }
     .board { margin-top: 44px; }
     .board-head { margin-bottom: 24px; row-gap: 12px; }
@@ -259,12 +260,7 @@
       <h1>하루한장<span class="lbl"> 성경 필사</span></h1>
     </div>
     <div class="tools">
-      <button id="themeBtn" class="theme" role="switch" aria-label="다크 모드" title="밝은 화면 / 어두운 화면">
-        <span class="knob"></span>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
-      </button>
-      <button id="setBtn">설정</button>
+      <button id="setBtn" class="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.18-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.9 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button id="meBtn" hidden>로그인</button>
     </div>
   </header>
@@ -393,6 +389,13 @@
 
 <dialog id="settings" aria-labelledby="setTitle">
   <div class="chal-top"><h3 id="setTitle">설정</h3><button id="setClose">닫기</button></div>
+  <div class="set"><span>화면 밝기</span>
+      <button id="themeBtn" class="theme" role="switch" aria-label="다크 모드" title="밝은 화면 / 어두운 화면">
+        <span class="knob"></span>
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
+      </button>
+  </div>
   <div class="set"><span>글자 크기</span><span><button id="fsDown" aria-label="글자 작게">가-</button><b id="fsNow"></b><button id="fsUp" aria-label="글자 크게">가+</button></span></div>
   <label class="set">타수 보이기<input type="checkbox" id="optCpm"></label>
   <label class="set">가만히 있으면 타수 멈추기<input type="checkbox" id="optPause"></label>
@@ -1020,7 +1023,8 @@ function app(BIBLE) {
   const FB = 'https://www.gstatic.com/firebasejs/12.6.0/';
   const FB_CONFIG = { // 공개되어도 되는 값. 데이터는 firestore.rules로 지킴
     apiKey: 'AIzaSyC0gA0s0gT7e7Qd1HSVEeUfNw1gVdQf73k',
-    authDomain: 'bible-keyboard-92677.firebaseapp.com',
+    // 구글 로그인 창에 보이는 주소. 새 주소에서는 사이트 주소 그대로
+    authDomain: location.hostname === 'haruhanjang-bible.web.app' ? location.hostname : 'bible-keyboard-92677.firebaseapp.com',
     projectId: 'bible-keyboard-92677',
     appId: '1:1005702070495:web:389a0593872a52f7fe296a',
   };

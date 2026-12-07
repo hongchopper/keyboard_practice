@@ -166,7 +166,25 @@
   .card li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; }
   .card label.ck:has(:checked) { color: var(--muted); }
-  #chal input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); font-size: 17px; line-height: 1; }
+  .face img { width: 100%; height: 100%; object-fit: cover; }
+  .tools #meBtn:has(.face) { padding: 3px; margin: 0 10px 0 4px; border-radius: 50%; }
+  .faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+  .faces button { padding: 4px; border-radius: 50%; border: 2px solid transparent; }
+  .faces button[aria-pressed="true"] { border-color: var(--accent); }
+  .faces .face { width: 38px; height: 38px; font-size: 21px; }
+  .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
+  .card .mates { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
+  .card .mates li { padding: 6px 0; }
+  .mates .who { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .mates .ok { color: var(--accent); font-weight: 500; }
+  .mates .st { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .toast { border: 0; inset: auto auto 32px 50%; transform: translateX(-50%); margin: 0; max-width: calc(100vw - 32px); width: max-content; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--bg); text-align: center; }
+  .set { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); font-size: 15px; }
+  label.set { cursor: pointer; }
+  #fsNow { display: inline-block; min-width: 28px; text-align: center; font-weight: 500; }
+  .stats .left b { color: var(--accent); }
+  #chal input[type="checkbox"], .set input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
   #chal button { white-space: nowrap; }
   .card .quiet { font-size: 12px; }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -190,7 +208,7 @@
     .wrap { padding-block: 18px 88px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
     h1 { font-size: 15px; }
     .tools button { padding-inline: 8px; }
-    .tools .lbl { display: none; }
+    h1 .lbl { display: none; }
     .toc { margin-top: 28px; }
     .board { margin-top: 44px; }
     .board-head { margin-bottom: 24px; row-gap: 24px; }
@@ -231,7 +249,7 @@
   <header>
     <div class="title">
       <button id="sideBtn" aria-controls="side">☰ 목차</button>
-      <h1>또박또박 성경 필사</h1>
+      <h1><span class="lbl">또박또박 </span>성경 필사</h1>
     </div>
     <div class="tools">
       <button id="themeBtn" class="theme" role="switch" aria-label="다크 모드" title="밝은 화면 / 어두운 화면">
@@ -239,8 +257,8 @@
         <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
       </button>
-      <button id="fsDown" aria-label="글자 작게">가-</button>
-      <button id="fsUp" aria-label="글자 크게">가+</button>
+      <button id="setBtn">설정</button>
+      <button id="meBtn" hidden>로그인</button>
     </div>
   </header>
 
@@ -258,7 +276,8 @@
     <div class="board-head">
       <h2 id="pTitle"></h2>
       <div class="stats">
-        <div class="stat"><b id="sCpm">0</b><span>타수</span></div>
+        <div class="stat left" id="sLeftBox" hidden><b id="sLeft" role="timer"></b><span>남은 시간</span></div>
+        <div class="stat" id="sCpmBox"><b id="sCpm">0</b><span>타수</span></div>
         <div class="stat"><b id="sAcc">100%</b><span>정확도</span></div>
         <div class="stat"><b id="sProg">0 / 0</b><span>절</span></div>
       </div>
@@ -273,6 +292,7 @@
 
   <div class="actions">
     <button id="prevChap">← 이전 장</button>
+    <button id="quitBtn" hidden>시간 도전 그만두기</button>
     <span class="spacer"></span>
     <button id="nextBtn" class="primary">다음 장 →</button>
   </div>
@@ -292,7 +312,7 @@
 <div class="backdrop" id="backdrop" hidden></div>
 
 <dialog id="result">
-  <h3>한 장을 마쳤어요!</h3>
+  <h3 id="rHead"></h3>
   <div class="sub" id="rTitle"></div>
   <div class="big">
     <div class="stat"><b id="rCpm">0</b><span>타수 (분당)</span></div>
@@ -312,6 +332,13 @@
   <div id="chalMine"></div>
   <h4>새로 시작하기</h4>
   <div id="chalPresets"></div>
+  <h4>시간 안에 쓰기</h4>
+  <form class="card form" id="timeForm">
+    <label>성경<select name="book"></select></label>
+    <label>장<select name="chap"></select></label>
+    <label class="wide">제한 시간<select name="min"></select></label>
+    <div class="wide row"><span class="desc" id="timeCalc" aria-live="polite"></span><button class="primary">도전</button></div>
+  </form>
   <h4>챌린지 만들기</h4>
   <form class="card form" id="chalForm">
     <label class="wide">이름<input name="name" maxlength="30" required placeholder="예: 사복음서 한 달"></label>
@@ -323,11 +350,45 @@
   </form>
 </dialog>
 
+<dialog id="me" aria-labelledby="meTitle">
+  <div class="chal-top"><h3 id="meTitle">내 프로필</h3><button id="meClose">닫기</button></div>
+  <form id="meForm">
+    <div class="form"><label class="wide">이름<input name="name" maxlength="20" required autocomplete="nickname"></label></div>
+    <div class="faces" id="faces" role="group" aria-label="프로필 사진"></div>
+    <p class="note">이름과 사진은 같은 챌린지에 참여한 사람에게 보여요.</p>
+    <div class="actions" style="margin:20px 0 0"><button type="button" id="outBtn">로그아웃</button><span class="spacer"></span><button class="primary">저장</button></div>
+    <p class="note" id="syncMsg" aria-live="polite"></p>
+  </form>
+</dialog>
+
+<dialog id="link" aria-labelledby="linkTitle">
+  <div class="sub" style="margin:0">함께할 사람에게 이 링크를 보내세요</div>
+  <h3 id="linkTitle"></h3>
+  <div class="form"><label class="wide"><input id="linkUrl" readonly aria-label="초대 링크"></label></div>
+  <div class="actions" style="margin:20px 0 0"><button id="linkClose">닫기</button><span class="spacer"></span><button id="linkSend">보내기</button><button class="primary" id="linkCopy">링크 복사</button></div>
+</dialog>
+
+<dialog id="invite" aria-labelledby="invTitle">
+  <div class="sub" style="margin:0">챌린지에 초대받았어요</div>
+  <h3 id="invTitle"></h3>
+  <p class="note" id="invDesc"></p>
+  <div class="actions" style="margin:24px 0 0"><button id="invClose">나중에</button><span class="spacer"></span><button class="primary" id="invJoin">참여하기</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" popover="manual"></div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <div class="chal-top"><h3 id="setTitle">설정</h3><button id="setClose">닫기</button></div>
+  <div class="set"><span>글자 크기</span><span><button id="fsDown" aria-label="글자 작게">가-</button><b id="fsNow"></b><button id="fsUp" aria-label="글자 크게">가+</button></span></div>
+  <label class="set">타수 보이기<input type="checkbox" id="optCpm"></label>
+  <label class="set">가만히 있으면 타수 멈추기<input type="checkbox" id="optPause"></label>
+</dialog>
+
 <script>
 function app(BIBLE) {
   const OT = 39; // 구약 권 수
   const TOTAL = BIBLE.reduce((s, b) => s + b.c.length, 0);
-  const IDLE_MS = 8000; // 이보다 오래 멈추면 쉬는 시간으로 보고 기록에서 뺌
+  const IDLE_MS = 2000; // 이보다 오래 멈추면 쉬는 시간으로 보고 타수 계산에서 뺌
 
   const $ = (s) => document.querySelector(s);
   const store = {
@@ -386,6 +447,11 @@ function app(BIBLE) {
   let bibleDone = new Set(store.get('tt.bibleDone', []));     // 다 쓴 장
   let partial = store.get('tt.partial', {});                  // 쓰다 만 장: { 'b:c': [친 줄들] }
   let last = store.get('tt.last', null);                      // 마지막으로 쓴 곳 { b, c, v, done, t }
+  let opt = { cpm: true, pause: true, ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기
+  let partT = store.get('tt.partT', {});                      // 쓰다 만 장을 마지막으로 고친 때
+  let cut = store.get('tt.cut', {});                          // 그 장을 끝까지 쓴 때 (다른 기기의 옛 조각을 버리는 기준)
+  let gone = store.get('tt.gone', {});                        // 그만둔 챌린지
+  let prof = store.get('tt.prof', null);                      // 프로필 { name, photo, t }
   let sideOn = store.get('tt.side', true);                    // 넓은 화면에서 사이드바를 펼쳐 둘지
   let fs = store.get('tt.fs', window.innerWidth < 600 ? 18 : 22);
   if (!BIBLE[bpos.b] || !BIBLE[bpos.b].c[bpos.c]) bpos = { b: 0, c: 0 };
@@ -396,6 +462,7 @@ function app(BIBLE) {
   let lines = [], verseOf = [], firstOf = [], idx = 0, done = [];
   let composing = false, pendingEnter = false;
   let acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
+  let timed = null; // 시간 안에 쓰기: { min, ms, end }. 이때는 쓰다 만 곳을 건드리지 않음
   let active = 0, lastInput = 0, started = false, finished = false;
 
   const typer = $('#typer');
@@ -478,11 +545,14 @@ function app(BIBLE) {
   function applySide() { $('#layout').classList.toggle('side-off', !sideOn); }
 
   // ── 장 펼치기 ──
-  function openChapter(b, c) {
+  function openChapter(b, c, min) {
+    timed = min ? { min, ms: min * 60000, end: 0 } : null;
+    $('#sLeftBox').hidden = $('#quitBtn').hidden = !timed;
+    if (timed) showLeft(timed.ms);
     bpos = { b, c }; tocBook = b; tocNT = b >= OT;
     store.set('tt.bible', bpos);
     ({ L: lines, V: verseOf, first: firstOf } = chapterLines(b, c));
-    const saved = partial[keyOf(b, c)] || [];
+    const saved = (!timed && partial[keyOf(b, c)]) || [];
     done = saved.slice(0, lines.length - 1).map((typed, i) => ({ target: lines[i], typed }));
     idx = done.length;
     acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
@@ -563,8 +633,7 @@ function app(BIBLE) {
   // ── 통계 ──
   function elapsedMs() {
     if (!started) return 0;
-    const gap = Date.now() - lastInput;
-    return active + (!finished && gap < IDLE_MS ? gap : 0);
+    return active + (opt.pause || finished ? 0 : Date.now() - lastInput);
   }
   function renderStats() {
     const cur = finished ? { keys: 0, correct: 0, judged: 0 } : score(lines[idx] ?? '', typer.value, composing);
@@ -576,12 +645,16 @@ function app(BIBLE) {
     const doneV = idx >= lines.length ? totalV : (idx > 0 ? (verseOf[idx] !== verseOf[idx - 1] ? verseOf[idx - 1] : verseOf[idx] - 1) : 0);
     $('#sProg').textContent = `${doneV} / ${totalV}`;
   }
-  setInterval(() => { if (started && !finished) renderStats(); }, 500);
+  setInterval(() => {
+    if (!started || finished) return;
+    if (timed) tick();
+    if (!opt.pause) renderStats();
+  }, 250);
   function touch() {
     const now = Date.now();
-    if (!started) { started = true; lastInput = now; return; }
+    if (!started) { started = true; lastInput = now; if (timed) timed.end = now + timed.ms; return; }
     const gap = now - lastInput;
-    if (gap < IDLE_MS) active += gap;
+    active += opt.pause && gap > IDLE_MS ? 500 : gap;
     lastInput = now;
   }
 
@@ -591,6 +664,10 @@ function app(BIBLE) {
     const target = lines[idx];
     const typed = typer.value.replace(/\s+$/, '');
     if (!typed) return;
+    if (timed) {
+      if (Date.now() >= timed.end) return timeUp();
+      if (typed.length < target.length * 0.9) return; // 건너뛰기 막기
+    }
     const s = score(target, typed, false);
     acc.keys += s.keys; acc.correct += s.correct;
     acc.judged += Math.max(typed.length, target.length);
@@ -599,16 +676,22 @@ function app(BIBLE) {
     idx++;
     typer.value = '';
     const k = keyOf(bpos.b, bpos.c);
-    last = { b: bpos.b, c: bpos.c, v: verseOf[idx - 1], done: idx >= lines.length, t: Date.now() };
-    store.set('tt.last', last);
-    markTyped(bpos.b, bpos.c, last.done || verseOf[idx] !== last.v ? last.v : last.v - 1, last.done);
-    if (idx >= lines.length) {
-      delete partial[k];
-      store.set('tt.partial', partial);
+    const full = idx >= lines.length, v = verseOf[idx - 1];
+    if (!timed || full) {
+      last = { b: bpos.b, c: bpos.c, v, done: full, t: Date.now() };
+      store.set('tt.last', last);
+      markTyped(bpos.b, bpos.c, full || verseOf[idx] !== v ? v : v - 1, full);
+    }
+    if (full) {
+      delete partial[k]; delete partT[k]; cut[k] = Date.now();
+      store.set('tt.partial', partial); store.set('tt.partT', partT); store.set('tt.cut', cut);
       finish();
     } else {
-      partial[k] = done.map((d) => d.typed);
-      store.set('tt.partial', partial);
+      if (!timed) {
+        partial[k] = done.map((d) => d.typed); partT[k] = Date.now();
+        store.set('tt.partial', partial); store.set('tt.partT', partT);
+        changed(20000);
+      }
       renderBoard(); renderStats(); renderToc(); followLine();
     }
   }
@@ -664,6 +747,7 @@ function app(BIBLE) {
     const prevBest = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
     recs.unshift({ t: Date.now(), title, cpm, acc: accuracy, ms, chars: acc.chars });
     store.set('tt.records', recs.slice(0, 500));
+    changed(500);
 
     $('#rTitle').textContent = `${title} · 전체 ${bibleDone.size.toLocaleString()} / ${TOTAL.toLocaleString()}장`;
     $('#rCpm').textContent = cpm;
@@ -674,10 +758,55 @@ function app(BIBLE) {
     else if (accuracy === 100) msg = '한 글자도 틀리지 않았어요. 정말 또박또박!';
     else if (accuracy >= 95) msg = '아주 정확하게 쓰셨어요.';
     else msg = '속도보다 정확도를 먼저 챙기면 타수는 저절로 올라가요.';
+    $('#rHead').textContent = '한 장을 마쳤어요!';
+    $('#rNext').textContent = '다음 장 →';
+    if (timed) {
+      const left = timed.end - Date.now();
+      $('#quitBtn').hidden = true;
+      $('#rHead').textContent = '시간 안에 성공!';
+      msg = `${timed.min}분 도전에서 ${clock(left)} 남기고 끝까지 썼어요.${saveBest(left, acc.correct) ? ' 🎉 최고 기록이에요!' : ''}`;
+    }
     $('#rMsg').textContent = msg;
     renderRecords();
     $('#result').showModal();
   }
+
+  // ── 시간 안에 쓰기 ──
+  const clock = (ms) => { const t = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(t / 60)}:${pad2(t % 60)}`; };
+  function showLeft(ms) { $('#sLeft').textContent = clock(ms); }
+  function tick() {
+    const left = timed.end - Date.now();
+    showLeft(left);
+    if (left <= 0) timeUp();
+  }
+  const bestKey = (b, c, min) => `${b}:${c}:${min}`;
+  // 끝까지 쓴 기록은 남은 시간, 못 쓴 기록은 맞게 쓴 글자 수로 비교. 이전 기록을 넘으면 true
+  function saveBest(left, chars) {
+    const all = store.get('tt.timed', {}), k = bestKey(bpos.b, bpos.c, timed.min), old = all[k];
+    if (old && (left !== old.left ? left < old.left : chars <= old.chars)) return false;
+    all[k] = { left, chars }; store.set('tt.timed', all); changed(1000);
+    return !!old;
+  }
+  function timeUp() {
+    const cur = score(lines[idx], typer.value, composing);
+    const keys = acc.keys + cur.keys, correct = acc.correct + cur.correct, judged = acc.judged + cur.judged;
+    finished = true;
+    typer.blur(); showLeft(0);
+    $('#quitBtn').hidden = true;
+    $('#rHead').textContent = '시간이 다 됐어요';
+    $('#rTitle').textContent = `${BIBLE[bpos.b].n} ${bpos.c + 1}장 · ${timed.min}분 도전`;
+    $('#rCpm').textContent = Math.round(keys / (Math.max(active, 1000) / 60000));
+    $('#rAcc').textContent = (judged ? Math.round(correct / judged * 100) : 100) + '%';
+    $('#rChars').textContent = correct.toLocaleString();
+    const rate = Math.floor(correct / lines.join('').length * 100);
+    $('#rMsg').textContent = `이 장의 ${rate}%를 썼어요.${saveBest(0, correct) ? ' 🎉 최고 기록이에요!' : ''}`;
+    $('#rNext').textContent = '다시 도전 →';
+    timed.over = true;
+    $('#result').showModal();
+  }
+  $('#quitBtn').addEventListener('click', () => openChapter(bpos.b, bpos.c));
+  // 시간이 다 된 창을 닫으면 원래 쓰던 곳으로
+  $('#result').addEventListener('close', () => { if (finished && timed && timed.over) openChapter(bpos.b, bpos.c); });
 
   // ── 오늘 쓴 장 ──
   function renderRecords() {
@@ -706,7 +835,7 @@ function app(BIBLE) {
   let chals = store.get('tt.chals', []);
   const viewDay = {};   // 챌린지마다 지금 보고 있는 날
   let dropId = null;    // '그만하기'를 한 번 누른 챌린지
-  const saveChals = () => store.set('tt.chals', chals);
+  const saveChals = () => { store.set('tt.chals', chals); changed(1500); };
   const ymd = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const utcOf = (t) => { const [y, m, d] = t.split('-').map(Number); return Date.UTC(y, m - 1, d); };
   const dayNo = (ch) => Math.round((utcOf(ymd()) - utcOf(ch.start)) / 864e5) + 1; // 시작하는 날이 1일차
@@ -750,13 +879,14 @@ function app(BIBLE) {
     return (plans[key] = out);
   }
   const itemName = (x) => `${BIBLE[x.b].n} ${x.c + 1}${x.b === PSALMS ? '편' : '장'}${x.v1 && !x.all ? ` ${x.v1 === x.v2 ? x.v1 : `${x.v1}~${x.v2}`}절` : ''}`;
+  const doneN = (ch) => Object.values(ch.done).filter(Boolean).length; // 체크를 풀면 0으로 남김
   const leftOn = (ch, d) => (planOf(ch)[d - 1] || []).filter((x) => !ch.done[x.k]).length;
 
   // 필사한 만큼 챌린지에 저절로 체크. v절까지 다 씀, full이면 장 전체를 마침
   function markTyped(b, c, v, full) {
     let hit = false;
     chals.forEach((ch) => planOf(ch).forEach((day) => day.forEach((x) => {
-      if (x.b === b && x.c === c && !ch.done[x.k] && (full || (x.v2 && x.v2 <= v))) { ch.done[x.k] = ymd(); hit = true; }
+      if (x.b === b && x.c === c && !ch.done[x.k] && (full || (x.v2 && x.v2 <= v))) { ch.done[x.k] = ymd(); ch.t = Date.now(); hit = true; }
     })));
     if (hit) { saveChals(); renderPill(); }
   }
@@ -764,11 +894,11 @@ function app(BIBLE) {
     const on = chals.filter((ch) => dayNo(ch) >= 1 && dayNo(ch) <= ch.days);
     const n = on.reduce((s, ch) => s + leftOn(ch, dayNo(ch)), 0);
     $('#chalBtn').hidden = false;
-    $('#chalBtn').textContent = !on.length ? '챌린지' : n ? `챌린지 · 오늘 ${n}개 남음` : '챌린지 · 오늘 다 했어요';
+    $('#chalBtn').textContent = '🏆 ' + (!on.length ? '챌린지 하기' : n ? `챌린지 · 오늘 ${n}개 남음` : '챌린지 · 오늘 다 했어요');
   }
   function chalCard(ch) {
     const plan = planOf(ch), today = dayNo(ch), d = viewDay[ch.id] ?? Math.min(ch.days, Math.max(1, today));
-    const total = plan.reduce((s, x) => s + x.length, 0), n = Object.keys(ch.done).length;
+    const total = plan.reduce((s, x) => s + x.length, 0), n = doneN(ch);
     let late = 0, lateDay = 0;
     for (let i = 1; i < today && i <= ch.days; i++) { const l = leftOn(ch, i); if (l && !lateDay) lateDay = i; late += l; }
     const date = new Date(utcOf(ch.start) + (d - 1) * 864e5);
@@ -780,7 +910,7 @@ function app(BIBLE) {
         <button ${id} data-go="${d + 1}" aria-label="다음 날"${d >= ch.days ? ' disabled' : ''}>→</button></div>
       <ul>${plan[d - 1].map((x) => `<li><label class="ck"><input type="checkbox" ${id} data-k="${x.k}"${ch.done[x.k] ? ' checked' : ''}>${itemName(x)}</label><button data-open="${keyOf(x.b, x.c)}">쓰기 →</button></li>`).join('')}</ul>
       <div class="row">${late ? `<button class="quiet" ${id} data-go="${lateDay}">밀린 분량 ${late}개 보기</button>` : `<span class="desc">${today < 1 ? `${1 - today}일 뒤에 시작해요` : ''}</span>`}
-        <button class="quiet" ${id} data-drop>${dropId === ch.id ? '기록도 지워져요. 정말 그만할까요?' : '그만하기'}</button></div></div>`;
+        <button class="quiet" ${id} data-drop>${dropId === ch.id ? '기록도 지워져요. 정말 그만할까요?' : '그만하기'}</button></div>${matesHtml(ch, today)}</div>`;
   }
   function renderChal() {
     $('#chalMine').innerHTML = chals.map(chalCard).join('');
@@ -788,8 +918,8 @@ function app(BIBLE) {
       `<button class="primary" data-preset="${i}"${chals.some((ch) => ch.name === p.name) ? ' disabled>하는 중' : '>시작'}</button></div>`).join('');
     renderPill();
   }
-  function addChal({ name, from, to, days, psalms = false }, start) {
-    chals.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 8), name, from, to, days, psalms, start, done: {} });
+  function addChal({ name, from, to, days, psalms = false }, start, cid) {
+    chals.unshift({ id: cid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ...(cid && { cid }), name, from, to, days, psalms, start, done: {}, joined: Date.now(), t: Date.now() });
     saveChals(); renderChal();
     $('#chal').scrollTop = 0;
   }
@@ -812,21 +942,42 @@ function app(BIBLE) {
     addChal({ name, from: +F.from.value, to: +F.to.value, days: +F.days.value }, F.start.value);
     F.name.value = '';
   });
+  const timeForm = $('#timeForm'), T = timeForm.elements;
+  T.book.innerHTML = F.from.innerHTML;
+  T.min.innerHTML = [1, 3, 5, 10, 15, 20, 30, 60].map((m) => `<option value="${m}">${m}분</option>`).join('');
+  T.min.value = 5;
+  function calcTime(e) {
+    const b = +T.book.value;
+    if (!e || e.target === T.book) T.chap.innerHTML = BIBLE[b].c.map((_, c) => `<option value="${c}">${c + 1}${b === PSALMS ? '편' : '장'}</option>`).join('');
+    if (!e) T.chap.value = bpos.c;
+    const c = +T.chap.value, keys = [...chapterLines(b, c).L.join('')].reduce((s, x) => s + strokes(x), 0);
+    const best = store.get('tt.timed', {})[bestKey(b, c, T.min.value)];
+    $('#timeCalc').textContent = `300타로 치면 ${Math.ceil(keys / 300)}분쯤 걸려요` +
+      (best ? ` · 최고 기록 ${best.left ? `${clock(best.left)} 남김` : `${best.chars.toLocaleString()}자`}` : '');
+  }
+  timeForm.addEventListener('input', calcTime);
+  timeForm.addEventListener('submit', (e) => { e.preventDefault(); $('#chal').close(); openChapter(+T.book.value, +T.chap.value, +T.min.value); });
   $('#chalBtn').addEventListener('click', () => {
+    T.book.value = bpos.b; calcTime();
     Object.keys(viewDay).forEach((k) => delete viewDay[k]);
     dropId = null; F.start.value = ymd();
-    calcForm(); renderChal(); $('#chal').showModal(); $('#chal').scrollTop = 0;
+    calcForm(); renderChal(); $('#chal').showModal(); $('#chal').scrollTop = 0; loadMates();
   });
   $('#chalClose').addEventListener('click', () => $('#chal').close());
   $('#chal').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    const { id, go, open, preset, drop } = t.dataset;
+    const { id, go, open, preset, drop, inv } = t.dataset;
+    if (inv !== undefined) return shareChal(id);
     if (preset) return addChal(PRESETS[preset], ymd());
     if (open) { const [b, c] = open.split(':').map(Number); $('#chal').close(); return openChapter(b, c); }
     if (go) { viewDay[id] = +go; dropId = null; }
     else if (drop !== undefined) {
-      if (dropId === id) { chals = chals.filter((ch) => ch.id !== id); saveChals(); dropId = null; } else dropId = id;
+      if (dropId === id) {
+        leaveCloud(chals.find((ch) => ch.id === id));
+        gone[id] = Date.now(); store.set('tt.gone', gone);
+        chals = chals.filter((ch) => ch.id !== id); saveChals(); dropId = null;
+      } else dropId = id;
     } else return;
     renderChal();
     // 다시 그려도 누르던 버튼에 초점이 남게
@@ -837,11 +988,307 @@ function app(BIBLE) {
     const { id, k } = e.target.dataset;
     if (!k) return;
     const ch = chals.find((x) => x.id === id);
-    if (e.target.checked) ch.done[k] = ymd(); else delete ch.done[k];
+    ch.done[k] = e.target.checked ? ymd() : 0; ch.t = Date.now();
     saveChals(); renderChal();
     $(`#chal input[data-id="${id}"][data-k="${k}"]`).focus({ preventScroll: true });
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPill(); }); // 날짜가 바뀌었을 수 있음
+
+  // ── 로그인, 기기 사이 기록 맞추기, 챌린지 초대 (Firebase) ──
+  const FB = 'https://www.gstatic.com/firebasejs/12.6.0/';
+  const FB_CONFIG = { // 공개되어도 되는 값. 데이터는 firestore.rules로 지킴
+    apiKey: 'AIzaSyC0gA0s0gT7e7Qd1HSVEeUfNw1gVdQf73k',
+    authDomain: 'bible-keyboard-92677.firebaseapp.com',
+    projectId: 'bible-keyboard-92677',
+    appId: '1:1005702070495:web:389a0593872a52f7fe296a',
+  };
+  const FACES = ['🌿', '🕊️', '🐑', '🌾', '🍇', '🐟', '⭐', '🌙', '☀️', '🌷', '🦁', '📖'];
+  let fb = null, auth = null, db = null, user = null;
+  let after = null;         // 로그인과 프로필을 마친 뒤 이어서 할 일
+  let invited = null;       // 초대 링크로 받은 챌린지
+  let mates = {};           // 챌린지마다 참여자 목록
+  let sent = {};            // 마지막으로 올린 내 참여 상태
+  let syncTimer = 0, syncAt = 0, syncing = Promise.resolve();
+
+  function toast(msg) {
+    const t = $('#toast');
+    t.textContent = msg;
+    if (t.matches(':popover-open')) t.hidePopover(); // 열린 창보다 위에 다시 띄움
+    t.showPopover();
+    clearTimeout(toast.t); toast.t = setTimeout(() => t.hidePopover(), 3500);
+  }
+  function faceHtml(photo) {
+    const p = String(photo || '');
+    return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? p : FACES[0]}</span>`;
+  }
+
+  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof });
+  const newer = (a, b, k = 't') => (!a ? b : !b ? a : (b[k] || 0) > (a[k] || 0) ? b : a) || null;
+  const maxMap = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = Math.max(o[k] || 0, b[k]); return o; };
+  // 두 기기의 기록을 합침. 어느 쪽에서 쓴 것도 잃지 않게
+  function merge(a, b) {
+    const m = { done: [...new Set([...(a.done || []), ...(b.done || [])])], cut: maxMap(a.cut, b.cut), gone: maxMap(a.gone, b.gone), partial: {}, partT: {}, last: newer(a.last, b.last), prof: newer(a.prof, b.prof), timed: { ...a.timed } };
+    for (const x of [a, b]) for (const k in x.partial || {}) {
+      const t = (x.partT || {})[k] || 0;
+      if (m.cut[k] && t <= m.cut[k]) continue; // 다른 기기에서 이미 끝까지 쓴 장
+      if (!m.partial[k] || x.partial[k].length > m.partial[k].length) { m.partial[k] = x.partial[k]; m.partT[k] = t; }
+    }
+    for (const k in b.timed || {}) {
+      const n = b.timed[k], o = m.timed[k];
+      if (!o || n.left > o.left || (n.left === o.left && n.chars > o.chars)) m.timed[k] = n;
+    }
+    const recs = new Map([...(a.records || []), ...(b.records || [])].map((r) => [r.t, r]));
+    m.records = [...recs.values()].sort((x, y) => y.t - x.t).slice(0, 500);
+    const cs = new Map();
+    for (const c of [...(a.chals || []), ...(b.chals || [])]) {
+      const o = cs.get(c.id);
+      if (!o) { cs.set(c.id, c); continue; }
+      const hi = newer(o, c), lo = hi === o ? c : o;
+      cs.set(c.id, { ...lo, ...hi, done: { ...lo.done, ...hi.done } });
+    }
+    m.chals = [...cs.values()].filter((c) => !m.gone[c.id] || (c.joined || 0) > m.gone[c.id]).sort((x, y) => (y.joined || 0) - (x.joined || 0));
+    return m;
+  }
+  function load(m) {
+    bibleDone = new Set(m.done || []); partial = m.partial || {}; partT = m.partT || {}; cut = m.cut || {}; gone = m.gone || {};
+    last = m.last || null; chals = m.chals || []; prof = m.prof || null;
+    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, records: m.records || [], timed: m.timed || {} };
+    for (const k in all) store.set('tt.' + k, all[k]);
+    // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
+    if (!timed && !finished && (partial[keyOf(bpos.b, bpos.c)] || []).length > idx) openChapter(bpos.b, bpos.c);
+    renderToc(); renderRecords(); renderPill(); renderMe();
+    if ($('#chal').open) renderChal();
+  }
+
+  // 기록이 바뀌면 ms 안에 한 번 올림
+  function changed(ms) {
+    if (!user) return;
+    const at = Date.now() + ms;
+    if (syncTimer && syncAt <= at) return;
+    clearTimeout(syncTimer); syncAt = at;
+    syncTimer = setTimeout(sync, ms);
+  }
+  function sync() {
+    clearTimeout(syncTimer); syncTimer = 0;
+    return (syncing = syncing.then(syncNow));
+  }
+  async function syncNow() {
+    if (!user) return false;
+    const uid = user.uid, ref = fb.doc(db, 'users', uid);
+    try {
+      const got = await fb.runTransaction(db, async (tx) => {
+        const snap = await tx.get(ref), old = snap.exists() ? snap.data().state : '{}';
+        const m = merge(dump(), JSON.parse(old)), text = JSON.stringify(m);
+        if (text !== old) tx.set(ref, { state: text });
+        return m;
+      });
+      if (!user || user.uid !== uid) return false;
+      load(merge(dump(), got)); // 올리는 사이에 친 것도 지킴
+      await sendMates();
+      const d = new Date();
+      $('#syncMsg').textContent = `기록을 저장했어요 · ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+      return true;
+    } catch (e) {
+      console.warn('sync', e);
+      $('#syncMsg').textContent = '기록을 아직 서버에 저장하지 못했어요. 이 기기에는 남아 있어요.';
+      return false;
+    }
+  }
+  document.addEventListener('visibilitychange', () => { if (user && (!document.hidden || syncTimer)) sync(); });
+
+  // ── 함께하는 챌린지 ──
+  const bitsOf = (ch) => planOf(ch).map((day) => (day.every((x) => ch.done[x.k]) ? '1' : '0')).join('');
+  async function sendMates() {
+    if (!prof) return;
+    for (const ch of chals.filter((c) => c.cid)) {
+      const me = { name: prof.name, photo: prof.photo, bits: bitsOf(ch), n: doneN(ch) }, text = JSON.stringify(me);
+      if (sent[ch.cid] === text) continue;
+      await fb.setDoc(fb.doc(db, 'chals', ch.cid, 'members', user.uid), me);
+      sent[ch.cid] = text;
+    }
+  }
+  async function loadMates() {
+    if (!user) return;
+    await sync();
+    await Promise.all(chals.filter((c) => c.cid).map(async (ch) => {
+      try {
+        const snap = await fb.getDocs(fb.collection(db, 'chals', ch.cid, 'members'));
+        mates[ch.cid] = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
+      } catch (e) { console.warn('members', e); }
+    }));
+    if ($('#chal').open) renderChal();
+  }
+  function matesHtml(ch, today) {
+    const btn = fb ? `<button class="quiet" data-id="${ch.id}" data-inv>+ 초대하기</button>` : '';
+    if (!ch.cid) return btn && `<div class="mates">${btn}</div>`;
+    const total = planOf(ch).flat().length, list = mates[ch.cid];
+    const mine = (m) => user && m.uid === user.uid;
+    const rows = list ? list.map((m) => (mine(m) && prof ? { ...m, ...prof, bits: bitsOf(ch), n: doneN(ch) } : m)).sort((a, b) => b.n - a.n).map((m) => {
+      const n = Math.min(total, Math.max(0, Number(m.n) || 0));
+      const st = n === total ? '<b class="ok">완주!</b>' : today < 1 || today > ch.days ? '' : String(m.bits)[today - 1] === '1' ? '<b class="ok">오늘 완료</b>' : '오늘 아직';
+      return `<li><span class="who">${faceHtml(m.photo)}${esc(String(m.name))}${mine(m) ? ' (나)' : ''}</span><span class="st">${st} · ${Math.floor(n / total * 100)}%</span></li>`.replace('<span class="st"> · ', '<span class="st">');
+    }).join('') : '<li class="desc">함께하는 사람을 불러오는 중…</li>';
+    return `<div class="mates"><div class="row"><span class="desc">함께하는 사람${list ? ` ${list.length}명` : ''}</span>${btn}</div><ul>${rows}</ul></div>`;
+  }
+  function shareChal(id) {
+    withUser(async () => {
+      const ch = chals.find((c) => c.id === id);
+      if (!ch) return;
+      if (!$('#chal').open) $('#chalBtn').click();
+      try {
+        if (!ch.cid) {
+          const ref = fb.doc(fb.collection(db, 'chals'));
+          await fb.setDoc(ref, { owner: user.uid, name: ch.name, from: ch.from, to: ch.to, days: ch.days, psalms: !!ch.psalms, start: ch.start });
+          const now = chals.find((c) => c.id === id); // 그사이 기록이 합쳐졌을 수 있음
+          now.cid = ref.id; now.t = Date.now(); saveChals();
+          ch.cid = ref.id;
+          loadMates();
+        }
+      } catch (e) { console.warn('share', e); return toast('초대 링크를 만들지 못했어요. 잠시 뒤 다시 해주세요.'); }
+      $('#linkUrl').value = `${location.origin}${location.pathname}#c=${ch.cid}`;
+      $('#linkTitle').textContent = ch.name;
+      $('#linkSend').hidden = !navigator.share;
+      if (!$('#link').open) $('#link').showModal();
+    });
+  }
+  $('#linkClose').addEventListener('click', () => $('#link').close());
+  $('#linkCopy').addEventListener('click', async () => {
+    $('#linkUrl').select();
+    try { await navigator.clipboard.writeText($('#linkUrl').value); } catch { if (!document.execCommand('copy')) return toast('주소를 길게 눌러 복사해 주세요.'); }
+    toast('초대 링크를 복사했어요. 카톡에 붙여 넣어 보내세요!');
+  });
+  $('#linkSend').addEventListener('click', () => {
+    const name = $('#linkTitle').textContent;
+    navigator.share({ title: name, text: `'${name}' 같이 해요!`, url: $('#linkUrl').value }).catch(() => {});
+  });
+  async function leaveCloud(ch) {
+    if (!ch || !ch.cid || !user) return;
+    delete sent[ch.cid]; delete mates[ch.cid];
+    try { await syncing; await fb.deleteDoc(fb.doc(db, 'chals', ch.cid, 'members', user.uid)); } catch (e) { console.warn('leave', e); }
+  }
+  // 초대 링크(#c=…)로 들어왔을 때. 남이 만든 값이라 모두 확인하고 씀
+  async function openInvite() {
+    const m = location.hash.match(/^#c=([A-Za-z0-9]{20})$/);
+    if (!m) return;
+    const cid = m[1];
+    let c = null;
+    try { const snap = await fb.getDoc(fb.doc(db, 'chals', cid)); c = snap.exists() && snap.data(); } catch (e) { console.warn('invite', e); return toast('초대 내용을 불러오지 못했어요. 새로고침해 주세요.'); }
+    const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+    const ok = c && typeof c.name === 'string' && c.name.trim() && int(c.from, 0, 65) && int(c.to, c.from, 65) &&
+      int(c.days, 1, BIBLE.slice(c.from, c.to + 1).reduce((s, b) => s + b.c.length, 0)) && /^\d{4}-\d\d-\d\d$/.test(c.start) && !isNaN(utcOf(c.start)) &&
+      (!c.psalms || (c.days === 365 && c.from < PSALMS && c.to > PSALMS));
+    if (!ok) return toast('없거나 잘못된 초대 링크예요.');
+    if (chals.some((x) => x.cid === cid)) { clearHash(); if (!$('#chal').open) $('#chalBtn').click(); return; }
+    invited = { cid, name: c.name.slice(0, 30), from: c.from, to: c.to, days: c.days, psalms: !!c.psalms, start: c.start };
+    const [y, mo, d] = c.start.split('-').map(Number);
+    $('#invTitle').textContent = invited.name;
+    $('#invDesc').textContent = `${BIBLE[c.from].n}${c.to > c.from ? ` ~ ${BIBLE[c.to].n}` : ''} · ${c.days}일 · ${y}년 ${mo}월 ${d}일 시작`;
+    $('#invJoin').textContent = user ? '참여하기' : '구글로 로그인하고 참여하기';
+    if (!$('#invite').open) $('#invite').showModal();
+  }
+  const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+  $('#invClose').addEventListener('click', () => $('#invite').close());
+  $('#invJoin').addEventListener('click', () => withUser(() => {
+    const v = invited;
+    $('#invite').close(); clearHash();
+    if (v && !chals.some((x) => x.cid === v.cid)) { addChal(v, v.start, v.cid); toast('챌린지에 참여했어요!'); }
+    if ($('#chal').open) loadMates(); else $('#chalBtn').click();
+  }));
+  window.addEventListener('hashchange', () => { if (fb) openInvite(); });
+
+  // ── 로그인과 프로필 ──
+  function withUser(fn) {
+    after = fn;
+    if (!user) return login();
+    if (!prof) return openMe();
+    after = null; fn();
+  }
+  async function login() {
+    if (!fb) return toast('로그인을 준비하지 못했어요. 새로고침해 주세요.');
+    // 구글은 앱 안의 브라우저에서 로그인을 막음
+    if (/KAKAOTALK/i.test(navigator.userAgent)) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href); return; }
+    if (/NAVER\(|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)) return toast('이 앱 안에서는 구글 로그인이 안 돼요. 크롬이나 사파리에서 열어주세요.');
+    try {
+      const provider = new fb.GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: 'select_account' });
+      await fb.signInWithPopup(auth, provider);
+    } catch (e) {
+      after = null;
+      if (/popup-closed|cancelled-popup/.test(e.code)) return;
+      console.warn('login', e);
+      toast(e.code === 'auth/popup-blocked' ? '로그인 창이 막혔어요. 팝업을 허용해 주세요.' : e.code === 'auth/unauthorized-domain' ? '이 주소는 아직 Firebase 승인된 도메인에 없어요.' : '로그인하지 못했어요. 다시 해주세요.');
+    }
+  }
+  async function onUser(u) {
+    user = u; sent = {}; mates = {};
+    renderMe();
+    if (!u) return;
+    const owner = store.get('tt.uid', null);
+    if (owner && owner !== u.uid) { load({}); openChapter(0, 0); } // 다른 사람 기록과 섞이지 않게
+    store.set('tt.uid', u.uid);
+    const ok = await sync();
+    if (user !== u) return;
+    if (ok && !prof) openMe();
+    else if (after) { const fn = after; after = null; if (ok) fn(); else toast('서버에 연결하지 못했어요. 잠시 뒤 다시 해주세요.'); }
+  }
+  function renderMe() {
+    const b = $('#meBtn');
+    b.hidden = !fb;
+    b.innerHTML = user ? faceHtml(prof ? prof.photo : user.photoURL) : '로그인';
+    b.setAttribute('aria-label', user ? '내 프로필' : '구글로 로그인');
+  }
+  let face = FACES[0];
+  function renderFaces() {
+    const opts = user && user.photoURL ? [user.photoURL, ...FACES] : FACES;
+    $('#faces').innerHTML = opts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === face}" aria-label="${p === (user && user.photoURL) ? '구글 사진' : p}">${faceHtml(p)}</button>`).join('');
+    $('#faces').onclick = (e) => {
+      const t = e.target.closest('button');
+      if (!t) return;
+      face = opts[t.dataset.i]; renderFaces();
+      $(`#faces button[data-i="${t.dataset.i}"]`).focus();
+    };
+  }
+  function openMe() {
+    $('#meForm').elements.name.value = prof ? prof.name : (user.displayName || '').slice(0, 20);
+    face = prof ? prof.photo : user.photoURL || FACES[0];
+    $('#meTitle').textContent = prof ? '내 프로필' : '프로필 만들기';
+    renderFaces();
+    if (!$('#me').open) $('#me').showModal();
+  }
+  $('#meBtn').addEventListener('click', () => { after = null; if (user) openMe(); else login(); });
+  $('#meClose').addEventListener('click', () => { after = null; $('#me').close(); });
+  $('#me').addEventListener('cancel', () => { after = null; });
+  $('#meForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = e.target.elements.name.value.trim();
+    if (!name) return;
+    prof = { name, photo: face, t: Date.now() };
+    store.set('tt.prof', prof); changed(0); renderMe();
+    $('#me').close(); toast('프로필을 저장했어요.');
+    if (after) { const fn = after; after = null; fn(); }
+  });
+  $('#outBtn').addEventListener('click', async () => {
+    after = null;
+    if (!(await sync())) return toast('기록을 서버에 저장하지 못해서 로그아웃을 멈췄어요.');
+    await fb.signOut(auth);
+    user = null;
+    store.set('tt.uid', null); load({}); openChapter(0, 0); // 같은 컴퓨터를 쓰는 다음 사람과 섞이지 않게
+    $('#me').close(); toast('로그아웃했어요. 다시 로그인하면 기록이 돌아와요.');
+  });
+  (async () => {
+    try {
+      const [a, b, c] = await Promise.all(['app', 'auth', 'firestore-lite'].map((m) => import(`${FB}firebase-${m}.js`)));
+      const base = a.initializeApp(FB_CONFIG);
+      auth = b.getAuth(base); db = c.getFirestore(base);
+      fb = { ...b, ...c };
+    } catch (e) { console.warn('firebase', e); return; } // 인터넷이 없어도 필사는 그대로 됨
+    let first = true;
+    fb.onAuthStateChanged(auth, async (u) => {
+      const start = first; first = false;
+      await onUser(u);
+      if (start) openInvite();
+    });
+  })();
 
   // ── 이벤트 ──
   $('#sideBody').addEventListener('click', (e) => {
@@ -883,7 +1330,7 @@ function app(BIBLE) {
   $('#prevChap').addEventListener('click', () => moveChapter(-1));
   $('#nextBtn').addEventListener('click', () => moveChapter(1));
   $('#rClose').addEventListener('click', () => $('#result').close());
-  $('#rNext').addEventListener('click', () => { $('#result').close(); moveChapter(1); });
+  $('#rNext').addEventListener('click', () => { $('#result').close(); if (timed && timed.over) openChapter(bpos.b, bpos.c, timed.min); else moveChapter(1); });
 
   const curTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   const themeLabel = () => { $('#themeBtn').setAttribute('aria-checked', curTheme() === 'dark'); };
@@ -892,15 +1339,26 @@ function app(BIBLE) {
     const t = curTheme() === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t; store.set('tt.theme', t); themeLabel();
   });
+  function applyOpt() {
+    $('#optCpm').checked = opt.cpm; $('#optPause').checked = opt.pause;
+    $('#sCpmBox').hidden = !opt.cpm; $('#fsNow').textContent = fs;
+  }
+  $('#settings').addEventListener('change', () => {
+    if (started && !finished && !opt.pause) { active = elapsedMs(); lastInput = Date.now(); }
+    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked };
+    store.set('tt.opt', opt); applyOpt(); renderStats();
+  });
+  $('#setBtn').addEventListener('click', () => $('#settings').showModal());
+  $('#setClose').addEventListener('click', () => $('#settings').close());
   function setFs(v) {
     fs = Math.min(36, Math.max(16, v)); store.set('tt.fs', fs);
     document.documentElement.style.setProperty('--fs', fs + 'px');
-    renderBoard();
+    applyOpt(); renderBoard();
   }
   $('#fsDown').addEventListener('click', () => setFs(fs - 2));
   $('#fsUp').addEventListener('click', () => setFs(fs + 2));
 
-  applySide(); renderPill();
+  applySide(); applyOpt(); renderPill();
   openChapter(bpos.b, bpos.c);
   renderRecords();
 }

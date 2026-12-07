@@ -1,4 +1,6 @@
-# 또박또박 성경 필사
+# 하루한장 성경 필사
+
+https://haruhanjang-bible.web.app/
 
 성경 66권 1,189장을 한 장씩 따라 치는 타자 연습 사이트입니다.
 
@@ -19,6 +21,7 @@
 | `bible.json` | 성경 본문 데이터. 웹 주소로 열 때 사용 |
 | `bible.js` | 같은 데이터. `index.html`을 내 컴퓨터에서 더블클릭해 열 때 사용 |
 | `bible-web.js` | 영어 성경(World English Bible). 영어를 고를 때만 불러옴 |
+| `firebase.json` | Firebase 호스팅 설정. `npx firebase-tools deploy --only hosting`으로 올립니다 |
 | `firestore.rules` | Firebase 보안 규칙. Firebase 콘솔의 Firestore 규칙 탭에 붙여 넣어 씁니다 |
 
 로그인하지 않으면 기록은 각자의 브라우저 저장소(localStorage)에만 저장됩니다.

@@ -1,7 +1,12 @@
 <!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>또박또박 성경 필사</title>
+<title>하루한장 성경 필사</title>
+<meta name="description" content="하루 한 장, 말씀을 따라 치며 마음에 새겨요. 성경 66권 필사와 함께하는 챌린지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="하루한장 성경 필사">
+<meta property="og:description" content="하루 한 장, 말씀을 따라 치며 마음에 새겨요. 성경 66권 필사와 함께하는 챌린지.">
+<meta property="og:url" content="https://haruhanjang-bible.web.app/">
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -251,7 +256,7 @@
   <header>
     <div class="title">
       <button id="sideBtn" aria-controls="side">☰ 목차</button>
-      <h1><span class="lbl">또박또박 </span>성경 필사</h1>
+      <h1>하루한장<span class="lbl"> 성경 필사</span></h1>
     </div>
     <div class="tools">
       <button id="themeBtn" class="theme" role="switch" aria-label="다크 모드" title="밝은 화면 / 어두운 화면">
@@ -379,6 +384,12 @@
 </dialog>
 
 <div class="toast" id="toast" role="status" popover="manual"></div>
+
+<dialog id="moved" aria-labelledby="movedTitle">
+  <h3 id="movedTitle">새 주소로 이사했어요</h3>
+  <p class="note">이제 <b>haruhanjang-bible.web.app</b>에서 만나요. 여기서 쓴 기록을 가져가려면 먼저 구글로 로그인해 주세요. 새 주소에서 다시 로그인하면 이어져요.</p>
+  <div class="actions" style="margin:24px 0 0"><button id="movedClose">여기서 로그인하기</button><span class="spacer"></span><button class="primary" id="movedGo">새 주소로 가기 →</button></div>
+</dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
   <div class="chal-top"><h3 id="setTitle">설정</h3><button id="setClose">닫기</button></div>
@@ -1387,6 +1398,15 @@ function app(BIBLE) {
   }
   $('#fsDown').addEventListener('click', () => setFs(fs - 2));
   $('#fsUp').addEventListener('click', () => setFs(fs + 2));
+
+  // 예전 주소(GitHub)로 온 사람은 새 주소로. 여기에 쓴 기록이 있으면 먼저 물어봄
+  if (location.hostname === 'hongchopper.github.io') {
+    const go = () => location.replace('https://haruhanjang-bible.web.app/' + location.hash);
+    if (!last && !chals.length) return go();
+    $('#movedGo').addEventListener('click', go);
+    $('#movedClose').addEventListener('click', () => $('#moved').close());
+    $('#moved').showModal();
+  }
 
   applySide(); applyOpt(); renderPill();
   openChapter(bpos.b, bpos.c);

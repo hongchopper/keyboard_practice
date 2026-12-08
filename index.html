@@ -21,7 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"하루한장 성경 필사","alternateName":"하루한장","url":"https://haruhanjang-bible.web.app/","inLanguage":"ko"}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
-<script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch {}</script>
+<script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const k = JSON.parse(localStorage.getItem('tt.skin')); if (k) { const el = document.createElement('style'); el.id = 'skin'; el.textContent = k; document.head.append(el); } } catch {} // 고른 밝기와 색을 첫 화면부터
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -51,60 +52,119 @@
   button.primary:hover { filter: brightness(1.08); }
   button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .layout { display: grid; grid-template-columns: 288px minmax(0, 1fr); align-items: start; }
-  .layout.side-off { grid-template-columns: minmax(0, 1fr); }
-  .layout.side-off .side { display: none; }
-  .wrap { width: 100%; min-width: 0; max-width: 1080px; margin: 0 auto; padding-block: 36px 120px;
+  /* ── 아이콘: data-ic="이름"을 붙이면 글자 앞에 그림이 나옴 ── */
+  .chal-top > button { flex: none; white-space: nowrap; }
+  button[data-ic] { display: inline-flex; align-items: center; justify-content: center; gap: 7px; }
+  [data-ic]::before { content: ''; flex: none; width: 1.25em; height: 1.25em; background: currentColor; -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat; }
+  [data-ic="pen"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 3L8 18.5z'/%3E%3Cpath d='M14.5 6l3.5 3.5'/%3E%3C/svg%3E"); }
+  [data-ic="flag"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4.5c4-2.5 8 2.5 14 0v9.5c-6 2.5-10-2.5-14 0'/%3E%3C/svg%3E"); }
+  [data-ic="cal"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E"); }
+  [data-ic="later"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 7v5l3.5 2'/%3E%3C/svg%3E"); }
+  [data-ic="share"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='18.5' r='2.5'/%3E%3Cpath d='M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E"); }
+  [data-ic="invite"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='3.8'/%3E%3Cpath d='M3 20c.3-4 3-6 7-6s6.7 2 7 6M19 7v6M16 10h6'/%3E%3C/svg%3E"); }
+  [data-ic="trash"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M9 7V4.5h6V7M6 7l1 13h10l1-13M10 11v5.5M14 11v5.5'/%3E%3C/svg%3E"); }
+  [data-ic="plus"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+  [data-ic="left"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.5 5.5L8 12l6.5 6.5'/%3E%3C/svg%3E"); }
+  [data-ic="right"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9.5 5.5L16 12l-6.5 6.5'/%3E%3C/svg%3E"); }
+  [data-ic="x"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+  [data-ic="check"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.7 4.7L19 7.5'/%3E%3C/svg%3E"); }
+  [data-ic="copy"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8.5' y='8.5' width='12' height='12' rx='2'/%3E%3Cpath d='M15.5 8.5V5.5a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3'/%3E%3C/svg%3E"); }
+  [data-ic="save"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7.5 11l4.5 4.5 4.5-4.5M4.5 20h15'/%3E%3C/svg%3E"); }
+  [data-ic="send"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z'/%3E%3C/svg%3E"); }
+  [data-ic="out"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5M15 8l4 4-4 4M19 12H9.5'/%3E%3C/svg%3E"); }
+  [data-ic="in"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h5v16h-5M10 8l4 4-4 4M14 12H4'/%3E%3C/svg%3E"); }
+  [data-ic="again"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12a7.5 7.5 0 1 0 2.3-5.4L4.5 9M4.5 4.5V9H9'/%3E%3C/svg%3E"); }
+  [data-ic="info"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M12 11.5V16M12 8v.01'/%3E%3C/svg%3E"); }
+  [data-ic="eye"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+  [data-ic="stop"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3C/svg%3E"); }
+  [data-ic="play"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.5l12 7.5-12 7.5z'/%3E%3C/svg%3E"); }
+  [data-ic="timer"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='13.5' r='7.5'/%3E%3Cpath d='M12 9.5v4M9.5 3h5'/%3E%3C/svg%3E"); }
+  [data-ic="grid"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='4' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='4' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3Crect x='13.5' y='13.5' width='6.5' height='6.5' rx='1.5'/%3E%3C/svg%3E"); }
+  [data-ic="heart"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20S3.5 15 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2c0 6-8.5 11-8.5 11z'/%3E%3C/svg%3E"); }
+  [data-ic="cross"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3v18M6 8.5h12'/%3E%3C/svg%3E"); }
+  [data-ic="bulb"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 17c0-2.5-3-3.8-3-7.5a6 6 0 0 1 12 0c0 3.7-3 5-3 7.5zM9.5 20.5h5'/%3E%3C/svg%3E"); }
+  [data-ic="person"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c.4-4.3 3.2-6.5 7.5-6.5s7.1 2.2 7.5 6.5'/%3E%3C/svg%3E"); }
+  [data-ic="sprout"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20.5V11M12 13c0-4-2.5-6.5-7.5-6.5 0 4.5 2.5 6.5 7.5 6.5zM12 10.5c0-4 2.5-6.5 7.5-6.5 0 4.5-2.5 6.5-7.5 6.5z'/%3E%3C/svg%3E"); }
+  [data-ic="book"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 6.5C10 5 7 4.5 3.5 4.5v14C7 18.5 10 19 12 20.5c2-1.5 5-2 8.5-2v-14C17 4.5 14 5 12 6.5zM12 6.5v14'/%3E%3C/svg%3E"); }
+  [data-ic="mark"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11v17L12 16.200 6.5 20.5z'/%3E%3C/svg%3E"); }
+  [data-ic="brush"] { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5a8.5 8.5 0 1 0 0 17c1.5 0 2-1 1.6-2.2-.5-1.5.4-2.8 2-2.8h2.2c1.7 0 2.7-1.300 2.7-3 0-5-3.8-9-8.5-9zM7.5 12v.01M9.5 8v.01M14.5 8v.01'/%3E%3C/svg%3E"); }
+
+  /* ── 책갈피 ── */
+  #markHint { display: block; margin-top: 2px; word-break: keep-all; }
+  .vn { z-index: 1; cursor: pointer; }
+  .vn:hover, .verse.marked .vn { color: var(--accent); font-weight: 700; }
+  .verse.marked .line { background: linear-gradient(transparent 62%, var(--accent-soft) 62%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .verse.flash { animation: flash 1.8s; }
+  @keyframes flash { 0%, 50% { background-color: var(--accent-soft); } }
+  @media (pointer: coarse) { #lines { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; } }
+  #vmenu { position: fixed; inset: auto; margin: 0; width: 210px; padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--raise); color: var(--ink); box-shadow: 0 14px 40px rgba(0,0,0,.25); }
+  #vmenu b { display: block; padding: 8px 12px 6px; font-size: 12px; font-weight: 500; color: var(--muted); }
+  #vmenu button { width: 100%; min-height: 42px; justify-content: flex-start; gap: 10px; padding: 0 12px; border-radius: 11px; color: var(--ink); font-size: 14px; }
+  #vmenu button:hover, #vmenu button:focus-visible { background: var(--accent-soft); outline: 0; }
+  #markList:not(.mark-empty) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 32px 24px; }
+  .vcard { container-type: inline-size; position: relative; aspect-ratio: 4 / 5; margin: 0; border-radius: 18px; overflow: hidden; background: center / cover no-repeat; box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 10px 28px rgba(0,0,0,.1); }
+  .vcard > div { position: absolute; inset: 10% 10% var(--low); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-family: var(--read); }
+  .vcard blockquote { margin: 0; font-size: calc(var(--k) * .25cqw); line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  .vcard figcaption { margin-top: 5cqw; font: 500 3.3cqw var(--sans); opacity: .8; }
+  .picker { display: flex; gap: 10px; margin: 14px -30px 0; padding: 4px 30px 10px; overflow-x: auto; }
+  .picker button { flex: none; width: 70px; padding: 0; background: none !important; font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .picker i { display: flex; align-items: center; justify-content: center; height: 84px; margin-bottom: 6px; border-radius: 10px; background: center / cover; box-shadow: inset 0 0 0 1px rgba(128,128,128,.3); font: normal 18px var(--read); }
+  .picker [aria-pressed="true"] { color: var(--ink); font-weight: 700; }
+  .picker [aria-pressed="true"] i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #decoPick { display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
+  #decoPick button { width: auto; letter-spacing: -.3px; }
+  #decoPick i { height: 70px; }
+  #deco, #share { max-height: calc(100dvh - 24px); overflow-y: auto; }
+  #decoCard { width: 200px; margin: 14px auto 0; }
+  .vtail { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 8px; }
+  .vtail button { flex-direction: column; gap: 4px; padding: 8px 0; font-size: 12px; white-space: nowrap; }
+  .vtail button::before { width: 20px; height: 20px; }
+  .vtail button:hover { background: none; color: var(--accent); }
+  .off .vcard { opacity: .35; }
+  .off .vtail { grid-template-columns: 1fr; }
+  .mark-empty { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); align-items: center; gap: 28px 56px; }
+  .mark-empty h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; word-break: keep-all; }
+  .mark-empty p { margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+
+  .wrap { width: 100%; min-width: 0; max-width: 1080px; margin: 0 auto; padding-block: 36px 40px;
     padding-left: max(clamp(32px, 5vw, 72px), env(safe-area-inset-left, 0px)); padding-right: max(clamp(32px, 5vw, 72px), env(safe-area-inset-right, 0px)); }
 
-  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-left: -12px; }
-  .title { display: flex; align-items: center; gap: 4px; min-width: 0; }
-  h1 { font-family: var(--serif); font-size: 17px; font-weight: 700; margin: 0; white-space: nowrap; }
+  header { display: flex; align-items: center; gap: 8px 36px; flex-wrap: wrap; }
+  h1 { font-family: var(--serif); font-size: 19px; font-weight: 700; margin: 0; white-space: nowrap; }
+  h1 a { color: var(--ink); text-decoration: none; }
+  .menu { display: flex; gap: 28px; flex: 1; }
+  .menu a { display: inline-flex; align-items: center; justify-content: center; gap: 7px; position: relative; padding: 8px 0 6px; border-bottom: 2px solid transparent; color: var(--muted); font-size: 16px; text-decoration: none; text-align: center; }
+  .menu a:hover { color: var(--ink); }
+  .menu a[aria-current] { color: var(--ink); font-weight: 700; border-color: var(--accent); }
+  .menu .dot::after { content: ''; align-self: flex-start; margin: 4px 0 0 -4px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); } /* 오늘 할 분량이 남음 */
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
   .tools { display: flex; align-items: center; margin-right: -12px; white-space: nowrap; }
 
-  /* 해·달 토글: 동그라미가 있는 쪽이 지금 화면 */
-  .theme, #settings .theme:hover { position: relative; display: flex; align-items: center; justify-content: space-between; width: 60px; height: 32px; padding: 0 8px; border-radius: 99px; background: var(--line); color: var(--muted); }
   .gear { display: flex; padding: 8px; }
   .gear svg { width: 22px; height: 22px; }
-  .theme svg { position: relative; width: 16px; height: 16px; }
-  .theme .knob { position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); transform: translateX(28px); transition: transform .2s; }
-  :root[data-theme="light"] .theme .knob { transform: none; }
-  .theme .moon, :root[data-theme="light"] .theme .sun { color: var(--on-accent); }
-  :root[data-theme="light"] .theme .moon { color: var(--muted); }
 
-  /* ── 이어 쓰기 줄: 단추가 없을 때도 자리를 비워 둬서 상자가 움직이지 않음 ── */
-  .where { display: flex; align-items: center; justify-content: flex-end; height: 36px; margin: 18px 0 10px; }
-  #resumeBtn { margin-right: -12px; white-space: nowrap; color: var(--accent); font-weight: 500; }
-
-  /* ── 성경 사이드바 ── */
-  .side { position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; height: 100dvh; display: flex; flex-direction: column;
-    background: var(--side); padding-left: env(safe-area-inset-left, 0px); }
-  .side-head { display: flex; align-items: center; justify-content: space-between; min-height: 80px; padding: 24px 12px 12px 22px; }
-  .side-head h2 { font-family: var(--serif); font-size: 19px; margin: 0; }
-  #sideClose { display: none; }
-  .side-body { position: relative; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 20px; }
-  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 4px 16px 20px; padding: 4px; border-radius: 12px; background: var(--bg); }
-  .tabs button { padding: 7px 4px; font-family: var(--serif); font-size: 16px; line-height: 1.3; }
-  .tabs small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 400; font-variant-numeric: tabular-nums; }
-  .tabs button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-  .book { display: block; width: 100%; text-align: left; padding: 10px 12px; font-size: 15px; line-height: 1.4; color: var(--ink); }
-  .book .row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .book .ct { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .book .mini { display: block; height: 2px; background: var(--line); border-radius: 9px; margin-top: 6px; overflow: hidden; }
-  .book .mini i { display: block; height: 100%; background: var(--accent); }
-  .book.here .nm { color: var(--accent); font-weight: 700; }
-  .book.full .ct { color: var(--accent); }
-  .chap-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 8px 6px 22px; }
-  .chap { position: relative; height: 34px; padding: 0; font-size: 13px; text-align: center; font-variant-numeric: tabular-nums; }
-  .chap.done { background: var(--accent-soft); color: var(--accent); }
-  .chap.part::after { content: ''; position: absolute; left: 7px; bottom: 4px; height: 2px; border-radius: 2px; width: calc((100% - 14px) * var(--p, .5)); min-width: 5px; background: currentColor; }
-  .chap.part { color: var(--accent); }
-  .chap.cur, .chap.cur:hover { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  /* ── 본문 위 한 줄: 지금 쓰는 챌린지, 쓰다 만 곳 ── */
+  .where { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 36px; margin: 18px 0 10px; }
+  #whereText { color: var(--accent); font-weight: 500; overflow-wrap: anywhere; min-width: 0; }
+  #resumeBtn { margin: 0 -12px 0 auto; white-space: nowrap; }
 
   /* ── 필사 화면 ── */
   .board { cursor: text; }
   .board-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 24px 36px 22px; }
   .board-head h2 { font-family: var(--serif); font-size: 30px; line-height: 1.25; letter-spacing: -.5px; margin: 0; }
+  #goBtn { display: flex; align-items: center; gap: 10px; margin: -4px -10px; padding: 4px 10px; border-radius: 12px; color: var(--ink); text-align: left; }
+  #goBtn:hover { background: var(--accent-soft); color: var(--accent); }
+  #goBtn svg { width: 14px; flex: none; color: var(--accent); }
+  /* 권과 장 고르기 창 */
+  #goto { max-width: 560px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  #goto .cats { margin: 0 0 16px; }
+  .books { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+  .books button { padding: 10px 4px; background: var(--bg); color: var(--ink); font-size: 14px; }
+  .books button[aria-current] { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+  #goto .chaps { max-height: none; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 6px; }
+  #goto .chaps button { height: 44px; color: var(--ink); }
+  #goto .chaps .done { background: var(--accent-soft); color: var(--accent); }
+  #goto .chaps [aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
   .head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
   #verSel, .pick { height: 34px; padding: 0 34px 0 16px; border: 0; border-radius: 99px; background-color: var(--accent-soft); color: var(--accent); font: 500 14px var(--sans); }
   /* 드롭다운: 화살표와 펼친 목록을 사이트 모양에 맞춤 (안 되는 브라우저는 기본 목록) */
@@ -128,20 +188,28 @@
 
   /* 장 전체를 흐리게 깔고, 친 글자가 그 위에 덧입혀짐 */
   .paper { background: var(--raise); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-  .board.focused .paper { border-color: var(--accent); }
-  .text { position: relative; height: calc(100vh - 385px); min-height: 360px; margin: 30px 20px 30px 36px; overflow-y: auto; overscroll-behavior: contain; padding-right: 16px; font-family: var(--read); font-size: var(--fs, 22px); line-height: 1.55; padding-left: 2em; }
+  .text { position: relative; height: calc(100vh - 385px); min-height: 360px; margin: 30px 20px 30px 36px; overflow-y: auto; overscroll-behavior: contain; padding-right: 16px; font-family: var(--read); font-size: var(--fs, 22px); line-height: var(--lh, 1.55); padding-left: 2em; }
+  /* 꾸미기: 종이 무늬, 커서 모양, 절 번호 */
+  [data-paper="line"] .verse { background: linear-gradient(var(--line), var(--line)) 0 100% / 100% 1px no-repeat, repeating-linear-gradient(transparent 0 calc(1lh - 1px), var(--line) calc(1lh - 1px) 1lh); }
+  [data-paper="grid"] :is(.paper, #demo) { background-image: linear-gradient(var(--rule) 1px, transparent 1px), linear-gradient(90deg, var(--rule) 1px, transparent 1px); background-size: 24px 24px; }
+  [data-paper="dot"] :is(.paper, #demo) { background-image: radial-gradient(var(--line) 1.4px, transparent 1.6px); background-size: 20px 20px; }
+  :root { --rule: color-mix(in srgb, var(--line) 55%, transparent); }
+  [data-cur="under"] { --cur: inset 0 -3px 0; }
+  [data-cur="box"] { --cur: inset 0 0 0 1.5px; }
+  [data-vn="off"] .vn { display: none; }
+  [data-vn="off"] .text { padding-left: 0; }
   .verse { position: relative; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; color: var(--ghost); }
   .verse + .verse { margin-top: .8em; }
-  .vn { position: absolute; left: -3.6em; width: 2.6em; text-align: left; font-size: .55em; line-height: 2.82; color: var(--muted); font-family: var(--sans); user-select: none; }
+  .vn { position: absolute; left: -3.6em; width: 2.6em; text-align: left; font-size: .55em; line-height: calc(var(--lh, 1.55) / .55); color: var(--muted); font-family: var(--sans); user-select: none; }
   .ch { position: relative; border-radius: 3px; }
-  .ch.ok { color: var(--ink); }
+  .ch.ok { color: var(--pen, var(--ink)); }
   .ch.bad, .ch.comp { color: transparent; }
   .ch.bad { background: var(--bad-bg); }
   .ch .y { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: pre; line-height: 1; }
   .ch.gap { display: inline-block; width: 1em; white-space: pre; }
   .ch.bad .y { color: var(--bad); }
   .ch.comp .y { color: var(--comp); }
-  .board.focused .ch.cursor { box-shadow: inset 2px 0 0 var(--accent); animation: blink 1.1s steps(1) infinite; }
+  .board.focused .ch.cursor, #demo .ch.cursor { box-shadow: var(--cur, inset 2px 0 0) var(--accent); animation: blink 1.1s steps(1) infinite; }
   .ch.extra { color: var(--bad); background: var(--bad-bg); text-decoration: line-through; }
   @keyframes blink { 50% { box-shadow: none; } }
   /* 실제 입력칸은 투명하게 지금 치는 줄 위에 겹쳐 둠 (한글 입력기 동작용) */
@@ -157,26 +225,20 @@
   .actions .spacer { flex: 1; }
 
   /* ── 오늘 쓴 장 ── */
-  .records { margin-top: 128px; }
-  .records h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 24px; }
   .summary { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-bottom: 28px; }
   .summary .stat b { display: block; }
-  .about { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.8; word-break: keep-all; }
-  .about p { margin: 0; }
-  .goals { margin-bottom: 32px; }
-  .goal { display: block; width: 100%; padding: 12px 0; text-align: left; color: var(--ink); background: none; border-radius: 0; }
-  .goal .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .goal .nm { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
-  .goal .pct { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .goal .bar { display: block; height: 4px; margin-top: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .goal .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
-  button.goal:hover { background: none; }
-  button.goal:hover .nm { color: var(--accent); }
+  /* ── 푸터 ── */
+  .foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+  .foot strong { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); }
+  .foot p { margin: 4px 0 0; }
+  .foot nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -12px; }
+  .foot small { flex-basis: 100%; font-size: 12px; }
+  #src p { margin: 0 0 14px; font-size: 14px; line-height: 1.7; word-break: keep-all; }
+  #src b { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; padding: 14px 8px 14px 0; border-top: 1px solid var(--line); }
   th { font-weight: 400; color: var(--muted); font-size: 12px; border: 0; }
   td.num { font-variant-numeric: tabular-nums; }
-  .empty { color: var(--muted); padding: 24px 0; border-top: 1px solid var(--line); }
 
   dialog { border: 0; border-radius: 18px; padding: 30px; background: var(--raise); color: var(--ink); max-width: 400px; width: calc(100% - 32px); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
   dialog::backdrop { background: rgba(8,12,10,.6); }
@@ -187,13 +249,103 @@
   dialog button:not(.primary):hover { background: var(--line); }
 
 
-  /* ── 챌린지 ── */
-  #chalBtn { display: flex; align-items: center; gap: 6px; margin-right: 6px; padding: 6px 14px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
-  #chalBtn i { min-width: 20px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font: 500 12px/20px var(--sans); text-align: center; }
-  #chal { max-width: 580px; max-height: calc(100dvh - 32px); overflow-y: auto; }
   .chal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .chal-top h3 { margin: 0; }
-  #chal h4 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 36px 0 12px; }
+  /* ── 챌린지 페이지, 기록 페이지 ── */
+  .page { padding-top: 56px; min-height: calc(100vh - 340px); }
+  .page-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .page h2 { font-family: var(--serif); font-size: 28px; line-height: 1.3; letter-spacing: -.5px; margin: 0; word-break: keep-all; }
+  .page-top p { margin: 6px 0 0; font-size: 15px; color: var(--muted); word-break: keep-all; }
+  /* ── 절기 추천: 사진 위에 오늘의 말씀과 모으기 ── */
+  #pg-challenge { padding-top: 28px; }
+  #season { margin-bottom: 72px; }
+  .hero { display: flex; flex-direction: column; justify-content: space-between; gap: 190px; padding: 40px 32px 32px; border-radius: 28px;
+    background: linear-gradient(transparent 250px, var(--hb) 440px), var(--img) 70% 0 / max(100%, 968px) auto no-repeat var(--hb); }
+  .hero h2 { font-size: 38px; }
+  .hero p { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
+  .hero h2 + p { margin: 10px 0 0; font-size: 16px; font-weight: 400; word-break: keep-all; }
+  .hero-cards { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
+  .hero-cards > div { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px; border-radius: 22px; background: var(--raise); color: var(--ink); box-shadow: 0 10px 34px rgba(0,0,0,.16); }
+  .hero-cards h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 16px; font-size: 15px; font-weight: 700; }
+  .hero-cards h3 span { font-size: 13px; font-weight: 500; color: var(--muted); }
+  .hero-cards strong { font-family: var(--serif); font-size: 26px; line-height: 1.3; }
+  .hero-cards small { margin: 4px 0 18px; font-size: 13px; color: var(--muted); word-break: keep-all; }
+  .hero-cards .go { margin-top: auto; min-height: 46px; border-radius: 99px; }
+  .hero-cards .go:not(.primary) { border: 1px solid var(--line); color: var(--accent); font-weight: 500; }
+  .stamps { display: grid; grid-template-columns: repeat(5, 1fr) 1.5fr; gap: 10px; align-items: center; }
+  .stamps i { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; max-width: 52px; width: 100%; margin: auto; border: 1.5px dashed var(--ghost); border-radius: 50%; font: 500 14px var(--sans); color: var(--muted); }
+  .stamps i.on { border: 2px solid var(--accent); background: center / cover; }
+  .stamps i.next { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
+  .stamps button { grid-column: 6; grid-row: 1 / span 2; position: relative; align-self: center; justify-self: end; width: 100%; max-width: 92px; aspect-ratio: 4 / 5; padding: 0; border-radius: 12px; background: center / cover !important; box-shadow: 0 4px 14px rgba(0,0,0,.2); overflow: hidden; opacity: 1; }
+  .stamps button:disabled::after { content: '선물'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--raise) 45%, transparent); backdrop-filter: blur(5px); color: var(--ink); font: 700 13px var(--sans); }
+  .hero-cards .tip { margin: 16px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); word-break: keep-all; }
+  #mineBox { margin-bottom: 80px; }
+  #chalMine { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
+  #chalMine .card { min-width: 0; margin: 0; padding: 24px; background: var(--raise); }
+  #chalMine .card strong { font-size: 20px; }
+  .chal-head .bar { margin: 14px 0 0; }
+  .chal-head .desc { margin-top: 10px; font-size: 14px; }
+  #addBtn { flex: none; border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px; color: var(--accent); font-weight: 500; }
+  #addBtn:hover { border-color: var(--accent); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cats button { padding: 9px 18px; border-radius: 99px; background: var(--raise); box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; }
+  .cats button:hover { color: var(--accent); }
+  .cats button[aria-pressed="true"] { background: var(--accent); box-shadow: none; color: var(--on-accent); font-weight: 500; }
+  .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
+  .preset { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 0 22px 20px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--raise); text-align: left; color: var(--ink); word-break: keep-all; white-space: normal; }
+  .preset i { flex: none; align-self: stretch; height: 150px; margin: 0 -22px 18px; background: 50% 72% / cover; }
+  .preset:hover { border-color: var(--accent); }
+  .preset:disabled { background: var(--raise); }
+  .preset small { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--muted); }
+  .preset strong { font-family: var(--serif); font-size: 21px; line-height: 1.4; }
+  .preset span { margin-top: 4px; font-size: 14px; }
+  .preset .len { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--muted); }
+  .preset .len { display: inline-flex; align-items: center; gap: 5px; }
+  .preset b { color: var(--accent); font-weight: 700; }
+  #logList { margin-top: 64px; }
+  #logList h3, .records h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 8px; }
+  .log-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 18px 0; border-top: 1px solid var(--line); border-radius: 0; text-align: left; color: var(--ink); font-size: 15px; }
+  .log-row:hover { background: none; color: var(--accent); }
+  button.log-row { display: flex; justify-content: flex-start; }
+  .log-row::before { color: var(--accent); }
+  .log-row span { margin-left: auto; font-size: 13px; color: var(--muted); text-align: right; }
+  /* 챌린지 추가하기 창 */
+  #add { max-width: 620px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; max-height: 190px; overflow-y: auto; margin-top: 8px; }
+  .chaps button { height: 38px; padding: 0; background: var(--bg); font-variant-numeric: tabular-nums; }
+  .chaps button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .picked { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; min-height: 34px; font-size: 13px; color: var(--muted); }
+  .picked button { padding: 6px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; white-space: normal; text-align: left; }
+  .form .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .form .row .desc { font-size: 13px; color: var(--muted); }
+  .form .row button { white-space: nowrap; }
+  .card li small { font-family: var(--sans); font-size: 11px; color: var(--muted); }
+  /* 한 주씩 보여 주는 날짜 도장 */
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px -6px 6px; }
+  .week button { width: 100%; max-width: 46px; justify-self: center; display: grid; gap: 4px; justify-items: center; padding: 6px 0; font-size: 11px; }
+  .week b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .week .done b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .week .now { color: var(--accent); font-weight: 700; }
+  .week .now:not(.done) b { border-color: var(--accent); }
+  .week [aria-pressed="true"] { background: var(--accent-soft); }
+  .card .move { margin: 0 -8px; }
+  .chal-head .desc.ok { color: var(--accent); font-weight: 500; }
+  .card .tail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 14px -8px -10px; padding-top: 8px; border-top: 1px solid var(--line); }
+  .card .tail button { flex-direction: column; gap: 4px; padding: 8px 0; font-size: 12px; }
+  .card .tail button::before { width: 20px; height: 20px; }
+  .card .tail button:hover { background: none; color: var(--accent); }
+  .card .tail [data-ic="trash"]:hover { color: var(--bad); }
+  button.primary.danger { background: var(--bad); color: var(--bg); }
+  /* 참여 기록 달력 */
+  #log .big { margin: 4px 0 24px; }
+  .cal-top { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 6px; font-weight: 500; }
+  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 0; justify-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .cal small { color: var(--muted); font-size: 11px; padding-bottom: 4px; }
+  .cal span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; color: var(--muted); }
+  .cal .in { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+  .cal .today { outline: 2px solid var(--accent); outline-offset: 1px; }
+  #shareImg { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; background: var(--bg); }
+  .card li.here label.ck { color: var(--accent); font-weight: 700; }
   .card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
   .card .row, .card.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .card strong { font-family: var(--serif); font-size: 18px; overflow-wrap: anywhere; }
@@ -201,10 +353,10 @@
   .card .pct { white-space: nowrap; }
   .card .bar { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 14px 0; }
   .card .bar div { height: 100%; background: var(--accent); }
-  .card .day { font-weight: 500; text-align: center; }
+  .card .day { font-size: 13px; color: var(--muted); }
   .card ul { list-style: none; margin: 8px 0; padding: 0; }
   .card li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; }
+  .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; font-family: var(--serif); font-size: 18px; }
   .card label.ck:has(:checked) { color: var(--muted); }
   .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); font-size: 17px; line-height: 1; }
   .face svg { width: 100%; height: 100%; color: var(--accent); opacity: .75; }
@@ -223,11 +375,23 @@
   .toast { border: 0; inset: auto auto 32px 50%; transform: translateX(-50%); margin: 0; max-width: calc(100vw - 32px); width: max-content; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--bg); text-align: center; }
   .set { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); font-size: 15px; }
   label.set { cursor: pointer; }
+  #settings { max-width: 460px; max-height: calc(100dvh - 32px); overflow-y: auto; padding-top: 0; }
+  .set-top { position: sticky; top: 0; z-index: 2; margin: 0 -30px; padding: 24px 30px 14px; background: var(--raise); }
+  #demo { height: 92px; display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 12px; border: 1px solid var(--line); border-radius: 14px; background-color: var(--raise); font-family: var(--read); font-size: min(var(--fs, 22px), 26px); line-height: var(--lh, 1.55); }
+  #settings h4 { margin: 22px 0 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  .set.col { display: block; padding: 14px 0 16px; }
+  .sw { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+  .sw button, .sw label { position: relative; width: 36px; height: 36px; padding: 0; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(128,128,128,.35); cursor: pointer; }
+  #settings .sw button:hover { background: var(--c); }
+  .sw [aria-pressed="true"], .sw label.on { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .sw label { background: conic-gradient(#d9534f, #e0a030, #6fa84f, #3f9fa8, #4f6fc0, #a055b0, #d9534f); }
+  .sw label:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .sw input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
   .set input[type="range"] { width: 150px; accent-color: var(--accent); }
   #fsNow { display: inline-block; min-width: 28px; text-align: center; font-weight: 500; }
   .stats .left b { color: var(--accent); }
-  #chal input[type="checkbox"], .set input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
-  #chal button { white-space: nowrap; }
+  .card input[type="checkbox"], .set input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  .card button { white-space: nowrap; }
   .card .quiet { font-size: 12px; }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .form label { display: block; min-width: 0; font-size: 13px; color: var(--muted); }
@@ -236,28 +400,30 @@
   .form select { padding-right: 32px; field-sizing: fixed; }
   @supports (appearance: base-select) { .form select { display: flex; } }
 
-  .backdrop { position: fixed; inset: 0; z-index: 19; background: rgba(8,12,10,.6); }
-  /* 좁은 화면: 사이드바는 버튼을 누르면 왼쪽에서 열림 */
-  @media (max-width: 899px) {
-    .layout, .layout.side-off { display: block; }
-    .side, .layout.side-off .side { display: flex; position: fixed; left: 0; top: 0; bottom: 0; height: auto; z-index: 20; width: min(310px, 86vw);
-      padding-top: env(safe-area-inset-top, 0px); visibility: hidden; transform: translateX(-100%); transition: transform .2s, visibility .2s; }
-    .layout.drawer .side { visibility: visible; transform: none; }
-    #sideClose { display: block; }
-    .book { padding-block: 10px; }
-    .chap { height: 40px; }
-  }
-  @media (min-width: 900px) { .backdrop { display: none; } }
   @media (max-width: 600px) {
-    .wrap { padding-block: 18px 88px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
-    h1 { font-size: 15px; }
+    .wrap { padding-block: 18px 32px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+    header { gap: 10px; }
+    .tools { margin-left: auto; }
+    .menu { order: 3; flex: 1 0 100%; gap: 0; border-bottom: 1px solid var(--line); }
+    .chal-top button[data-ic] { padding-inline: 8px; }
+    .menu a { flex: 1 1 auto; gap: 5px; padding: 10px 0; font-size: 15px; }
+    .mark-empty { grid-template-columns: 1fr; }
+    .page { padding-top: 32px; }
+    .page h2 { font-size: 24px; }
+    #pg-challenge { padding-top: 0; }
+    #season { margin-bottom: 56px; }
+    .hero { gap: 130px; min-height: 0; margin: 0 -20px; padding: 28px 20px 24px; border-radius: 0 0 26px 26px; background: linear-gradient(transparent 260px, var(--hb) 420px), var(--img) 78% 0 / auto 440px no-repeat var(--hb); }
+    .hero h2 { font-size: 30px; }
+    .hero-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .hero-cards > div { padding: 20px; }
+    #mineBox { margin-bottom: 56px; }
+    #chalMine .card { padding: 18px; }
+    .cats button { padding: 8px 14px; font-size: 14px; }
+    .preset i { height: 130px; }
     .tools button { padding-inline: 8px; }
     .where { margin: 8px 0 6px; }
-    #chalBtn { padding: 5px 10px; margin-right: 2px; }
-    #chalBtn .nm { display: none; }
     .board-head { padding: 18px 18px 14px; }
     .actions { margin-top: 32px; }
-    .records { margin-top: 96px; }
     .board-head h2 { font-size: 25px; }
     .stats { width: 100%; justify-content: space-between; gap: 8px; }
     .paper { border-radius: 16px; }
@@ -266,54 +432,39 @@
     .actions button { padding-inline: 10px; }
     .actions button.primary { padding-inline: 16px; }
     .summary { gap: 16px 28px; }
-    #chal { padding: 24px 16px; }
-    .form label:has([type="number"]), .form label:has([type="date"]) { grid-column: 1 / -1; }
+    #add { padding: 22px 18px; }
+    .form label:has([type="date"]) { grid-column: 1 / -1; }
     th, td { font-size: 13px; }
   }
-  @media (max-width: 400px) { h1 .lbl { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .board.focused .ch.cursor { animation: none; }
-    .progress div, .side, .knob { transition: none !important; }
+    .progress div, .knob { transition: none !important; }
   }
 </style>
 </head>
 <body>
-<div class="layout" id="layout">
-<aside class="side" id="side" aria-label="성경 목차">
-  <div class="side-head"><h2>성경 목차</h2><button id="sideClose">닫기</button></div>
-  <div class="tabs" id="tabs">
-    <button data-nt="0" aria-controls="otBooks">구약<small id="otCount"></small></button>
-    <button data-nt="1" aria-controls="ntBooks">신약<small id="ntCount"></small></button>
-  </div>
-  <div class="side-body" id="sideBody">
-    <div id="otBooks"></div>
-    <div id="ntBooks"></div>
-  </div>
-</aside>
 <div class="wrap">
   <header>
-    <div class="title">
-      <button id="sideBtn" aria-controls="side">☰ 목차</button>
-      <h1>하루한장<span class="lbl"> 성경 필사</span></h1>
-    </div>
+    <h1><a href="#write">하루한장</a></h1>
+    <nav class="menu" id="menu" aria-label="메뉴"><a href="#write" data-ic="pen">필사</a><a href="#challenge" data-ic="flag">챌린지</a><a href="#mark" data-ic="mark">책갈피</a><a href="#record" data-ic="cal">기록</a></nav>
     <div class="tools">
-      <button id="chalBtn" hidden></button>
       <button id="setBtn" class="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.18-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.9 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button id="meBtn" hidden></button>
     </div>
   </header>
 
-  <div class="where"><button id="resumeBtn" hidden></button></div>
+  <div id="pg-write">
+  <div class="where"><span id="whereText"></span><button data-ic="pen" id="resumeBtn" hidden></button></div>
 
   <main class="board" id="board">
     <div class="paper">
     <div class="board-head">
-      <div class="head"><h2 id="pTitle"></h2>
+      <div class="head"><h2><button id="goBtn" title="다른 장으로 바꾸기" aria-haspopup="dialog"><span id="pTitle"></span><svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5"/></svg></button></h2>
         <select id="verSel" aria-label="번역본"><option value="krv">개역한글</option><option value="web">English (WEB)</option></select></div>
       <div class="stats">
         <div class="stat left" id="sLeftBox" hidden><b id="sLeft" role="timer"></b><span>남은 시간</span></div>
         <div class="stat" id="sCpmBox"><b id="sCpm">0</b><span>타수</span></div>
-        <div class="stat"><b id="sAcc">100%</b><span>정확도</span></div>
+        <div class="stat" id="sAccBox"><b id="sAcc">100%</b><span>정확도</span></div>
         <div class="stat"><b id="sProg">0 / 0</b><span>절</span></div>
       </div>
     </div>
@@ -322,38 +473,55 @@
       <div id="lines"></div>
       <input id="typer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="흐린 글자를 따라 입력하세요">
     </div></div>
-    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 앞부분도 지우기(⌫)로 되돌아가 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span></div>
+    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 앞부분도 지우기(⌫)로 되돌아가 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span> <span id="markHint"></span></div>
   </main>
 
   <div class="actions">
-    <button id="prevChap">← 이전 장</button>
-    <button id="quitBtn" hidden>시간 도전 그만두기</button>
+    <button data-ic="left" id="prevChap">이전 장</button>
+    <button data-ic="stop" id="quitBtn" hidden>타임 챌린지 그만두기</button>
     <span class="spacer"></span>
-    <button id="nextBtn" class="primary">다음 장 →</button>
+    <button data-ic="pen" id="nextBtn" class="primary">다음 장</button>
   </div>
 
+  </div>
+
+  <div class="page" id="pg-challenge" hidden>
+    <section id="season"></section>
+    <section id="mineBox">
+      <div class="page-top"><div><h2>하고 있는 챌린지</h2></div></div>
+      <div id="chalMine"></div>
+    </section>
+    <section>
+      <div class="page-top"><div><h2>어떤 말씀을 써볼까요?</h2><p>여러 성경에서 골라 담은 말씀 꾸러미예요. 누르면 바로 시작해요.</p></div><button data-ic="plus" id="addBtn">직접 만들기</button></div>
+      <div id="addList" class="presets"></div>
+    </section>
+  </div>
+
+  <div class="page" id="pg-mark" hidden>
+    <div class="page-top"><div><h2>내 책갈피</h2><p id="markSub"></p></div></div>
+    <div id="markList"></div>
+  </div>
+
+  <div class="page" id="pg-record" hidden>
+    <div class="page-top"><h2>오늘 쓴 말씀</h2></div>
   <section class="records">
-    <h3>오늘 쓴 장</h3>
     <div class="summary">
       <div class="stat"><b id="rToday">0</b><span>오늘 쓴 글자</span></div>
       <div class="stat"><b id="rTodayCh">0</b><span>오늘 마친 장</span></div>
       <div class="stat"><b id="rBest">0</b><span>최고 타수</span></div>
     </div>
-    <div class="goals">
-      <div class="goal"><span class="row"><span class="nm">성경 전체</span><span class="pct" id="ovText"></span></span><span class="bar"><i id="ovBar"></i></span></div>
-      <div id="chalGoals"></div>
-    </div>
     <div id="recTable"></div>
   </section>
+    <section id="logList"></section>
+  </div>
 
-  <footer class="about">
-    <p>하루한장 성경 필사는 창세기부터 요한계시록까지 성경 66권 1,189장을 키보드로 한 장씩 따라 쓰는 무료 온라인 성경 필사 사이트예요. 로그인 없이 바로 쓸 수 있고, 잠언 한 달이나 성경 1년 1독 챌린지로 성경 타자 연습과 통독을 함께할 수 있어요.</p>
-    <p>본문: 성경전서 개역한글판(대한성서공회, 1961), World English Bible</p>
+  <footer class="foot">
+    <div><strong>하루한장 성경 필사</strong><p>하루 한 장, 말씀을 따라 쓰며 마음에 새겨요.</p></div>
+    <nav aria-label="사이트 메뉴"><button data-ic="share" id="footShare">사이트 공유하기</button><button data-ic="info" id="footSrc">출처</button></nav>
+    <small>© 2026 하루한장</small>
   </footer>
 
 </div>
-</div>
-<div class="backdrop" id="backdrop" hidden></div>
 
 <dialog id="result">
   <h3 id="rHead"></h3>
@@ -365,42 +533,78 @@
   </div>
   <div class="msg" id="rMsg"></div>
   <div class="actions" style="margin:28px 0 0">
-    <button id="rClose">닫기</button>
+    <button data-ic="x" id="rClose">닫기</button><button data-ic="share" id="rShare">공유하기</button>
     <span class="spacer"></span>
-    <button id="rNext" class="primary">다음 장 →</button>
+    <button data-ic="pen" id="rNext" class="primary">다음 장</button>
   </div>
 </dialog>
 
-<dialog id="chal" aria-labelledby="chalTitle">
-  <div class="chal-top"><h3 id="chalTitle">챌린지</h3><button id="chalClose">닫기</button></div>
-  <div id="chalMine"></div>
-  <h4>새로 시작하기</h4>
-  <div id="chalPresets"></div>
-  <h4>시간 안에 쓰기</h4>
-  <form class="card form" id="timeForm">
-    <label>성경<select name="book"></select></label>
-    <label>장<select name="chap"></select></label>
-    <label class="wide">제한 시간<select name="min"></select></label>
-    <div class="wide row"><span class="desc" id="timeCalc" aria-live="polite"></span><button class="primary">도전</button></div>
-  </form>
-  <h4>챌린지 만들기</h4>
-  <form class="card form" id="chalForm">
-    <label class="wide">이름<input name="name" maxlength="30" required placeholder="예: 사복음서 한 달"></label>
-    <label>어디부터<select name="from"></select></label>
-    <label>어디까지<select name="to"></select></label>
-    <label>며칠 동안<input name="days" type="number" min="1" inputmode="numeric" required value="30"></label>
-    <label>시작하는 날<input name="start" type="date" required></label>
-    <div class="wide row"><span class="desc" id="chalCalc" aria-live="polite"></span><button class="primary">만들기</button></div>
+<dialog id="goto" aria-labelledby="gotoTitle">
+  <div class="chal-top"><h3 id="gotoTitle"></h3><button data-ic="x" id="gotoClose">닫기</button></div>
+  <div id="gotoBody"></div>
+</dialog>
+
+<dialog id="src" aria-labelledby="srcTitle">
+  <div class="chal-top"><h3 id="srcTitle">출처</h3><button data-ic="x" id="srcClose">닫기</button></div>
+  <p><b>한글 성경</b>성경전서 개역한글판, 대한성서공회, 1961</p>
+  <p><b>영어 성경</b>World English Bible</p>
+  <p><b>타자 소리</b>Freesound의 CC0 녹음</p>
+  <p><b>글씨체</b>Google Fonts의 무료 글꼴 (SIL OFL)</p>
+</dialog>
+
+<dialog id="add" aria-labelledby="addTitle">
+  <div class="chal-top"><h3 id="addTitle">나만의 챌린지</h3><button data-ic="x" id="addClose">닫기</button></div>
+  <form class="form" id="chalForm">
+    <label class="wide">쓸 장 고르기<select name="book"></select></label>
+    <div class="wide">
+      <div class="row"><span class="desc">띄엄띄엄 골라도 되고, 여러 권을 섞어도 돼요</span><button data-ic="check" type="button" id="allChap"></button></div>
+      <div class="chaps" id="chaps" role="group" aria-label="장"></div>
+      <div class="picked" id="picked"></div>
+    </div>
+    <label class="wide">챌린지 이름<input name="name" maxlength="30"></label>
+    <label>며칠 동안<input name="days" type="number" min="1" inputmode="numeric" required></label>
+    <label>타임 챌린지<select name="min"></select></label>
+    <label class="wide">시작하는 날<input name="start" type="date" required></label>
+    <div class="wide row"><span class="desc" id="chalCalc" aria-live="polite"></span><button data-ic="play" class="primary" id="chalMake">시작하기</button></div>
   </form>
 </dialog>
 
+<dialog id="log" aria-labelledby="logTitle">
+  <div class="chal-top"><h3 id="logTitle"></h3><button data-ic="x" id="logClose">닫기</button></div>
+  <div id="logBody"></div>
+  <p class="note" id="logEnd"></p>
+  <div class="actions" style="margin:20px 0 0"><button data-ic="trash" id="logDrop">챌린지 삭제</button><span class="spacer"></span><button data-ic="share" class="primary" id="logShare">공유하기</button></div>
+</dialog>
+
+<div id="vmenu" popover="manual" role="menu" aria-labelledby="vmName"><b id="vmName"></b><button role="menuitem" data-do="mark" data-ic="mark"></button><button role="menuitem" data-do="card" data-ic="share">말씀 카드 공유</button><button role="menuitem" data-do="copy" data-ic="copy">말씀 복사</button></div>
+
+<dialog id="drop" aria-labelledby="dropTitle">
+  <h3 id="dropTitle">챌린지를 삭제할까요?</h3>
+  <p class="note" id="dropText"></p>
+  <div class="actions" style="margin:24px 0 0"><button id="dropNo" data-ic="x">취소</button><span class="spacer"></span><button class="primary danger" id="dropYes" data-ic="trash">삭제</button></div>
+</dialog>
+
+<dialog id="deco" aria-labelledby="decoTitle">
+  <div class="chal-top"><h3 id="decoTitle">디자인 고르기</h3><button data-ic="x" id="decoClose">닫기</button></div>
+  <div id="decoCard"></div>
+  <div class="picker" id="decoPick" role="group" aria-label="카드 디자인"></div>
+  <div class="actions" style="margin:16px 0 0"><span class="spacer"></span><button class="primary" data-ic="check" id="decoOk">이걸로 할게요</button></div>
+</dialog>
+
+<dialog id="share" aria-labelledby="shareTitle">
+  <div class="chal-top"><h3 id="shareTitle">공유하기</h3><button data-ic="x" id="shareClose">닫기</button></div>
+  <img id="shareImg" alt="">
+  <div class="picker" id="sharePick" role="group" aria-label="카드 디자인" hidden></div>
+  <div class="actions" style="margin:20px 0 0"><button data-ic="copy" id="shareCopy">글 복사</button><span class="spacer"></span><button data-ic="save" id="shareSave">그림 저장</button><button data-ic="send" class="primary" id="shareSend">보내기</button></div>
+</dialog>
+
 <dialog id="me" aria-labelledby="meTitle">
-  <div class="chal-top"><h3 id="meTitle">내 프로필</h3><button id="meClose">닫기</button></div>
+  <div class="chal-top"><h3 id="meTitle">내 프로필</h3><button data-ic="x" id="meClose">닫기</button></div>
   <form id="meForm">
     <div class="form"><label class="wide">이름<input name="name" maxlength="20" required autocomplete="nickname"></label></div>
     <div class="faces" id="faces" role="group" aria-label="프로필 사진"></div>
     <p class="note">이름과 사진은 같은 챌린지에 참여한 사람에게 보여요.</p>
-    <div class="actions" style="margin:20px 0 0"><button type="button" id="outBtn">로그아웃</button><span class="spacer"></span><button class="primary">저장</button></div>
+    <div class="actions" style="margin:20px 0 0"><button data-ic="out" type="button" id="outBtn">로그아웃</button><span class="spacer"></span><button class="primary" data-ic="check">저장</button></div>
     <p class="note" id="syncMsg" aria-live="polite"></p>
   </form>
 </dialog>
@@ -409,14 +613,14 @@
   <div class="sub" style="margin:0">함께할 사람에게 이 링크를 보내세요</div>
   <h3 id="linkTitle"></h3>
   <div class="form"><label class="wide"><input id="linkUrl" readonly aria-label="초대 링크"></label></div>
-  <div class="actions" style="margin:20px 0 0"><button id="linkClose">닫기</button><span class="spacer"></span><button id="linkSend">보내기</button><button class="primary" id="linkCopy">링크 복사</button></div>
+  <div class="actions" style="margin:20px 0 0"><button data-ic="x" id="linkClose">닫기</button><span class="spacer"></span><button data-ic="send" id="linkSend">보내기</button><button data-ic="copy" class="primary" id="linkCopy">링크 복사</button></div>
 </dialog>
 
 <dialog id="invite" aria-labelledby="invTitle">
   <div class="sub" style="margin:0">챌린지에 초대받았어요</div>
   <h3 id="invTitle"></h3>
   <p class="note" id="invDesc"></p>
-  <div class="actions" style="margin:24px 0 0"><button id="invClose">나중에</button><span class="spacer"></span><button class="primary" id="invJoin">참여하기</button></div>
+  <div class="actions" style="margin:24px 0 0"><button data-ic="later" id="invClose">나중에</button><span class="spacer"></span><button data-ic="flag" class="primary" id="invJoin">참여하기</button></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" popover="manual"></div>
@@ -424,24 +628,32 @@
 <dialog id="moved" aria-labelledby="movedTitle">
   <h3 id="movedTitle">새 주소로 이사했어요</h3>
   <p class="note">이제 <b>haruhanjang-bible.web.app</b>에서 만나요. 여기서 쓴 기록을 가져가려면 먼저 구글로 로그인해 주세요. 새 주소에서 다시 로그인하면 이어져요.</p>
-  <div class="actions" style="margin:24px 0 0"><button id="movedClose">여기서 로그인하기</button><span class="spacer"></span><button class="primary" id="movedGo">새 주소로 가기 →</button></div>
+  <div class="actions" style="margin:24px 0 0"><button data-ic="in" id="movedClose">여기서 로그인하기</button><span class="spacer"></span><button data-ic="send" class="primary" id="movedGo">새 주소로 가기</button></div>
 </dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
-  <div class="chal-top"><h3 id="setTitle">설정</h3><button id="setClose">닫기</button></div>
-  <div class="set"><span>화면 밝기</span>
-      <button id="themeBtn" class="theme" role="switch" aria-label="다크 모드" title="밝은 화면 / 어두운 화면">
-        <span class="knob"></span>
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
-      </button>
+  <div class="set-top">
+    <div class="chal-top"><h3 id="setTitle">설정</h3><button data-ic="x" id="setClose">닫기</button></div>
+    <div id="demo" aria-hidden="true"><div class="verse"><span class="ch ok">태초에 하나님이 </span><span class="ch cursor">천</span>지를</div></div>
   </div>
+  <h4>색상</h4>
+  <div class="set col"><span>대표 색</span><div class="sw" id="swMain"></div></div>
+  <div class="set col"><span>내가 쓴 글자 색</span><div class="sw" id="swPen"></div></div>
+  <label class="set">바탕<select id="optBg" class="pick"><option value="tint">대표 색에 맞춤</option><option value="plain">깨끗한 무채색</option><option value="cream">따뜻한 종이색</option><option value="dark">어두운 밤색</option></select></label>
+  <h4>본문</h4>
   <label class="set">글씨체<select id="optFont" class="pick"></select></label>
   <div class="set"><span>글자 크기</span><span><button id="fsDown" aria-label="글자 작게">가-</button><b id="fsNow"></b><button id="fsUp" aria-label="글자 크게">가+</button></span></div>
+  <label class="set">줄 간격<select id="optLh" class="pick"><option value="1.4">좁게</option><option value="1.55">보통</option><option value="1.8">넓게</option><option value="2.1">아주 넓게</option></select></label>
+  <label class="set">종이 무늬<select id="optPaper" class="pick"><option value="">없음</option><option value="line">줄 노트</option><option value="grid">모눈</option><option value="dot">점</option></select></label>
+  <label class="set">커서 모양<select id="optCur" class="pick"><option value="bar">세로 막대</option><option value="under">밑줄</option><option value="box">네모</option></select></label>
+  <label class="set">절 번호 보이기<input type="checkbox" id="optVn"></label>
+  <h4>타자</h4>
   <label class="set">타수 보이기<input type="checkbox" id="optCpm"></label>
+  <label class="set">정확도 보이기<input type="checkbox" id="optAcc"></label>
   <label class="set">가만히 있으면 타수 멈추기<input type="checkbox" id="optPause"></label>
   <label class="set">타자 소리<select id="optSound" class="pick"><option value="">끄기</option><option value="rainy">Rainy 75 · 크리미</option><option value="yellow">가테론 황축 · 윤활</option><option value="gblack">가테론 흑축 · 묵직</option><option value="violet">하코 바이올렛 · 포근</option><option value="red">체리 적축 · 부드러움</option><option value="brown">체리 갈축 · 도각도각</option><option value="blue">체리 청축 · 찰칵찰칵</option></select></label>
   <label class="set" id="volRow">소리 크기<input type="range" id="optVol" min="10" max="100" step="10"></label>
+  <div class="set"><span></span><button id="setReset" data-ic="again">처음 설정으로 되돌리기</button></div>
 </dialog>
 
 <script>
@@ -514,7 +726,59 @@ function app(BIBLE) {
   let bibleDone = new Set(store.get('tt.bibleDone', []));     // 다 쓴 장
   let partial = store.get('tt.partial', {});                  // 쓰다 만 장: { 'b:c': [친 줄들] }
   let last = store.get('tt.last', null);                      // 마지막으로 쓴 곳 { b, c, v, done, t }
-  let opt = { cpm: true, pause: true, sound: 'rainy', vol: 50, font: 'batang', ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기, 타자 소리와 크기, 글씨체
+  // 설정: 타수·정확도·절 번호 보이기, 쉬면 타수 멈추기, 타자 소리와 크기, 글씨체, 대표 색, 글자 색, 바탕, 줄 간격, 종이 무늬, 커서
+  const OPT = { cpm: true, acc: true, vn: true, pause: true, sound: 'rainy', vol: 50, font: 'batang', color: '', pen: '', bg: 'dark', lh: '1.55', paper: '', cur: 'bar' };
+  let opt = { ...OPT, ...store.get('tt.opt', {}) };
+  // 예전에 화면 밝기로 고른 것을 바탕 색으로 이어받음
+  if (store.get('tt.theme', 'dark') !== 'light') opt.bg = 'dark'; else if (opt.bg === 'dark') opt.bg = 'tint';
+
+  // ── 색상: 고른 색 하나로 화면 전체 색을 만듦. 글자가 잘 보이도록 밝기는 알아서 맞춤 ──
+  const OLIVE = '#47704f';
+  const COLORS = [['', OLIVE, '올리브'], ['#2f6f8f', 0, '바다'], ['#4a5fa8', 0, '남색'], ['#7a5a9e', 0, '라벤더'], ['#b0527a', 0, '장미'], ['#b4553a', 0, '벽돌'], ['#94690a', 0, '꿀'], ['#7a5c45', 0, '커피'], ['#5c6266', 0, '회색']];
+  const PENS = [['', 'var(--ink)', '기본'], ['accent', 'var(--accent)', '대표 색'], ['#2b4c9b', 0, '파란 잉크'], ['#6b4a2f', 0, '갈색 잉크'], ['#6a3d8f', 0, '보라 잉크'], ['#1f6b5c', 0, '청록 잉크']];
+  function toHsl(hex) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
+    const M = Math.max(r, g, b), m = Math.min(r, g, b), d = M - m, l = (M + m) / 2;
+    const h = !d ? 0 : M === r ? ((g - b) / d + 6) % 6 : M === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    return [h * 60, d ? d / (1 - Math.abs(2 * l - 1)) * 100 : 0, l * 100];
+  }
+  function toHex(h, s, l) {
+    const a = s / 100 * Math.min(l / 100, 1 - l / 100);
+    return '#' + [0, 8, 4].map((n) => { const k = (n + h / 30) % 12; return Math.round(255 * (l / 100 - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+  }
+  const lum = (hex) => [1, 3, 5].reduce((t, i, n) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return t + [.2126, .7152, .0722][n] * (v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); }, 0);
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((m, n) => n - m); return (x + .05) / (y + .05); };
+  function fit(hex, on, min, dark) { // 바탕 위에서 잘 읽힐 때까지 밝게 또는 어둡게
+    let [h, s, l] = toHsl(hex), c = hex;
+    if (dark) s = Math.min(s, 60);
+    while (contrast(c, on) < min && l > 0 && l < 100) { l = Math.max(0, Math.min(100, l + (dark ? 1 : -1))); c = toHex(h, s, l); }
+    return c;
+  }
+  function palette(dark) {
+    if (!opt.color && (opt.bg === 'tint' || opt.bg === 'dark')) return dark
+      ? { bg: '#1b2220', side: '#161c1a', raise: '#25302c', ink: '#f0f2ea', muted: '#96a39c', ghost: '#84928b', line: '#2d3834', accent: '#b5d3a7', 'accent-soft': '#2b3a32', 'on-accent': '#18211b' }
+      : { bg: '#f8faf5', side: '#eff3ea', raise: '#ffffff', ink: '#222b26', muted: '#66736b', ghost: '#87948c', line: '#dce3d8', accent: OLIVE, 'accent-soft': '#dfeada', 'on-accent': '#ffffff' };
+    const main = opt.color || OLIVE, [mh, ms] = toHsl(main), k = Math.min(1, ms / 25);
+    const [h, t] = opt.bg === 'plain' ? [0, 0] : opt.bg === 'cream' ? [40, 1.7] : [mh, k];
+    const c = (s, l) => toHex(h, s * t, l);
+    const soft = toHex(mh, (dark ? 18 : 38) * k, dark ? 21 : 89);
+    return {
+      ...(dark ? { bg: c(11, 12), side: c(11, 10), raise: c(12, 17), ink: c(12, 94), muted: c(7, 65), ghost: c(6, 57), line: c(11, 25) }
+        : { bg: c(32, 97), side: c(28, 94), raise: opt.bg === 'cream' ? '#fffdf7' : '#ffffff', ink: c(11, 15), muted: c(6, 41), ghost: c(6, 55), line: c(17, 87) }),
+      accent: fit(main, soft, dark ? 7 : 4.6, dark), 'accent-soft': soft, 'on-accent': dark ? toHex(mh, 15 * k, 11) : '#ffffff',
+    };
+  }
+  function applySkin() {
+    const css = (dark) => {
+      const p = palette(dark);
+      p.pen = !opt.pen ? p.ink : opt.pen === 'accent' ? p.accent : fit(opt.pen, p.raise, 5.5, dark);
+      return Object.entries(p).map(([k, v]) => `--${k}:${v}`).join(';');
+    };
+    let el = $('#skin');
+    if (!el) { el = document.createElement('style'); el.id = 'skin'; document.head.append(el); }
+    el.textContent = `:root:root{${css(true)}}:root:root[data-theme="light"]{${css(false)}}`;
+    store.set('tt.skin', el.textContent);
+  }
   if (['key', 'type', 'drop', 'bell'].includes(opt.sound)) opt.sound = 'rainy'; // 예전 소리를 고른 사람
   // 글씨체: 모두 구글 폰트의 무료 글꼴(SIL OFL). [이름, 글꼴, 크기 배율(손글씨는 작아 보여서)]
   const FONTS = {
@@ -526,12 +790,12 @@ function app(BIBLE) {
   let partT = store.get('tt.partT', {});                      // 쓰다 만 장을 마지막으로 고친 때
   let cut = store.get('tt.cut', {});                          // 그 장을 끝까지 쓴 때 (다른 기기의 옛 조각을 버리는 기준)
   let gone = store.get('tt.gone', {});                        // 그만둔 챌린지
+  let got = store.get('tt.got', {});                          // 절기 선물로 받은 카드 디자인 { 이름: 받은 때 }
+  let marks = store.get('tt.marks', {});                      // 책갈피 { '권:장:절': { a: 넣은 때, t: 고친 때, s: 카드 디자인, x: 뺐으면 1 } }. 영어는 앞에 'web:'
+  const takenOut = new Set();                                 // 책갈피 페이지에서 방금 뺀 것 (다시 넣을 수 있게 남겨 둠)
   let prof = store.get('tt.prof', null);                      // 프로필 { name, photo, t }
-  let sideOn = store.get('tt.side', true);                    // 넓은 화면에서 사이드바를 펼쳐 둘지
   let fs = store.get('tt.fs', window.innerWidth < 600 ? 18 : 22);
   if (!BIBLE[bpos.b] || !BIBLE[bpos.b].c[bpos.c]) bpos = { b: 0, c: 0 };
-  let tocNT = bpos.b >= OT; // 사이드바에서 신약 탭을 보고 있는지
-  let tocBook = bpos.b; // 사이드바에서 장 번호를 펼친 권 (-1: 모두 접음)
 
   // ── 연습 상태 ──
   let lines = [], verseOf = [], firstOf = [], idx = 0, done = [];
@@ -544,82 +808,75 @@ function app(BIBLE) {
   const typer = $('#typer');
   document.documentElement.style.setProperty('--fs', fs + 'px');
 
-  // ── 목차 ──
-  function doneIn(b) { return BIBLE[b].c.reduce((n, _, c) => n + (bibleDone.has(saveKey(b, c)) ? 1 : 0), 0); }
-  function chapGrid(b) {
-    const bk = BIBLE[b];
-    return '<div class="chap-grid">' + bk.c.map((_, c) => {
-      const k = saveKey(b, c);
-      let cls = 'chap', style = '', title = `${bk.n} ${c + 1}장`;
-      if (bibleDone.has(k)) { cls += ' done'; title += ' · 다 씀'; }
-      else if (partial[k] && partial[k].length) {
-        const total = chapterLines(b, c).L.length;
-        cls += ' part'; style = ` style="--p:${(partial[k].length / total).toFixed(2)}"`;
-        title += ` · ${partial[k].length}/${total}줄 씀`;
-      }
-      if (b === bpos.b && c === bpos.c) cls += ' cur';
-      return `<button class="${cls}"${style} data-chap="${c}" title="${title}" aria-label="${title}">${c + 1}</button>`;
-    }).join('') + '</div>';
+  // ── 페이지: 필사(#write), 챌린지(#challenge), 책갈피(#mark), 기록(#record) ──
+  let page = 'write';
+  function showPage(name) {
+    if (timed && name !== 'write') { setCtx(null); openChapter(bpos.b, bpos.c); } // 타임 챌린지 중에 나가면 그만둠
+    const moved = page !== name;
+    page = name;
+    for (const x of ['write', 'challenge', 'mark', 'record']) $(`#pg-${x}`).hidden = x !== name;
+    document.querySelectorAll('#menu a').forEach((a) => { if (a.hash === `#${name}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    if (name === 'challenge') renderChal();
+    if (name === 'record') renderRecords();
+    closeMenu();
+    if (moved) takenOut.clear();
+    if (name === 'mark') renderMarks();
+    if (name === 'write') { renderBoard(); followLine(true); typer.focus({ preventScroll: true }); }
+    if (moved) window.scrollTo(0, 0);
   }
-  function bookBtn(b) {
-    const bk = BIBLE[b], n = doneIn(b), total = bk.c.length, open = b === tocBook;
-    const cls = ['book', n === total ? 'full' : '', b === bpos.b ? 'here' : ''].join(' ');
-    return `<button class="${cls}" data-book="${b}" aria-expanded="${open}"><span class="row"><span class="nm">${bk.n}</span>` +
-      `<span class="ct">${n} / ${total}장</span></span>${n ? `<span class="mini"><i style="width:${n / total * 100}%"></i></span>` : ''}</button>` +
-      (open ? chapGrid(b) : '');
+  function goPage(name) {
+    if (page !== name) history.pushState(null, '', `#${name}`);
+    showPage(name);
   }
+  // 주소에 맞는 페이지. 초대 링크 같은 다른 주소면 null
+  const pageOf = () => (location.hash.match(/^#(write|challenge|mark|record)$/) || [])[1] || null;
+  window.addEventListener('popstate', () => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); showPage(pageOf() || (location.hash ? page : firstPage())); });
+  const firstPage = () => (chals.length || last ? 'write' : 'challenge'); // 처음 온 사람은 챌린지부터 고르게
+
   // 마지막으로 쓴 곳에서 이어 쓸 장
   function whereInfo() {
     if (!last || !BIBLE[last.b]) return null;
     const v = last.ver || 'krv', tag = v === ver ? '' : ` (${VER_NAME[v]})`;
     let { b, c } = last;
     if (last.done && ++c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
-    return { go: { b, c, ver: v }, label: `${BIBLE[b].n} ${c + 1}장${tag} ${last.done ? '쓰기' : '이어 쓰기'} →` };
+    return { go: { b, c, ver: v }, label: `${BIBLE[b].n} ${c + 1}장${tag} ${last.done ? '쓰기' : '이어 쓰기'}` };
   }
-  function renderToc() {
-    const n = countDone();
-    $('#ovBar').style.width = (n / TOTAL * 100) + '%';
-    $('#ovText').textContent = `${n.toLocaleString()} / ${TOTAL.toLocaleString()}장 · ${(Math.floor(n / TOTAL * 1000) / 10).toFixed(1)}%`;
-    const w = whereInfo();
-    $('#resumeBtn').hidden = !w || (w.go.b === bpos.b && w.go.c === bpos.c && w.go.ver === ver && !finished);
-    if (w) {
-      $('#resumeBtn').textContent = w.label;
-      $('#resumeBtn').dataset.go = JSON.stringify(w.go);
-    }
-
-    const range = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
-    const sum = (bs) => bs.reduce((s, b) => s + doneIn(b), 0);
-    const tot = (bs) => bs.reduce((s, b) => s + BIBLE[b].c.length, 0);
-    const ot = range(0, OT), nt = range(OT, BIBLE.length);
-    $('#otBooks').innerHTML = ot.map(bookBtn).join('');
-    $('#ntBooks').innerHTML = nt.map(bookBtn).join('');
-    $('#otBooks').hidden = tocNT; $('#ntBooks').hidden = !tocNT;
-    document.querySelectorAll('#tabs button').forEach((t) => t.setAttribute('aria-pressed', (t.dataset.nt === '1') === tocNT));
-    $('#otCount').textContent = `${sum(ot)} / ${tot(ot)}장`;
-    $('#ntCount').textContent = `${sum(nt)} / ${tot(nt)}장`;
-
+  // 챌린지를 따라 쓰는 중이면 { id, d: 며칠째 }, 원하는 장만 쓸 때는 null
+  let ctx = store.get('tt.ctx', null);
+  const ctxChal = () => ctx && chals.find((ch) => ch.id === ctx.id);
+  function setCtx(c) { ctx = c; store.set('tt.ctx', c); }
+  function startWrite(b, c, from = null) { setCtx(from); timed = null; goPage('write'); openChapter(b, c, from && (ctxChal() || {}).min); renderChal(); }
+  // 그날 분량에서 지금 장 말고 아직 안 쓴 것
+  const nextItem = (ch) => (planOf(ch)[ctx.d - 1] || []).find((x) => !ch.done[x.k] && (x.b !== bpos.b || x.c !== bpos.c));
+  function nextLabel() {
+    const ch = ctxChal();
+    if (!ch) return '다음 장';
+    const x = nextItem(ch);
+    return x ? `다음: ${itemName(x)}` : '확인';
   }
-  // 지금 쓰는 권이 사이드바 안에서 보이게
-  function revealBook() {
-    const el = $('.book.here'), box = $('#sideBody');
-    if (!el) return;
-    const top = el.getBoundingClientRect().top - box.getBoundingClientRect().top;
-    if (top < 40 || top > box.clientHeight - 120) box.scrollTop += top - 48;
+  function goNext() {
+    const ch = ctxChal();
+    if (!ch) return moveChapter(1);
+    const x = nextItem(ch);
+    if (x) startWrite(x.b, x.c, ctx); else goPage('challenge');
   }
-  const isNarrow = () => window.matchMedia('(max-width: 899px)').matches;
-  function setDrawer(open) {
-    $('#layout').classList.toggle('drawer', open);
-    $('#backdrop').hidden = !open;
-    if (open) { tocNT = bpos.b >= OT; renderToc(); revealBook(); $('#sideClose').focus({ preventScroll: true }); }
+  function renderWhere() {
+    const ch = ctxChal();
+    $('#whereText').textContent = ch ? `${ch.name} · ${ctx.d}일차${ch.min ? ` · 타임 ${ch.min}분` : ''}` : '';
+    $('#prevChap').hidden = !!ch;
+    $('#nextBtn').textContent = nextLabel();
+    $('#nextBtn').hidden = !!ch && !nextItem(ch);
+    const w = whereInfo(); // 쓰다 만 다른 장이 있으면 돌아가는 단추
+    $('#resumeBtn').hidden = !w || last.done || (w.go.b === bpos.b && w.go.c === bpos.c && w.go.ver === ver);
+    if (w) { $('#resumeBtn').textContent = w.label; $('#resumeBtn').dataset.go = JSON.stringify(w.go); }
   }
-  function applySide() { $('#layout').classList.toggle('side-off', !sideOn); }
 
   // ── 장 펼치기 ──
   function openChapter(b, c, min) {
     timed = min ? { min, ms: min * 60000, end: 0 } : null;
     $('#sLeftBox').hidden = $('#quitBtn').hidden = !timed;
     if (timed) showLeft(timed.ms);
-    bpos = { b, c }; tocBook = b; tocNT = b >= OT;
+    bpos = { b, c };
     store.set('tt.bible', bpos);
     ({ L: lines, V: verseOf, first: firstOf } = chapterLines(b, c));
     const saved = (!timed && partial[saveKey(b, c)]) || [];
@@ -630,7 +887,8 @@ function app(BIBLE) {
     typer.value = ''; composing = false; pendingEnter = false; backed = 0;
     $('#pTitle').textContent = chapName(b, c);
     $('#prevChap').disabled = b === 0 && c === 0;
-    renderToc(); revealBook(); renderBoard(); renderStats();
+    renderWhere(); renderBoard(); renderStats();
+    if (page !== 'write') return;
     typer.focus({ preventScroll: true });
     $('#text').scrollTop = 0; followLine(true); window.scrollTo(0, 0);
   }
@@ -669,7 +927,7 @@ function app(BIBLE) {
     // 긴 절은 안에서 나눠 치지만, 보이기는 한 문단으로 이어지게
     let h = '';
     lines.forEach((t, i) => {
-      if (firstOf[i]) h += `${i ? '</div>' : ''}<div class="verse"><span class="vn">${verseOf[i]}</span>`;
+      if (firstOf[i]) h += `${i ? '</div>' : ''}<div class="verse${isMarked(markKey(verseOf[i])) ? ' marked' : ''}" data-v="${verseOf[i]}"><span class="vn" title="책갈피">${verseOf[i]}</span>`;
       else h += ' ';
       if (i < done.length) h += `<span class="line">${lineHtml(t, done[i].typed, false)}</span>`;
       else if (i === idx && !finished) h += `<span class="line" id="current">${lineHtml(t, typer.value, true)}</span>`;
@@ -751,7 +1009,7 @@ function app(BIBLE) {
     const k = saveKey(bpos.b, bpos.c);
     const full = idx >= lines.length, v = verseOf[idx - 1];
     if (!timed || full) {
-      last = { b: bpos.b, c: bpos.c, v, done: full, t: Date.now(), ver };
+      last = { b: bpos.b, c: bpos.c, v, done: full, t: Date.now(), ver, ctx };
       store.set('tt.last', last);
       markTyped(bpos.b, bpos.c, full || verseOf[idx] !== v ? v : v - 1, full);
     }
@@ -765,7 +1023,7 @@ function app(BIBLE) {
         store.set('tt.partial', partial); store.set('tt.partT', partT);
         changed(20000);
       }
-      renderBoard(); renderStats(); renderToc(); followLine();
+      renderBoard(); renderStats(); renderWhere(); followLine();
     }
   }
   // Enter: 줄을 다 쳤을 때만 넘어감. 화면에서 줄이 바뀌는 자리면 띄어쓰기로 받아 줌
@@ -906,7 +1164,7 @@ function app(BIBLE) {
     const title = chapName(bpos.b, bpos.c);
     bibleDone.add(saveKey(bpos.b, bpos.c));
     store.set('tt.bibleDone', [...bibleDone]);
-    renderBoard(); renderToc();
+    renderBoard(); renderWhere(); renderChal();
     $('#bar').style.width = '100%';
     const ms = Math.max(active, 1000);
     const cpm = Math.round(acc.keys / (ms / 60000));
@@ -931,12 +1189,18 @@ function app(BIBLE) {
     else msg = '속도보다 정확도를 먼저 챙기면 타수는 저절로 올라가요.';
     doneSound();
     $('#rHead').textContent = '한 장을 마쳤어요!';
-    $('#rNext').textContent = '다음 장 →';
+    const ch = ctxChal();
+    $('#rNext').textContent = nextLabel(); $('#rNext').dataset.ic = ch && !nextItem(ch) ? 'check' : 'pen'; $('#rClose').hidden = !!ch && !nextItem(ch); $('#rShare').hidden = !ch || leftOn(ch, ctx.d) > 0;
+    if (ch && !leftOn(ch, ctx.d)) {
+      const all = doneN(ch) === planOf(ch).flat().length;
+      $('#rHead').textContent = all ? '챌린지를 완주했어요!' : `${ctx.d}일차를 마쳤어요!`;
+      $('#rTitle').textContent = `${title} · ${ch.name}`;
+    }
     if (timed) {
       const left = timed.end - Date.now();
       $('#quitBtn').hidden = true;
       $('#rHead').textContent = '시간 안에 성공!';
-      msg = `${timed.min}분 도전에서 ${clock(left)} 남기고 끝까지 썼어요.${saveBest(left, acc.correct) ? ' 🎉 최고 기록이에요!' : ''}`;
+      msg = `타임 챌린지 ${timed.min}분에서 ${clock(left)} 남기고 끝까지 썼어요.${saveBest(left, acc.correct) ? ' 🎉 최고 기록이에요!' : ''}`;
     }
     $('#rMsg').textContent = msg;
     renderRecords();
@@ -966,19 +1230,19 @@ function app(BIBLE) {
     typer.blur(); showLeft(0);
     $('#quitBtn').hidden = true;
     $('#rHead').textContent = '시간이 다 됐어요';
-    $('#rTitle').textContent = `${chapName(bpos.b, bpos.c)} · ${timed.min}분 도전`;
+    $('#rTitle').textContent = `${chapName(bpos.b, bpos.c)} · 타임 챌린지 ${timed.min}분`;
     $('#rCpm').textContent = Math.round(keys / (Math.max(active, 1000) / 60000));
     $('#rAcc').textContent = (judged ? Math.round(correct / judged * 100) : 100) + '%';
     $('#rChars').textContent = correct.toLocaleString();
     const rate = Math.floor(correct / lines.join('').length * 100);
     $('#rMsg').textContent = `이 장의 ${rate}%를 썼어요.${saveBest(0, correct) ? ' 🎉 최고 기록이에요!' : ''}`;
-    $('#rNext').textContent = '다시 도전 →';
+    $('#rNext').textContent = '다시 도전'; $('#rNext').dataset.ic = 'again'; $('#rClose').hidden = false; $('#rShare').hidden = true;
     timed.over = true;
     $('#result').showModal();
   }
-  $('#quitBtn').addEventListener('click', () => openChapter(bpos.b, bpos.c));
+  $('#quitBtn').addEventListener('click', () => startWrite(bpos.b, bpos.c));
   // 시간이 다 된 창을 닫으면 원래 쓰던 곳으로
-  $('#result').addEventListener('close', () => { if (finished && timed && timed.over) openChapter(bpos.b, bpos.c); });
+  $('#result').addEventListener('close', () => { if (finished && timed && timed.over) startWrite(bpos.b, bpos.c); });
 
   // ── 오늘 쓴 장 ──
   function renderRecords() {
@@ -988,7 +1252,7 @@ function app(BIBLE) {
     $('#rToday').textContent = todays.reduce((s, r) => s + r.chars, 0).toLocaleString();
     $('#rTodayCh').textContent = todays.length;
     $('#rBest').textContent = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
-    if (!todays.length) { $('#recTable').innerHTML = '<div class="empty">오늘은 아직 끝까지 쓴 장이 없어요. 한 장을 마치면 여기에 쌓여요.</div>'; return; }
+    if (!todays.length) { $('#recTable').innerHTML = ''; return; }
     $('#recTable').innerHTML = `<table><thead><tr><th>시각</th><th>장</th><th>타수</th><th>정확도</th></tr></thead><tbody>${
       todays.map((r) => {
         const d = new Date(r.t);
@@ -999,39 +1263,99 @@ function app(BIBLE) {
   // ── 챌린지 ──
   // 챌린지 하나: { id, name, from, to, days, psalms, start: 'YYYY-MM-DD', done: { 분량키: 날짜 } }
   const PSALMS = 18;
-  const PRESETS = [
-    { name: '잠언 한 달 챌린지', desc: '31일 · 하루 1장', from: 19, to: 19, days: 31 },
-    { name: '성경 1년 1독 챌린지', desc: '365일 · 하루 3장쯤 + 시편 조금씩 매일', from: 0, to: 65, days: 365, psalms: true },
-    { name: '구약 1년 반독 챌린지', desc: '365일 · 구약 하루 2장쯤 + 시편 조금씩 매일', from: 0, to: OT - 1, days: 365, psalms: true },
+  // set: 띄엄띄엄 고른 장. '0'(창세기 전체) '0-4'(여러 권) '39:4-6'(마태복음 5~7장)을 '.'으로 잇고, '_'로 나누면 날마다 나란히 씀
+  // 여러 성경에서 골라 담은 말씀 꾸러미. img는 cards/ 안의 사진, from·to는 set에 든 첫 권과 끝 권
+  const ALL = [
+    { name: '마음이 지칠 때', desc: '울고 싶은 날부터 다시 일어나는 날까지', has: '욥기, 시편, 이사야, 요나, 마태복음, 로마서, 빌립보서 등', img: 'mist', from: 17, to: 49, set: '17:0.17:37.17:41.18:22.18:26.18:41.18:45.18:90.18:120.22:39-40.31.39:5.39:10.42:13.44:7.46:3.49:3', days: 21 },
+    { name: '예수님을 만나고 싶을 때', desc: '태어나신 밤부터 부활의 아침까지', has: '마태, 마가, 누가, 요한복음', img: 'w-easter', from: 39, to: 42, set: '41:0-1.39:2-6.40:3-5.41:9.41:14.41:18.42:2-3.42:5.42:8-10.42:12-16.40:13-14.42:19-20', days: 28 },
+    { name: '지혜가 필요할 때', desc: '말과 일, 돈과 시간을 다루는 법', has: '잠언, 전도서, 야고보서', img: 'window', from: 19, to: 58, set: '19.20.58', days: 48 },
+    { name: '사랑이 어려울 때', desc: '가족, 친구, 미운 사람까지 품는 마음', has: '창세기, 룻기, 누가복음, 고린도전서, 요한일서 등', img: 'cloud', from: 0, to: 61, set: '0:44.0:49.7.18:132.39:17.41:14.44:11.45:12.48:3-5.50:2.56.61', days: 21 },
+    { name: '기도하고 감사하고 싶을 때', desc: '성경 속 사람들의 기도를 따라 써요', has: '시편, 사무엘상, 다니엘, 누가복음, 데살로니가전서 등', img: 'leaf', from: 8, to: 51, set: '8:0-1.15:0.18:50.18:62.18:99.18:102.18:106.18:135.18:137.18:144.26:8.34:2.39:5.41:10.41:16-17.42:16.48:2.49:0.51:4', days: 21 },
+    { name: '믿음이 흔들릴 때', desc: '무엇을 왜 믿는지 천천히 다시', has: '로마서, 갈라디아서, 에베소서, 빌립보서, 히브리서', img: 'water', from: 44, to: 57, set: '44.47-49.57', days: 45 },
+    { name: '믿음의 사람들 이야기', desc: '아브라함, 요셉, 모세, 다윗, 에스더, 바울', has: '창세기, 출애굽기, 사무엘, 열왕기, 다니엘, 사도행전 등', img: 'hanji', from: 0, to: 43, set: '0:11.0:14.0:21.0:36.0:38.0:40.0:44.1:2.1:13.1:19.5:0.5:5.6:5-6.8:15-16.9:6.9:11.10:2.10:17-18.11:4.15:1.16:3.16:6.26:2.26:5.43:8.43:15.43:26', days: 30 },
+    { name: '하루 한 장, 신약 1독', desc: '예수님 이야기부터 새 하늘과 새 땅까지', has: '마태복음부터 요한계시록까지 27권', img: 'w-newyear', from: 39, to: 65, days: 260 },
+    { name: '성경 1년 1독', desc: '차례대로 쓰면서 시편도 매일 조금씩', has: '창세기부터 요한계시록까지 66권', img: 'night', from: 0, to: 65, days: 365, psalms: true },
   ];
+
+  // set을 [[권, 장], …] 묶음들로 풂. 남이 보낸 링크에서도 오므로 잘못된 값이면 null
+  function parseSet(set) {
+    if (typeof set !== 'string' || set.length > 3000) return null;
+    const seen = new Set(), out = [];
+    for (const part of set.split('_')) {
+      const list = [];
+      for (const t of part.split('.')) {
+        const m = t.match(/^(\d{1,2})(?:-(\d{1,2})|:(\d{1,3})(?:-(\d{1,3}))?)?$/);
+        if (!m) return null;
+        const b1 = +m[1], b2 = +(m[2] ?? b1);
+        if (b2 < b1 || !BIBLE[b2]) return null;
+        for (let b = b1; b <= b2; b++) {
+          const c1 = +(m[3] ?? 0), c2 = +(m[4] ?? m[3] ?? BIBLE[b].c.length - 1);
+          if (c2 < c1 || !BIBLE[b].c[c2]) return null;
+          for (let c = c1; c <= c2; c++) { if (seen.has(keyOf(b, c))) return null; seen.add(keyOf(b, c)); list.push([b, c]); }
+        }
+      }
+      out.push(list);
+    }
+    return out;
+  }
+  const strokeLen = {};
+  const strokesOf = (b, c) => (strokeLen[keyOf(b, c)] ??= [...BIBLE[b].c[c].join(' ')].reduce((s, x) => s + strokes(x), 0));
+  // 300타로 칠 때 하루 몇 분쯤 걸리는지
+  const minsOf = (p) => (p.mins ??= Math.max(1, Math.round(planOf(p).flat().reduce((s, x) => s + strokesOf(x.b, x.c) * (x.v1 ? (x.v2 - x.v1 + 1) / BIBLE[x.b].c[x.c].length : 1), 0) / p.days / 300)));
   let chals = store.get('tt.chals', []);
   const viewDay = {};   // 챌린지마다 지금 보고 있는 날
-  let dropId = null;    // '그만하기'를 한 번 누른 챌린지
   const saveChals = () => { store.set('tt.chals', chals); changed(1500); };
   const ymd = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const utcOf = (t) => { const [y, m, d] = t.split('-').map(Number); return Date.UTC(y, m - 1, d); };
-  const dayNo = (ch) => Math.round((utcOf(ymd()) - utcOf(ch.start)) / 864e5) + 1; // 시작하는 날이 1일차
-
+  const strOf = (u) => new Date(u).toISOString().slice(0, 10);
+  // 일정은 쓴 만큼만 나아감. 안 쓴 날은 저절로 다음 날로 밀리고, 미리 쓰면 그만큼 빨리 끝남
+  const doneDay = (ch, i) => planOf(ch)[i - 1].reduce((m, x) => (ch.done[x.k] > m ? ch.done[x.k] : m), ''); // 다 쓴 날짜
+  const undone = (ch) => planOf(ch).flatMap((p, i) => (p.some((x) => !ch.done[x.k]) ? [i + 1] : []));
+  // 오늘 할 일차. 오늘 다 쓴 일차가 있으면 그날, 없으면 아직 못 쓴 첫 일차. 시작 전이면 0 이하
+  function dayNo(ch) {
+    const now = ymd(), raw = Math.round((utcOf(now) - utcOf(ch.start)) / 864e5) + 1;
+    if (raw < 1) return raw;
+    for (let i = ch.days; i > 0; i--) if (!leftOn(ch, i) && doneDay(ch, i) === now) return i;
+    return undone(ch)[0] || ch.days;
+  }
+  // i일차를 쓴 날, 아직이면 오늘부터 하루에 하나씩 쓸 때의 날
+  function dateOf(ch, i) {
+    if (!leftOn(ch, i) && doneDay(ch, i)) return new Date(utcOf(doneDay(ch, i)));
+    const now = ymd(), d = dayNo(ch), wait = d > 0 && !leftOn(ch, d) ? 1 : 0;
+    return new Date(utcOf(now < ch.start ? ch.start : now) + (undone(ch).filter((x) => x < i).length + wait) * 864e5);
+  }
+  const joinedOn = (ch) => new Set(Object.values(ch.done).filter(Boolean)); // 참여한 날짜들
+  // 며칠 이어서 했는지. 오늘은 아직 안 했어도 됨
+  function streakOf(ch) {
+    const days = joinedOn(ch);
+    let n = 0;
+    for (let u = utcOf(ymd()), first = true; ; u -= 864e5, first = false) {
+      const t = strOf(u);
+      if (days.has(t)) n++;
+      else if (!first) return n;
+    }
+  }
   const plans = {};
   // 날마다 할 분량. 글자 수가 비슷하게 나누고, psalms면 시편 150편을 365토막으로 나눠 매일 하나씩
   function planOf(ch) {
-    const key = [ch.from, ch.to, ch.days, !!ch.psalms].join();
+    const key = [ch.from, ch.to, ch.days, !!ch.psalms, ch.set || ''].join();
     if (plans[key]) return plans[key];
-    const list = [];
-    for (let b = ch.from; b <= ch.to; b++) {
-      if (ch.psalms && b === PSALMS) continue;
-      BIBLE[b].c.forEach((vs, c) => list.push({ b, c, k: keyOf(b, c), len: vs.join('').length }));
-    }
-    const out = [];
-    let i = 0, rest = list.reduce((s, x) => s + x.len, 0);
-    for (let d = 0; d < ch.days; d++) {
-      const left = ch.days - d, goal = rest / left, day = [];
-      let sum = 0;
-      while (i < list.length && (!day.length || left === 1 ||
-        (list.length - i > left - 1 && Math.abs(sum + list[i].len - goal) < Math.abs(sum - goal)))) {
-        sum += list[i].len; day.push(list[i++]);
+    const tracks = ch.set ? parseSet(ch.set) : [[]];
+    if (!ch.set) for (let b = ch.from; b <= ch.to; b++) if (!ch.psalms || b !== PSALMS) BIBLE[b].c.forEach((_, c) => tracks[0].push([b, c]));
+    const out = Array.from({ length: ch.days }, () => []);
+    for (const track of tracks) {
+      const list = track.map(([b, c]) => ({ b, c, k: keyOf(b, c), len: BIBLE[b].c[c].join('').length }));
+      if (list.length < ch.days) { list.forEach((x, j) => out[Math.floor(j * ch.days / list.length)].push(x)); continue; } // 날보다 장이 적으면 고르게 띄움
+      let i = 0, rest = list.reduce((s, x) => s + x.len, 0);
+      for (let d = 0; d < ch.days; d++) {
+        const left = ch.days - d, goal = rest / left, day = [];
+        let sum = 0;
+        while (i < list.length && (!day.length || left === 1 ||
+          (list.length - i > left - 1 && Math.abs(sum + list[i].len - goal) < Math.abs(sum - goal)))) {
+          sum += list[i].len; day.push(list[i++]);
+        }
+        rest -= sum; out[d].push(...day);
       }
-      rest -= sum; out.push(day);
     }
     if (ch.psalms) {
       const size = BIBLE[PSALMS].c.map((v) => v.length), cut = size.map(() => 1);
@@ -1058,121 +1382,580 @@ function app(BIBLE) {
   function markTyped(b, c, v, full) {
     let hit = false;
     chals.forEach((ch) => planOf(ch).forEach((day) => day.forEach((x) => {
-      if (x.b === b && x.c === c && !ch.done[x.k] && (full || (x.v2 && x.v2 <= v))) { ch.done[x.k] = ymd(); ch.t = Date.now(); hit = true; }
+      if (x.b === b && x.c === c && !ch.done[x.k] && (!ch.min || (timed && timed.min <= ch.min)) && (full || (x.v2 && x.v2 <= v))) { ch.done[x.k] = ymd(); ch.t = Date.now(); hit = true; }
     })));
-    if (hit) { saveChals(); renderPill(); }
+    if (!hit) return;
+    saveChals(); renderChal();
+    const ch = ctxChal();
+    if (ch && !full && !leftOn(ch, ctx.d)) toast(`${ctx.d}일차 분량을 다 썼어요! 여기서 마쳐도 돼요.`);
   }
-  function renderPill() {
-    const on = chals.filter((ch) => dayNo(ch) >= 1 && dayNo(ch) <= ch.days);
-    const n = on.reduce((s, ch) => s + leftOn(ch, dayNo(ch)), 0);
-    $('#chalBtn').hidden = false;
-    $('#chalBtn').innerHTML = `<span>🏆</span><span class="nm">챌린지</span>${on.length ? `<i>${n || '✓'}</i>` : ''}`;
-    $('#chalBtn').title = !on.length ? '챌린지 하기' : n ? `챌린지 · 오늘 ${n}개 남음` : '챌린지 · 오늘 다 했어요';
-    $('#chalBtn').setAttribute('aria-label', $('#chalBtn').title);
-    // 아래쪽 '오늘 쓴 장'에 챌린지별 진행도
-    $('#chalGoals').innerHTML = chals.map((ch) => {
-      const total = planOf(ch).reduce((s, x) => s + x.length, 0), n = doneN(ch);
-      return `<button class="goal"><span class="row"><span class="nm">${esc(ch.name)}</span><span class="pct">${n === total ? '완주했어요!' : `${n.toLocaleString()} / ${total.toLocaleString()} · ${Math.floor(n / total * 100)}%`}</span></span><span class="bar"><i style="width:${n / total * 100}%"></i></span></button>`;
-    }).join('') || '<button class="goal"><span class="row"><span class="nm">챌린지</span><span class="pct">시작하기 →</span></span></button>';
+  function bestText(ch, x) {
+    const best = ch.min && store.get('tt.timed', {})[bestKey(x.b, x.c, ch.min)];
+    return best ? `<br><small>최고 기록 ${best.left ? `${clock(best.left)} 남김` : `${best.chars.toLocaleString()}자`}</small>` : '';
   }
   function chalCard(ch) {
-    const plan = planOf(ch), today = dayNo(ch), d = viewDay[ch.id] ?? Math.min(ch.days, Math.max(1, today));
+    const plan = planOf(ch), today = dayNo(ch), d = viewDay[ch.id] ?? Math.max(1, today);
     const total = plan.reduce((s, x) => s + x.length, 0), n = doneN(ch);
-    let late = 0, lateDay = 0;
-    for (let i = 1; i < today && i <= ch.days; i++) { const l = leftOn(ch, i); if (l && !lateDay) lateDay = i; late += l; }
-    const date = new Date(utcOf(ch.start) + (d - 1) * 864e5);
-    const id = `data-id="${ch.id}"`;
-    return `<div class="card"><div class="row"><strong>${esc(ch.name)}</strong><span class="pct">${n === total ? '완주했어요!' : `${n} / ${total} · ${Math.floor(n / total * 100)}%`}</span></div>
-      <div class="bar"><div style="width:${n / total * 100}%"></div></div>
-      <div class="row"><button ${id} data-go="${d - 1}" aria-label="전날"${d <= 1 ? ' disabled' : ''}>←</button>
-        <span class="day">${d}일차${d === today ? ' · 오늘' : ''} <span class="desc">${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일</span></span>
-        <button ${id} data-go="${d + 1}" aria-label="다음 날"${d >= ch.days ? ' disabled' : ''}>→</button></div>
-      <ul>${plan[d - 1].map((x) => `<li><label class="ck"><input type="checkbox" ${id} data-k="${x.k}"${ch.done[x.k] ? ' checked' : ''}>${itemName(x)}</label><button data-open="${keyOf(x.b, x.c)}">쓰기 →</button></li>`).join('')}</ul>
-      <div class="row">${late ? `<button class="quiet" ${id} data-go="${lateDay}">밀린 분량 ${late}개 보기</button>` : `<span class="desc">${today < 1 ? `${1 - today}일 뒤에 시작해요` : ''}</span>`}
-        <button class="quiet" ${id} data-drop>${dropId === ch.id ? '기록도 지워져요. 정말 그만할까요?' : '그만하기'}</button></div>${matesHtml(ch, today)}</div>`;
+    const left = leftOn(ch, today), todo = (plan[today - 1] || []).filter((x) => !ch.done[x.k]);
+    const joined = joinedOn(ch).has(ymd()), more = left ? `${itemName(todo[0])}${left > 1 ? ` 외 ${left - 1}개` : ''}` : '';
+    const ok = n === total || (today > 0 && (joined || !left));
+    const say = n === total ? '✓ 완주했어요!' : today < 1 ? `${1 - today}일 뒤에 시작해요` : !left ? '✓ 오늘 분량을 다 썼어요' : joined ? `✓ 오늘 참여했어요 · ${more} 남음` : `오늘 쓸 말씀 · ${more}`;
+    const head = `<div class="chal-head"><div class="row"><strong>${esc(ch.name)}</strong><span class="pct">${ch.min ? `타임 ${ch.min}분 · ` : ''}${n} / ${total}</span></div><div class="bar"><div style="width:${n / total * 100}%"></div></div><div class="desc${ok ? ' ok' : ''}">${say}</div></div>`;
+    const id = `data-id="${ch.id}"`, w = Math.floor((d - 1) / 7) * 7 + 1; // w: 보고 있는 주의 첫날
+    const date = dateOf(ch, d);
+    const cells = plan.slice(w - 1, w + 6).map((_, j) => {
+      const i = w + j, ok = !leftOn(ch, i), now = i === today && n < total;
+      return `<button class="${ok ? ' done' : ''}${now ? ' now' : ''}" ${id} data-go="${i}" data-f="${i}" aria-pressed="${i === d}" aria-label="${i}일차${now ? ' 오늘' : ''}${ok ? ' 완료' : ''}">${now ? '오늘' : '일월화수목금토'[dateOf(ch, i).getUTCDay()]}<b>${ok ? '✓' : i}</b></button>`;
+    }).join('');
+    const firstLeft = plan[d - 1].find((x) => !ch.done[x.k]);
+    return `<div class="card">${head}
+      <div class="week">${cells}</div>
+      <div class="row move"><button ${id} data-go="${w - 7}" data-f="prev" data-ic="left" aria-label="이전 주"${w <= 1 ? ' disabled' : ''}></button><span class="day">${d}일차 · ${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일</span><button ${id} data-go="${w + 7}" data-f="next" data-ic="right" aria-label="다음 주"${w + 7 > ch.days ? ' disabled' : ''}></button></div>
+      <ul>${plan[d - 1].map((x) => { const here = !timed && ctx && ctx.id === ch.id && ctx.d === d && x.b === bpos.b && x.c === bpos.c; return `<li${here ? ' class="here"' : ''}><label class="ck"><input type="checkbox" ${id} data-k="${x.k}"${ch.done[x.k] ? ' checked' : ''}${ch.min ? ' disabled' : ''}><span>${itemName(x)}${bestText(ch, x)}</span></label><button${x === firstLeft ? ' class="primary"' : ''} ${id} data-d="${d}" data-ic="${ch.done[x.k] ? 'again' : ch.min ? 'timer' : 'pen'}" data-open="${keyOf(x.b, x.c)}">${here && !finished ? '쓰는 중' : ch.done[x.k] ? (ch.min ? '다시 도전' : '다시 쓰기') : ch.min ? '도전' : partial[saveKey(x.b, x.c)] ? '이어 쓰기' : '쓰기'}</button></li>`; }).join('')}</ul>
+      <div class="tail"><button ${id} data-act="share" data-f="share" data-ic="share">공유</button>${fb ? `<button ${id} data-inv data-ic="invite">초대</button>` : ''}<button ${id} data-act="drop" data-f="drop" data-ic="trash">삭제</button></div>${matesHtml(ch)}</div>`;
   }
-  function renderChal() {
-    $('#chalMine').innerHTML = chals.map(chalCard).join('');
-    $('#chalPresets').innerHTML = PRESETS.map((p, i) => `<div class="card row"><div><strong>${p.name}</strong><div class="desc">${p.desc}</div></div>` +
-      `<button class="primary" data-preset="${i}"${chals.some((ch) => ch.name === p.name) ? ' disabled>하는 중' : '>시작'}</button></div>`).join('');
-    renderPill();
+
+  // ── 참여 기록 ──
+  let logId = '', logMonth = 0; // 보고 있는 챌린지, 이번 달에서 몇 달 떨어졌는지
+  function openLog(id) {
+    logId = id; logMonth = 0; renderLog();
+    if (!$('#log').open) $('#log').showModal();
   }
-  function addChal({ name, from, to, days, psalms = false }, start, cid) {
-    chals.unshift({ id: cid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ...(cid && { cid }), name, from, to, days, psalms, start, done: {}, joined: Date.now(), t: Date.now() });
-    saveChals(); renderChal();
-    $('#chal').scrollTop = 0;
+  function renderLog() {
+    const ch = chals.find((x) => x.id === logId);
+    if (!ch) return $('#log').close();
+    const now = ymd(), [y, m] = now.split('-').map(Number), days = joinedOn(ch), plan = planOf(ch), whole = doneN(ch) === plan.flat().length;
+    const end = dateOf(ch, undone(ch).pop() || ch.days);
+    const first = new Date(Date.UTC(y, m - 1 + logMonth, 1)), len = new Date(Date.UTC(y, m + logMonth, 0)).getUTCDate();
+    let cells = '';
+    for (let d = 1; d <= len; d++) {
+      const t = strOf(first.getTime() + (d - 1) * 864e5), hit = days.has(t);
+      cells += `<span class="${hit ? 'in' : ''}${t === now ? ' today' : ''}"${d === 1 ? ` style="grid-column:${first.getUTCDay() + 1}"` : ''} title="${d}일${hit ? ' · 참여' : ''}">${d}</span>`;
+    }
+    $('#logTitle').textContent = ch.name;
+    $('#logBody').innerHTML = `<div class="big"><div class="stat"><b>${days.size}일</b><span>참여한 날</span></div><div class="stat"><b>${streakOf(ch)}일</b><span>연속 참여</span></div><div class="stat"><b>${undone(ch).length}일</b><span>남은 날</span></div></div>
+      <div class="cal-top"><button data-m="-1" data-ic="left" aria-label="이전 달"></button>${first.getUTCFullYear()}년 ${first.getUTCMonth() + 1}월<button data-m="1" data-ic="right" aria-label="다음 달"></button></div>
+      <div class="cal">${[...'일월화수목금토'].map((x) => `<small>${x}</small>`).join('')}${cells}</div>`;
+    $('#logEnd').textContent = whole ? '완주했어요!' : `${end.getUTCFullYear()}년 ${end.getUTCMonth() + 1}월 ${end.getUTCDate()}일쯤 끝나요`;
   }
-  const form = $('#chalForm'), F = form.elements;
-  F.from.innerHTML = F.to.innerHTML = BIBLE.map((b, i) => `<option value="${i}">${b.n}</option>`).join('');
-  F.from.value = 39; F.to.value = 42;
-  function calcForm() {
-    if (+F.to.value < +F.from.value) F.to.value = F.from.value;
-    let n = 0;
-    for (let b = +F.from.value; b <= +F.to.value; b++) n += BIBLE[b].c.length;
-    F.days.max = n;
-    const d = +F.days.value;
-    $('#chalCalc').textContent = d > n ? `모두 ${n}장이라 ${n}일까지 할 수 있어요` : d >= 1 ? `모두 ${n}장 · 하루 ${+(n / d).toFixed(1)}장쯤` : `모두 ${n}장`;
-  }
-  form.addEventListener('input', calcForm);
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = F.name.value.trim();
-    if (!name) { F.name.value = ''; F.name.focus(); return; }
-    addChal({ name, from: +F.from.value, to: +F.to.value, days: +F.days.value }, F.start.value);
-    F.name.value = '';
-  });
-  const timeForm = $('#timeForm'), T = timeForm.elements;
-  T.book.innerHTML = F.from.innerHTML;
-  T.min.innerHTML = [1, 3, 5, 10, 15, 20, 30, 60].map((m) => `<option value="${m}">${m}분</option>`).join('');
-  T.min.value = 5;
-  function calcTime(e) {
-    const b = +T.book.value;
-    if (!e || e.target === T.book) T.chap.innerHTML = BIBLE[b].c.map((_, c) => `<option value="${c}">${c + 1}${b === PSALMS ? '편' : '장'}</option>`).join('');
-    if (!e) T.chap.value = bpos.c;
-    const c = +T.chap.value, keys = [...chapterLines(b, c).L.join('')].reduce((s, x) => s + strokes(x), 0);
-    const best = store.get('tt.timed', {})[bestKey(b, c, T.min.value)];
-    $('#timeCalc').textContent = `300타로 치면 ${Math.ceil(keys / 300)}분쯤 걸려요` +
-      (best ? ` · 최고 기록 ${best.left ? `${clock(best.left)} 남김` : `${best.chars.toLocaleString()}자`}` : '');
-  }
-  timeForm.addEventListener('input', calcTime);
-  timeForm.addEventListener('submit', (e) => { e.preventDefault(); $('#chal').close(); openChapter(+T.book.value, +T.chap.value, +T.min.value); });
-  $('#chalBtn').addEventListener('click', () => {
-    T.book.value = bpos.b; calcTime();
-    Object.keys(viewDay).forEach((k) => delete viewDay[k]);
-    dropId = null; F.start.value = ymd();
-    calcForm(); renderChal(); $('#chal').showModal(); $('#chal').scrollTop = 0; loadMates();
-  });
-  $('#chalGoals').addEventListener('click', (e) => { if (e.target.closest('button')) $('#chalBtn').click(); });
-  $('#chalClose').addEventListener('click', () => $('#chal').close());
-  $('#chal').addEventListener('click', (e) => {
+  $('#logBody').addEventListener('click', (e) => {
     const t = e.target.closest('button');
     if (!t) return;
-    const { id, go, open, preset, drop, inv } = t.dataset;
-    if (inv !== undefined) return shareChal(id);
-    if (preset) return addChal(PRESETS[preset], ymd());
-    if (open) { const [b, c] = open.split(':').map(Number); $('#chal').close(); return openChapter(b, c); }
-    if (go) { viewDay[id] = +go; dropId = null; }
-    else if (drop !== undefined) {
-      if (dropId === id) {
-        leaveCloud(chals.find((ch) => ch.id === id));
-        gone[id] = Date.now(); store.set('tt.gone', gone);
-        chals = chals.filter((ch) => ch.id !== id); saveChals(); dropId = null;
-      } else dropId = id;
-    } else return;
-    renderChal();
-    // 다시 그려도 누르던 버튼에 초점이 남게
-    const again = go ? $(`#chal button[data-id="${id}"][aria-label="${t.getAttribute('aria-label')}"]`) : $(`#chal button[data-id="${id}"][data-drop]`);
+    logMonth += +t.dataset.m; renderLog();
+    $(`#logBody [data-m="${t.dataset.m}"]`).focus();
+  });
+  // 챌린지 삭제: 한 번 물어보고 지움
+  let delId = '';
+  function askDrop(id) {
+    delId = id;
+    $('#dropText').textContent = `'${chals.find((ch) => ch.id === id).name}'의 진행 상황과 참여 기록이 지워져요. 지금까지 쓴 말씀은 그대로 남아요.`;
+    $('#drop').showModal();
+  }
+  $('#logDrop').addEventListener('click', () => askDrop(logId));
+  $('#dropNo').addEventListener('click', () => $('#drop').close());
+  $('#dropYes').addEventListener('click', () => {
+    $('#drop').close(); $('#log').close();
+    const ch = chals.find((x) => x.id === delId);
+    if (!ch) return;
+    leaveCloud(ch);
+    gone[delId] = Date.now(); store.set('tt.gone', gone);
+    chals = chals.filter((x) => x.id !== delId); saveChals();
+    if (ctx && ctx.id === delId) setCtx(null);
+    renderWhere(); renderChal(); toast('챌린지를 삭제했어요.');
+  });
+  $('#logClose').addEventListener('click', () => $('#log').close());
+  $('#logShare').addEventListener('click', () => openShare(logId));
+
+  // ── 공유하기: 오늘 쓴 것을 그림 한 장으로 ──
+  const SITE = 'haruhanjang-bible.web.app';
+  let shareFile = null, shareText = '';
+  async function openShare(id) {
+    const ch = chals.find((x) => x.id === id);
+    if (!ch) return;
+    const now = ymd(), plan = planOf(ch), all = plan.flat(), n = doneN(ch), days = joinedOn(ch), streak = streakOf(ch);
+    const wrote = all.filter((x) => ch.done[x.k] === now);
+    const day = plan.reduce((m, p, i) => (p.every((x) => ch.done[x.k]) && p.some((x) => ch.done[x.k] === now) ? i + 1 : m), 0); // 오늘 끝낸 일차
+    const head = n === all.length ? '완주했어요!' : day ? `${day}일차 완료` : days.size ? `${days.size}일 참여했어요` : '함께 써요';
+    const what = wrote.length ? `${wrote.slice(0, 2).map(itemName).join(', ')}${wrote.length > 2 ? ` 외 ${wrote.length - 2}개` : ''}` : '하루 한 장 성경 필사';
+    const pct = Math.floor(n / all.length * 100);
+    shareText = `[${ch.name}] ${head}\n${what}${streak > 1 ? ` · ${streak}일 연속` : ''}\nhttps://${SITE}/`;
+    shareOpen(`${ch.name}, ${head}, ${what}`, '1');
+
+    const cv = document.createElement('canvas'), g = cv.getContext('2d'), L = 96, W = 888;
+    cv.width = cv.height = 1080;
+    const serif = "'Gowun Batang', Batang, serif", sans = "'Noto Sans KR', sans-serif";
+    try { await Promise.all([`700 120px ${serif}`, `400 52px ${serif}`, `500 34px ${sans}`].map((f) => document.fonts.load(f, ch.name + head + what + '일월화수목금토참여연속 진행0123456789%하루한장 성경 필사'))); } catch {}
+    const text = (t, x, y, weight, size, font, color, align = 'left', max = W) => {
+      g.textAlign = align; g.fillStyle = color;
+      do g.font = `${weight} ${size}px ${font}`; while (g.measureText(t).width > max && (size -= 2) > 20);
+      g.fillText(t, x, y);
+    };
+    const pal = palette(false); // 고른 색으로
+    g.fillStyle = pal.bg; g.fillRect(0, 0, 1080, 1080);
+    text(ch.name, L, 168, 500, 42, sans, pal.accent);
+    text(head, L, 340, 700, 120, serif, pal.ink);
+    text(what, L, 440, 400, 52, serif, pal.muted);
+    for (let i = 0; i < 7; i++) { // 지난 7일
+      const u = utcOf(now) - (6 - i) * 864e5, hit = days.has(strOf(u)), x = L + 48 + i * 132;
+      text('일월화수목금토'[new Date(u).getUTCDay()], x, 590, 500, 30, sans, pal.muted, 'center');
+      g.beginPath(); g.arc(x, 662, 44, 0, 7); g.lineWidth = 3; g.strokeStyle = g.fillStyle = hit ? pal.accent : pal.ghost;
+      if (hit) g.fill(); else g.stroke();
+      if (hit) { g.beginPath(); g.moveTo(x - 17, 663); g.lineTo(x - 5, 676); g.lineTo(x + 18, 649); g.lineWidth = 7; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#fff'; g.stroke(); }
+    }
+    text(`참여 ${days.size}일 · 연속 ${streak}일`, L, 826, 500, 38, sans, pal.ink);
+    text(`${pct}%`, L + W, 826, 500, 38, sans, pal.accent, 'right');
+    g.fillStyle = pal.line; g.fillRect(L, 856, W, 10); g.fillStyle = pal.accent; g.fillRect(L, 856, W * n / all.length, 10);
+    text('하루한장 성경 필사', L, 980, 700, 38, serif, pal.ink);
+    text(SITE, L + W, 980, 500, 28, sans, pal.muted, 'right', 500);
+    await shareReady(cv, `하루한장-${now}.png`);
+  }
+  function shareOpen(alt, ratio) {
+    shareFile = null;
+    if ($('#sharePick').hidden || !$('#share').open) $('#shareImg').removeAttribute('src'); // 디자인만 바꿀 때는 깜빡이지 않게
+    $('#shareSave').disabled = $('#shareSend').disabled = true;
+    $('#shareSend').hidden = !navigator.share;
+    $('#shareSave').classList.toggle('primary', !navigator.share);
+    $('#shareImg').alt = alt; $('#shareImg').style.aspectRatio = ratio; $('#sharePick').hidden = ratio === '1';
+    if (!$('#share').open) $('#share').showModal();
+  }
+  async function shareReady(cv, name) {
+    $('#shareImg').src = cv.toDataURL('image/png');
+    const blob = await new Promise((ok) => cv.toBlob(ok, 'image/png'));
+    shareFile = new File([blob], name, { type: 'image/png' });
+    $('#shareSave').disabled = $('#shareSend').disabled = false;
+  }
+  $('#shareClose').addEventListener('click', () => $('#share').close());
+  $('#shareCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(shareText); toast('글을 복사했어요. 카톡에 붙여 넣어 보내세요!'); } catch { toast('복사하지 못했어요. 그림 저장을 써 주세요.'); }
+  });
+  $('#shareSave').addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(shareFile); a.download = shareFile.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+  });
+  $('#shareSend').addEventListener('click', () => {
+    const withImg = { files: [shareFile], text: shareText };
+    navigator.share(navigator.canShare && navigator.canShare(withImg) ? withImg : { text: shareText }).catch(() => {});
+  });
+
+  // ── 책갈피와 말씀 카드 ──
+  const markKey = (v) => `${saveKey(bpos.b, bpos.c)}:${v}`;
+  const isMarked = (k) => !!marks[k] && !marks[k].x;
+  // 열쇠를 풀어 권, 장, 절과 본문으로. 영어 본문을 아직 안 받았으면 text가 빔
+  function verseInfo(k) {
+    const m = /^(web:)?(\d+):(\d+):(\d+)$/.exec(k);
+    if (!m || !BIBLE[m[2]] || !BIBLE[m[2]].c[m[3]]) return null;
+    const v = m[1] ? 'web' : 'krv', b = +m[2], c = +m[3], n = +m[4], T = TEXT[v];
+    return { v, b, c, n, text: T ? normalize(T[b].c[c][n - 1] || '') : '', name: T && v === 'web' ? `${T[b].n} ${c + 1}:${n}` : `${BIBLE[b].n} ${c + 1}${b === PSALMS ? '편' : '장'} ${n}절` };
+  }
+  function setMark(k, on) {
+    const now = Date.now(), o = marks[k];
+    marks[k] = on ? { a: (o && takenOut.has(k) && o.a) || now, t: now, s: styleOf(k) } : { ...o, t: now, x: 1 };
+    delete picked[k];
+    saveMarks();
+  }
+  const saveMarks = () => { store.set('tt.marks', marks); changed(3000); };
+
+  // 카드 디자인: { 이름, 글자 색, 사진(cards/ 안의 파일) 또는 바탕색, low: 글 아래에 비워 둘 높이(%) }
+  const CARDS = {
+    window: { n: '창가 햇살', ink: '#43362a', img: 1 }, leaf: { n: '나뭇잎 그림자', ink: '#3d382f', img: 1 }, hanji: { n: '한지', ink: '#3f3626', img: 1 },
+    mist: { n: '안개 낀 산', ink: '#2f4143', img: 1, low: 34 }, dawn: { n: '새벽 산', ink: '#4a3a45', img: 1, low: 34 }, cloud: { n: '노을 구름', ink: '#33304a', img: 1 },
+    water: { n: '윤슬', ink: '#ffffff', img: 1 }, night: { n: '은하수', ink: '#f6f2e4', img: 1 }, black: { n: '검은 종이', ink: '#ede6d6', img: 1 },
+    white: { n: '흰 여백', ink: '#222222', bg: () => '#ffffff' }, cream: { n: '크림', ink: '#4a4033', bg: () => '#f3ecdf' }, mine: { n: '내 대표 색', ink: '#ffffff', bg: () => palette(false).accent },
+    // 절기 말씀을 다 모으면 열리는 선물 디자인 (gift)
+    xmas: { n: '성탄', ink: '#f7f4e6', img: 1, gift: 1, low: 44 }, newyear: { n: '새해', ink: '#2f2b40', img: 1, gift: 1, low: 40 }, lent: { n: '사순절', ink: '#f8efe9', img: 1, gift: 1, low: 42 },
+    easter: { n: '부활', ink: '#37483f', img: 1, gift: 1, low: 40 }, pentecost: { n: '성령강림', ink: '#fff8ea', img: 1, gift: 1 }, thanks: { n: '감사', ink: '#4c3314', img: 1, gift: 1, low: 48 },
+    spring: { n: '봄', ink: '#5a3f47', img: 1, gift: 1 }, summer: { n: '여름', ink: '#123c52', img: 1, gift: 1, low: 38 }, autumn: { n: '가을', ink: '#4f2d14', img: 1, gift: 1 }, winter: { n: '겨울', ink: '#34464f', img: 1, gift: 1, low: 44 },
+  };
+  const CARD_IDS = Object.keys(CARDS), picked = {}; // picked: 책갈피하지 않은 절을 공유할 때 고른 디자인
+  const styleOf = (k) => { const s = picked[k] || (marks[k] && marks[k].s); return Object.hasOwn(CARDS, s) ? s : CARD_IDS[[...k].reduce((n, ch) => n * 31 + ch.charCodeAt(0) >>> 0, 7) % 9]; };
+  const cardBg = (s, small) => (CARDS[s].img ? `background-image:url(cards/${small ? 's-' : ''}${s}.jpg)` : `background-color:${CARDS[s].bg()}`);
+  function setStyle(k, s) {
+    if (isMarked(k)) { marks[k] = { ...marks[k], s, t: Date.now() }; saveMarks(); } else picked[k] = s;
+  }
+  // 디자인 고르는 줄. 고르면 done을 부름
+  function cardPicker(box, k, done) {
+    box.innerHTML = CARD_IDS.filter((s) => !CARDS[s].gift || got[s] || s === styleOf(k)).map((s) => `<button data-s="${s}" aria-pressed="${s === styleOf(k)}"><i style="${cardBg(s, true)};color:${CARDS[s].ink}">가</i>${CARDS[s].n}</button>`).join('');
+    box.onclick = (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      setStyle(k, b.dataset.s);
+      for (const x of box.children) x.setAttribute('aria-pressed', x === b);
+      done();
+    };
+  }
+  let decoKey = '';
+  const drawDeco = () => { $('#decoCard').innerHTML = cardHtml(verseInfo(decoKey), styleOf(decoKey)); };
+  function openDeco(k) { decoKey = k; drawDeco(); cardPicker($('#decoPick'), k, () => { drawDeco(); renderMarks(); }); $('#deco').showModal(); }
+  $('#decoClose').addEventListener('click', () => $('#deco').close());
+  $('#decoOk').addEventListener('click', () => $('#deco').close());
+  const cardSize = (x) => { const n = x.text.length * (x.v === 'web' ? .52 : 1); return (n <= 30 ? 25 : n <= 60 ? 21 : n <= 100 ? 18 : n <= 140 ? 16 : n <= 190 ? 14 : 12.5) * FONTS[opt.font][2]; };
+  const cardHtml = (x, s) => `<figure class="vcard" style="color:${CARDS[s].ink};--k:${cardSize(x)};--low:${CARDS[s].low || 10}%;${cardBg(s)}"><div><blockquote>${esc(x.text || '불러오는 중…')}</blockquote><figcaption>${esc(x.name)}</figcaption></div></figure>`;
+
+  function renderMarks() {
+    const list = Object.keys(marks).filter((k) => (isMarked(k) || takenOut.has(k)) && verseInfo(k)).sort((p, q) => (marks[q].a || 0) - (marks[p].a || 0));
+    const n = list.filter(isMarked).length;
+    $('#markSub').textContent = n ? `마음에 담은 말씀 ${n}개` : '마음에 남는 말씀을 카드로 모아 보세요.';
+    $('#markList').className = list.length ? '' : 'mark-empty';
+    if (!list.length) {
+      const x = verseInfo('18:22:1');
+      $('#markList').innerHTML = `${cardHtml(x, 'window')}<div><h3>아직 책갈피가 없어요</h3><p>${HOW_MARK}</p><button class="primary" data-ic="pen" data-go>필사하러 가기</button></div>`;
+      return;
+    }
+    $('#markList').innerHTML = list.map((k) => {
+      const x = verseInfo(k), id = `data-k="${k}"`;
+      return isMarked(k)
+        ? `<div>${cardHtml(x, styleOf(k))}<div class="vtail"><button ${id} data-do="open" data-ic="book">본문 보기</button><button ${id} data-do="style" data-ic="brush">디자인</button><button ${id} data-do="card" data-ic="share">공유</button><button ${id} data-do="out" data-ic="trash">빼기</button></div></div>`
+        : `<div class="off">${cardHtml(x, styleOf(k))}<div class="vtail"><button ${id} data-do="back" data-ic="again">다시 넣기</button></div></div>`;
+    }).join('');
+    if (!TEXT.web && list.some((k) => k.startsWith('web:')) && !renderMarks.tried) { renderMarks.tried = true; loadWeb().then((ok) => { renderMarks.tried = false; if (ok && page === 'mark') renderMarks(); }); }
+  }
+  $('#markList').addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('go' in b.dataset) return goPage('write');
+    const { k, do: act } = b.dataset;
+    if (act === 'card') return openCard(k);
+    if (act === 'open') return openVerse(k);
+    if (act === 'style') return openDeco(k);
+    if (act === 'out') { takenOut.add(k); setMark(k, false); }
+    if (act === 'back') { setMark(k, true); takenOut.delete(k); }
+    renderMarks();
+    const again = $(`#markList [data-k="${k}"][data-do="${act === 'out' ? 'back' : act === 'back' ? 'out' : act}"]`);
     if (again) again.focus({ preventScroll: true });
   });
-  $('#chal').addEventListener('change', (e) => {
+  // 책갈피한 절이 있는 장을 펴고 그 절을 보여 줌
+  async function openVerse(k) {
+    const x = verseInfo(k), same = ver === x.v && bpos.b === x.b && bpos.c === x.c;
+    if (!same) setCtx(null);
+    goPage('write');
+    if (!same) await setVer(x.v, x.b, x.c);
+    const el = $(`#lines [data-v="${x.n}"]`);
+    if (!el) return;
+    $('#text').scrollTo({ top: Math.max(0, lineTop(el) - 40) });
+    el.classList.add('flash');
+  }
+  async function openCard(k) {
+    const x = verseInfo(k), s = styleOf(k);
+    if (!x || !x.text) return toast('말씀을 아직 불러오지 못했어요.');
+    shareText = `"${x.text}"\n${x.name}\nhttps://${SITE}/`;
+    const turn = openCard.n = (openCard.n || 0) + 1; // 빨리 여러 번 고르면 마지막 것만
+    if (!$('#share').open) cardPicker($('#sharePick'), k, () => { openCard(k); if (page === 'mark') renderMarks(); });
+    shareOpen(`${x.text} ${x.name}`, '4 / 5');
+    $('#sharePick [aria-pressed="true"]').scrollIntoView({ inline: 'center', block: 'nearest' });
+    const cv = document.createElement('canvas'), g = cv.getContext('2d'), Z = 2.7, size = cardSize(x) * Z, lh = size * 1.65;
+    cv.width = 1080; cv.height = 1350;
+    const read = `'${FONTS[opt.font][1]}', 'Gowun Batang', Batang, serif`, sans = "'Noto Sans KR', sans-serif";
+    const C = CARDS[s], img = C.img && new Image();
+    if (img) img.src = `cards/${s}.jpg`;
+    try { await Promise.all([img && img.decode(), document.fonts.load(`400 ${size}px ${read}`, x.text), document.fonts.load(`500 36px ${sans}`, x.name)]); } catch {}
+    if (turn !== openCard.n) return;
+    if (img && !img.naturalWidth) return toast('카드 배경을 불러오지 못했어요. 다시 해주세요.');
+    if (img) g.drawImage(img, 0, 0, 1080, 1350); else { g.fillStyle = C.bg(); g.fillRect(0, 0, 1080, 1350); }
+    g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `400 ${size}px ${read}`;
+    const wrap = (max) => x.text.split(' ').reduce((L, w) => { const t = L.length ? `${L[L.length - 1]} ${w}` : w; if (L.length && g.measureText(t).width <= max) L[L.length - 1] = t; else L.push(w); return L; }, []);
+    let max = 864; // 줄 수가 늘지 않는 데까지 폭을 줄여 줄 길이를 고르게
+    const count = wrap(max).length;
+    while (max > 300 && wrap(max - 12).length === count && wrap(max - 12).every((t) => g.measureText(t).width <= max - 12)) max -= 12;
+    const rows = wrap(max), H = rows.length * lh + 54 + 50, top = 135 + (1215 - 13.5 * (C.low || 10) - H) / 2;
+    rows.forEach((t, i) => g.fillText(t, 540, top + lh * (i + .5)));
+    g.globalAlpha = .8; g.font = `500 36px ${sans}`; g.fillText(x.name, 540, top + rows.length * lh + 54 + 25);
+    try { await shareReady(cv, `하루한장-${x.name.replace(/[ :]/g, '-')}.png`); } catch { toast('내 컴퓨터 파일로 열면 이 그림은 저장할 수 없어요. 인터넷 주소로 열어 주세요.'); }
+  }
+
+  // 본문에서 오른쪽 클릭, 길게 누르기, 절 번호 누르기로 여는 메뉴
+  const TOUCH = window.matchMedia('(pointer: coarse)').matches;
+  const HOW_MARK = TOUCH ? '필사하다가 마음에 남는 말씀을 길게 누르거나 절 번호를 눌러 보세요. 여기에 예쁜 카드로 모여요.' : '필사하다가 마음에 남는 말씀에서 마우스 오른쪽 버튼을 누르거나 절 번호를 눌러 보세요. 여기에 예쁜 카드로 모여요.';
+  $('#markHint').textContent = TOUCH ? '말씀을 길게 누르면 책갈피할 수 있어요.' : '말씀에서 마우스 오른쪽 버튼을 누르면 책갈피할 수 있어요.';
+  const vmenu = $('#vmenu');
+  let menuKey = '';
+  function closeMenu() { if (vmenu.matches(':popover-open')) vmenu.hidePopover(); }
+  function openMenu(verse, x, y) {
+    menuKey = markKey(verse.dataset.v);
+    $('#vmName').textContent = verseInfo(menuKey).name;
+    vmenu.querySelector('[data-do="mark"]').textContent = isMarked(menuKey) ? '책갈피 빼기' : '책갈피에 넣기';
+    if (!vmenu.matches(':popover-open')) vmenu.showPopover();
+    vmenu.style.left = Math.max(8, Math.min(x, window.innerWidth - vmenu.offsetWidth - 8)) + 'px';
+    vmenu.style.top = Math.max(8, Math.min(y, window.innerHeight - vmenu.offsetHeight - 8)) + 'px';
+    if (!TOUCH) vmenu.querySelector('button').focus({ preventScroll: true }); // 휴대폰은 키보드가 내려가며 화면이 움직이지 않게 그대로 둠
+  }
+  // 투명한 입력칸이 지금 치는 줄을 덮고 있어서, 그 아래에 있는 절을 찾음
+  const verseAt = (x, y) => [...document.querySelectorAll('#lines .verse')].find((v) => v.getBoundingClientRect().bottom + 9 >= y);
+  $('#text').addEventListener('contextmenu', (e) => {
+    const byKey = e.target === typer && e.button !== 2 && !TOUCH, cur = $('#current');
+    const v = byKey ? cur && cur.closest('.verse') : verseAt(e.clientX, e.clientY);
+    if (!v) return;
+    e.preventDefault();
+    if (byKey) { const r = cur.getBoundingClientRect(); return openMenu(v, r.left, r.bottom + 4); }
+    openMenu(v, e.clientX, e.clientY);
+  });
+  $('#lines').addEventListener('click', (e) => {
+    if (!e.target.matches('.vn')) return;
+    e.stopPropagation();
+    const r = e.target.getBoundingClientRect(); openMenu(e.target.closest('.verse'), r.left, r.bottom + 4);
+  });
+  let hold = 0, held = false; // 아이폰은 길게 눌러도 contextmenu가 오지 않아 직접 잼
+  $('#text').addEventListener('touchstart', (e) => {
+    clearTimeout(hold); held = false;
+    if (e.touches.length > 1) return;
+    const { clientX: x, clientY: y } = e.touches[0];
+    hold = setTimeout(() => { const v = verseAt(x, y); if (v) { held = true; openMenu(v, x, y); } }, 500);
+  }, { passive: true });
+  for (const t of ['touchmove', 'touchcancel']) $('#text').addEventListener(t, () => clearTimeout(hold), { passive: true });
+  $('#text').addEventListener('touchend', (e) => { clearTimeout(hold); if (held && e.cancelable) e.preventDefault(); held = false; });
+  document.addEventListener('pointerdown', (e) => { if (!vmenu.contains(e.target)) closeMenu(); });
+  window.addEventListener('scroll', closeMenu, { passive: true });
+  vmenu.addEventListener('keydown', (e) => {
+    const all = [...vmenu.querySelectorAll('button')], i = all.indexOf(document.activeElement);
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); closeMenu(); typer.focus({ preventScroll: true }); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); all[(i + (e.key === 'ArrowDown' ? 1 : all.length - 1)) % all.length].focus(); }
+  });
+  vmenu.addEventListener('click', async (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    closeMenu();
+    if (b.dataset.do === 'card') return openCard(menuKey);
+    if (b.dataset.do === 'mark') {
+      const on = !isMarked(menuKey);
+      setMark(menuKey, on); renderBoard();
+      toast(on ? '책갈피에 넣었어요.' : '책갈피에서 뺐어요.');
+    } else {
+      const x = verseInfo(menuKey);
+      try { await navigator.clipboard.writeText(`${x.text}\n${x.name}`); toast('말씀을 복사했어요.'); } catch { toast('복사하지 못했어요.'); }
+    }
+    typer.focus({ preventScroll: true });
+  });
+
+  const ended = (ch) => doneN(ch) === planOf(ch).flat().length;
+  // ── 절기 추천 ──
+  // 절기마다 하루 한 장씩 쓰는 작은 챌린지(set), 다 모으면 주는 말씀 카드(art, verse)
+  const SEASONS = {
+    advent: { art: 'xmas', hb: '#12282a', light: 1, tag: '대림절', title: '성탄을 기다리며', say: '약속된 별을 따라 하루 한 장씩 걸어요.', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '22:8:6' },
+    xmas: { art: 'xmas', hb: '#12282a', light: 1, tag: '성탄절', title: '아기 예수님이 오셨어요', say: '가장 낮은 곳에 온 기쁜 소식을 써요.', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '41:1:14' },
+    newyear: { art: 'newyear', hb: '#34425f', light: 1, tag: '새해', title: '새해 첫 마음', say: '한 해의 첫 페이지를 말씀으로 열어요.', name: '새해 말씀 모으기', set: '0:0.5:0.18:0.18:89.19:2.20:2.22:42.39:5.49:2.65:20', verse: '22:42:19' },
+    lent: { art: 'lent', hb: '#2b2337', light: 1, tag: '사순절', title: '십자가로 가는 길', say: '조용히 걸음을 늦추고 말씀 곁에 머물러요.', name: '사순절 말씀 모으기', set: '22:52.39:3.39:15.42:9-10.42:12-13.44:4.49:1.57:11', verse: '22:52:5' },
+    holy: { art: 'lent', hb: '#2b2337', light: 1, tag: '고난주간', title: '예수님의 마지막 일주일', say: '예수님의 하루하루를 함께 따라가요.', name: '고난주간 말씀 모으기', set: '22:52.40:10-15', verse: '22:52:5' },
+    easter: { art: 'easter', hb: '#77805f', tag: '부활절', title: '다시 사신 예수님', say: '빈 무덤에서 시작된 새 아침을 써요.', name: '부활 말씀 모으기', set: '39:27.40:15.41:23.42:19-20.45:14.59:0', verse: '42:10:25' },
+    pentecost: { art: 'pentecost', hb: '#f5bf82', light: 1, tag: '성령강림절', title: '바람처럼 불꽃처럼', say: '마음을 다시 따뜻하게 데워 주는 말씀이에요.', name: '성령강림 말씀 모으기', set: '28:1.42:13.42:15.43:0-1.44:7.47:4', verse: '43:0:8' },
+    family: { art: 'spring', hb: '#f9dde0', tag: '가정의 달', title: '사랑하는 우리 집에', say: '가족을 떠올리며 한 장씩 써요.', name: '가정의 달 말씀 모으기', set: '0:1.7:0.18:126-127.45:12.48:4-5', verse: '45:12:7' },
+    harvest: { art: 'thanks', hb: '#c9954a', tag: '감사절', title: '감사가 익어가는 계절', say: '받은 은혜를 하나씩 세어 봐요.', name: '감사 말씀 모으기', set: '4:7.18:64.18:99.18:102.18:135.41:16.51:4', verse: '51:4:18' },
+    reform: { art: 'autumn', hb: '#d08a4a', tag: '종교개혁주일', title: '다시, 말씀으로', say: '오직 믿음으로 사는 길을 써 봐요.', name: '종교개혁 말씀 모으기', set: '34:1.44:0.44:2.47:1.48:1.54:2.57:10', verse: '44:0:17' },
+    spring: { art: 'spring', hb: '#f9dde0', tag: '봄', title: '새싹처럼 다시', say: '움트는 계절에 어울리는 말씀이에요.', name: '봄 말씀 모으기', set: '0:0.18:0.18:22.21:1.22:34.39:12.42:14', verse: '18:0:3' },
+    summer: { art: 'summer', hb: '#1f6f8c', tag: '여름', title: '잠시 쉬어 가는 여름', say: '지친 마음을 시원하게 적셔 주는 말씀이에요.', name: '여름 말씀 모으기', set: '10:18.18:45.18:61.18:120.22:39.39:10.40:5', verse: '39:10:28' },
+    autumn: { art: 'autumn', hb: '#d08a4a', tag: '가을', title: '깊어지는 가을', say: '천천히 생각에 잠기기 좋은 말씀이에요.', name: '가을 말씀 모으기', set: '18:7.18:18.18:89.20:2.24:2.41:14.49:3', verse: '20:2:11' },
+    winter: { art: 'winter', hb: '#8fa1a9', tag: '겨울', title: '마음이 따뜻해지는 겨울', say: '추운 날 품에 안고 싶은 말씀이에요.', name: '겨울 말씀 모으기', set: '18:26.18:33.18:90.22:42.42:13.46:3.61:3', verse: '22:42:2' },
+  };
+  for (const x of Object.values(SEASONS)) { const list = parseSet(x.set)[0]; Object.assign(x, { from: list[0][0], to: list[list.length - 1][0], days: list.length }); }
+  // 오늘이 어느 절기인지. [이름, 절기의 날(없으면 '')]
+  function seasonOf(day) {
+    const t = utcOf(day), y = +day.slice(0, 4), D = 864e5, at = (m, d) => Date.UTC(y, m - 1, d);
+    const sunday = (u) => u + (7 - new Date(u).getUTCDay()) % 7 * D; // 그날이나 그다음 첫 일요일
+    const g = y % 19, c = Math.floor(y / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30; // 부활절 계산
+    const i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11)), j = (y + Math.floor(y / 4) + i + 2 - c + Math.floor(c / 4)) % 7, l = i - j;
+    const em = 3 + Math.floor((l + 40) / 44), E = at(em, l + 28 - 31 * Math.floor(em / 4));
+    const july = sunday(at(7, 1)), nov = sunday(at(11, 15)), oct = sunday(at(10, 25));
+    const on = (a, b) => t >= a && t <= b;
+    if (on(sunday(at(11, 27)), at(12, 24))) return ['advent', at(12, 25)];
+    if (on(at(12, 25), at(12, 31))) return ['xmas', ''];
+    if (on(at(1, 1), at(1, 20))) return ['newyear', ''];
+    if (on(E - 46 * D, E - 8 * D)) return ['lent', E];
+    if (on(E - 7 * D, E - D)) return ['holy', E];
+    if (on(E, E + 20 * D)) return ['easter', ''];
+    if (on(E + 46 * D, E + 55 * D)) return ['pentecost', t < E + 49 * D ? E + 49 * D : ''];
+    if (on(at(5, 1), at(5, 31))) return ['family', ''];
+    if (on(july - 6 * D, july + 6 * D)) return ['harvest', t < july ? july : ''];
+    if (on(oct - 6 * D, oct)) return ['reform', t < oct ? oct : ''];
+    if (on(nov - 14 * D, nov + 6 * D)) return ['harvest', t < nov ? nov : ''];
+    const m = +day.slice(5, 7);
+    return [m < 3 || m > 11 ? 'winter' : m < 6 ? 'spring' : m < 9 ? 'summer' : 'autumn', ''];
+  }
+  const whole = (ch) => doneN(ch) >= planOf(ch).flat().length;
+  function renderSeason() {
+    // 다 모은 절기의 카드 디자인을 열어 둠 (챌린지를 지워도 남음)
+    let fresh = false;
+    for (const x of Object.values(SEASONS)) if (!got[x.art] && chals.some((ch) => samePlan(ch, x) && whole(ch))) { got[x.art] = Date.now(); fresh = true; }
+    if (fresh) { store.set('tt.got', got); changed(3000); }
+    const today = ymd(), [key, goal] = seasonOf(today), S = SEASONS[key];
+    const ch = chals.find((x) => samePlan(x, S) && utcOf(today) - utcOf(x.start) < 150 * 864e5); // 지난해 것은 빼고
+    const plan = planOf(ch || S), n = ch ? doneN(ch) : 0, all = !!ch && whole(ch), wrote = !!ch && joinedOn(ch).has(today);
+    const d = ch ? plan.findIndex((p) => p.some((x) => !ch.done[x.k])) : 0, x = all ? null : plan[d][0];
+    const left = goal ? Math.round((goal - utcOf(today)) / 864e5) : 0;
+    const goalName = { advent: '성탄절', lent: '부활절', holy: '부활절' }[key] || S.tag;
+    const mission = all
+      ? `<strong>모두 모았어요!</strong><small>${S.days}개의 말씀을 마음에 담았어요. 선물 카드를 열어 보세요.</small><button class="go primary" data-ic="heart" data-gift>선물 카드 보기</button>`
+      : wrote
+        ? `<strong>오늘 말씀을 썼어요</strong><small>내일은 ${itemName(x)}이에요.</small><button class="go" data-ic="pen" data-next="${d + 1}">${itemName(x)} 미리 쓰기</button>`
+        : `<strong>${itemName(x)}</strong><small>${d + 1}번째 말씀 · ${Math.max(1, Math.round(strokesOf(x.b, x.c) / 300))}분쯤</small><button class="go primary" data-ic="pen" data-next="${d + 1}">${ch ? (partial[saveKey(x.b, x.c)] ? '이어 쓰기' : '오늘 말씀 쓰기') : '오늘부터 시작하기'}</button>`;
+    $('#season').innerHTML = `<div class="hero" style="--img:url(cards/w-${S.art}.jpg);--hb:${S.hb};color:${S.light ? '#fff' : CARDS[S.art].ink}">
+      <div${S.light ? ' style="text-shadow:0 1px 10px rgba(0,0,0,.45)"' : ''}><p>${S.tag}${left ? ` · ${goalName}까지 ${left}일` : ''}</p><h2>${S.title}</h2><p>${S.say}</p></div>
+      <div class="hero-cards"><div><h3>오늘의 말씀<span>${wrote || all ? '완료' : '0 / 1'}</span></h3>${mission}</div>
+      <div><h3>${S.name}<span>${n} / ${S.days}</span></h3><div class="stamps">${plan.map((p, i) => { const ok = !!ch && p.every((y) => ch.done[y.k]); return `<i class="${ok ? 'on' : i === d && !all ? 'next' : ''}" title="${itemName(p[0])}"${ok ? ` style="background-image:url(cards/s-${S.art}.jpg)" role="img" aria-label="${i + 1}번째 완료"` : ''}>${ok ? '' : i + 1}</i>`; }).join('')}<button data-gift style="background-image:url(cards/s-${S.art}.jpg) !important" aria-label="선물 카드"${all ? '' : ' disabled'}></button></div><p class="tip">${all ? '받은 디자인은 책갈피 카드에도 쓸 수 있어요.' : `${S.days}개를 모두 쓰면 ${CARDS[S.art].n} 말씀 카드를 선물로 드려요.`}</p></div></div></div>`;
+  }
+  $('#season').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const S = SEASONS[seasonOf(ymd())[0]], ch = chals.find((x) => samePlan(x, S) && utcOf(ymd()) - utcOf(x.start) < 150 * 864e5);
+    if ('gift' in b.dataset) { if (!isMarked(S.verse)) picked[S.verse] = S.art; return openCard(S.verse); }
+    if (!b.dataset.next) return;
+    if (!ch) return beginChal(S, ymd());
+    const d = +b.dataset.next, x = planOf(ch)[d - 1].find((y) => !ch.done[y.k]);
+    if (x) startWrite(x.b, x.c, { id: ch.id, d });
+  });
+
+  function renderChal() {
+    renderSeason();
+    $('#mineBox').hidden = !chals.length;
+    $('#chalMine').innerHTML = chals.map(chalCard).join('');
+    $('#menu a[href="#challenge"]').classList.toggle('dot', chals.some((ch) => leftOn(ch, dayNo(ch)) > 0));
+    $('#addList').innerHTML = ALL.map(presetBtn).join('');
+    $('#logList').hidden = !chals.length;
+    $('#logList').innerHTML = `<h3>챌린지 기록</h3>${chals.map((ch) => `<button class="log-row" data-ic="cal" data-log="${ch.id}">${esc(ch.name)}<span>${joinedOn(ch).size}일 참여 · ${streakOf(ch)}일 연속</span></button>`).join('')}`;
+  }
+  const samePlan = (a, b) => a.from === b.from && a.to === b.to && a.days === b.days && !!a.psalms === !!b.psalms && (a.set || '') === (b.set || '') && !a.min;
+  function presetBtn(p) {
+    const on = chals.some((ch) => samePlan(ch, p) && !ended(ch)); // 끝난 것은 다시 고를 수 있음
+    return `<button class="preset" data-preset="${ALL.indexOf(p)}"${on ? ' disabled' : ''}><i style="background-image:url(cards/${p.img}.jpg)"></i><strong>${p.name}</strong><span>${p.desc}</span><small>${p.has}</small><span class="len" data-ic="${on ? 'check' : 'cal'}" title="1분에 300타로 칠 때">${on ? '하는 중' : `<b>${p.days}일</b>하루 ${minsOf(p)}분쯤`}</span></button>`;
+  }
+  function addChal({ name, from, to, days, psalms = false, set, min }, start, cid) {
+    const ch = { id: cid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ...(cid && { cid }), name, from, to, days, psalms, ...(set && { set }), ...(min && { min }), start, done: {}, joined: Date.now(), t: Date.now() };
+    chals.unshift(ch);
+    saveChals(); renderChal();
+    return ch;
+  }
+  // ── 제목을 눌러 다른 장으로 바꾸기 ──
+  let goNT = false, goBook = -1; // 신약을 보고 있는지, 장을 고르는 중인 권(-1: 권 고르기)
+  function renderGoto() {
+    const unit = goBook === PSALMS ? '편' : '장';
+    $('#gotoTitle').textContent = goBook < 0 ? '어디를 쓸까요?' : BIBLE[goBook].n;
+    $('#gotoBody').innerHTML = goBook < 0 ? `<div class="cats"><button data-nt="0" aria-pressed="${!goNT}">구약</button><button data-nt="1" aria-pressed="${goNT}">신약</button></div>
+      <div class="books">${BIBLE.map((b, i) => ((i >= OT) === goNT ? `<button data-book="${i}"${i === bpos.b ? ' aria-current="true"' : ''}>${b.n}</button>` : '')).join('')}</div>` :
+      `<button data-back data-ic="left" style="margin-left:-12px">다른 책 고르기</button><div class="chaps">${BIBLE[goBook].c.map((_, c) => {
+        const ok = bibleDone.has(saveKey(goBook, c));
+        return `<button data-chap="${c}"${ok ? ' class="done"' : ''}${goBook === bpos.b && c === bpos.c ? ' aria-current="true"' : ''} aria-label="${c + 1}${unit}${ok ? ' 다 씀' : ''}">${c + 1}</button>`;
+      }).join('')}</div>`;
+    $('#goto').scrollTop = 0;
+  }
+  $('#goBtn').addEventListener('click', (e) => {
+    e.stopPropagation(); // 본문으로 초점이 넘어가지 않게
+    goNT = bpos.b >= OT; goBook = -1; renderGoto(); $('#goto').showModal();
+    const now = $('#goto [aria-current]'); if (now) now.focus();
+  });
+  $('#gotoBody').addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    const { nt, book, chap } = t.dataset;
+    if (chap) { $('#goto').close(); return startWrite(goBook, +chap); }
+    if (nt) goNT = nt === '1'; else goBook = book ? +book : -1;
+    renderGoto();
+    $(nt ? `#goto [data-nt="${nt}"]` : goBook < 0 ? '#goto .books button' : '#goto [data-back]').focus();
+  });
+  $('#gotoClose').addEventListener('click', () => $('#goto').close());
+
+  // ── 푸터 ──
+  $('#logList').addEventListener('click', (e) => { const t = e.target.closest('[data-log]'); if (t) openLog(t.dataset.log); });
+  $('#footShare').addEventListener('click', async () => {
+    const url = `https://${SITE}/`;
+    if (navigator.share) return navigator.share({ title: '하루한장 성경 필사', text: '하루 한 장, 말씀을 따라 써요.', url }).catch(() => {});
+    try { await navigator.clipboard.writeText(url); toast('사이트 주소를 복사했어요!'); } catch { toast(url); }
+  });
+  $('#footSrc').addEventListener('click', () => $('#src').showModal());
+  $('#srcClose').addEventListener('click', () => $('#src').close());
+
+  // ── 챌린지 추가하기 ──
+  const form = $('#chalForm'), F = form.elements;
+  let picks = {}, daysSet = false; // 고른 장 { 권: Set(장) }, 며칠인지 직접 고쳤는지
+  F.book.innerHTML = BIBLE.map((b, i) => `<option value="${i}">${b.n}</option>`).join('');
+  F.min.innerHTML = '<option value="0">끄기</option>' + [1, 3, 5, 10, 15, 20, 30, 60].map((m) => `<option value="${m}">한 장에 ${m}분</option>`).join('');
+  const pickBooks = () => Object.keys(picks).map(Number).filter((b) => picks[b].size).sort((a, b) => a - b);
+  // 고른 장을 이어진 것끼리 묶음: [[처음, 끝], …]
+  const runsOf = (b) => [...picks[b]].sort((x, y) => x - y).reduce((r, c) => { const l = r[r.length - 1]; if (l && l[1] === c - 1) l[1] = c; else r.push([c, c]); return r; }, []);
+  const pickName = (b) => `${BIBLE[b].n}${picks[b].size === BIBLE[b].c.length ? '' : ` ${runsOf(b).map(([x, y]) => (x === y ? x + 1 : `${x + 1}~${y + 1}`)).join(', ')}${b === PSALMS ? '편' : '장'}`}`;
+  function autoName() {
+    const bs = pickBooks(), one = bs.length ? pickName(bs[0]) : '';
+    const t = bs.length > 1 ? `${BIBLE[bs[0]].n} 외 ${bs.length - 1}권` : one.length > 30 ? BIBLE[bs[0]].n : one;
+    return t;
+  }
+  function renderPick() {
+    const b = +F.book.value, mine = picks[b] || new Set(), unit = b === PSALMS ? '편' : '장', at = $('#chaps').scrollTop;
+    $('#chaps').innerHTML = BIBLE[b].c.map((_, c) => `<button type="button" data-c="${c}" aria-pressed="${mine.has(c)}" aria-label="${c + 1}${unit}">${c + 1}</button>`).join('');
+    $('#chaps').scrollTop = at;
+    $('#allChap').textContent = mine.size === BIBLE[b].c.length ? '모두 빼기' : '모두 고르기';
+    $('#picked').innerHTML = pickBooks().map((x) => `<button type="button" data-b="${x}" aria-label="${pickName(x)} 빼기" data-ic="x">${pickName(x)}</button>`).join('') || '아직 고른 장이 없어요';
+    calcForm();
+  }
+  function calcForm() {
+    const bs = pickBooks(), n = bs.reduce((s, b) => s + picks[b].size, 0), min = +F.min.value;
+    F.days.max = Math.max(1, n);
+    if (!daysSet) F.days.value = Math.max(1, n); // 손대지 않으면 하루 한 장
+    F.name.placeholder = autoName() || '예: 산상수훈';
+    $('#chalMake').disabled = !n;
+    const d = +F.days.value;
+    const longest = min && n ? Math.ceil(Math.max(...bs.flatMap((b) => [...picks[b]].map((c) => strokesOf(b, c)))) / 300) : 0;
+    $('#chalCalc').textContent = !n ? '쓸 장을 골라 주세요' : d > n ? `모두 ${n}장이라 ${n}일까지 할 수 있어요` :
+      `모두 ${n}장${d >= 1 ? ` · 하루 ${+(n / d).toFixed(1)}장${n % d ? '쯤' : ''}` : ''}${longest ? ` · ${n > 1 ? '제일 긴 장은 ' : ''}300타로 ${longest}분쯤` : ''}`;
+  }
+  form.addEventListener('input', (e) => {
+    if (e.target === F.days) daysSet = !!F.days.value;
+    if (e.target === F.book) { renderPick(); $('#chaps').scrollTop = 0; } else calcForm();
+  });
+  form.addEventListener('click', (e) => {
+    const t = e.target.closest('button[type="button"]');
+    if (!t) return;
+    const b = +F.book.value, mine = (picks[b] ||= new Set()), { c } = t.dataset;
+    if (t.id === 'allChap') picks[b] = mine.size === BIBLE[b].c.length ? new Set() : new Set(BIBLE[b].c.keys());
+    else if (c) { if (!mine.delete(+c)) mine.add(+c); }
+    else delete picks[t.dataset.b];
+    renderPick();
+    if (c) $(`#chaps [data-c="${c}"]`).focus({ preventScroll: true });
+  });
+  // 만들자마자 첫날 말씀 쓰기로
+  function beginChal(p, start) {
+    const ch = addChal(p, start), d = dayNo(ch);
+    $('#add').close();
+    if (d < 1) { goPage('challenge'); return toast('챌린지를 추가했어요!'); }
+    const day = Math.min(d, ch.days), x = planOf(ch)[day - 1][0];
+    startWrite(x.b, x.c, { id: ch.id, d: day });
+  }
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bs = pickBooks();
+    if (!bs.length) return;
+    const set = bs.map((b) => (picks[b].size === BIBLE[b].c.length ? `${b}` : runsOf(b).map(([x, y]) => `${b}:${x}${y > x ? `-${y}` : ''}`).join('.'))).join('.');
+    beginChal({ name: F.name.value.trim() || autoName(), from: bs[0], to: bs[bs.length - 1], set, days: +F.days.value, min: +F.min.value }, F.start.value);
+  });
+  $('#addBtn').addEventListener('click', () => {
+    picks = {}; daysSet = false; form.reset();
+    F.book.value = bpos.b; F.start.value = ymd();
+    renderPick(); $('#add').showModal(); $('#add').scrollTop = 0;
+  });
+  $('#addClose').addEventListener('click', () => $('#add').close());
+
+  $('#pg-challenge').addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    const { id, go, open, preset, inv, d, f, act } = t.dataset;
+    if (inv !== undefined) return shareChal(id);
+    if (preset) return beginChal(ALL[preset], ymd());
+    if (open) { const [b, c] = open.split(':').map(Number); return startWrite(b, c, { id, d: +d }); }
+    if (act === 'share') return openShare(id);
+    if (act === 'drop') return askDrop(id);
+    if (!go) return;
+    viewDay[id] = +go;
+    renderChal();
+    // 다시 그려도 누르던 버튼에 초점이 남게
+    const again = $(`#pg-challenge button[data-id="${id}"][data-f="${f}"]`) || $(`#pg-challenge button[data-id="${id}"][data-act="share"]`);
+    if (again) again.focus({ preventScroll: true });
+  });
+  $('#pg-challenge').addEventListener('change', (e) => {
     const { id, k } = e.target.dataset;
     if (!k) return;
     const ch = chals.find((x) => x.id === id);
     ch.done[k] = e.target.checked ? ymd() : 0; ch.t = Date.now();
-    saveChals(); renderChal();
-    $(`#chal input[data-id="${id}"][data-k="${k}"]`).focus({ preventScroll: true });
+    saveChals(); renderChal(); renderWhere();
+    $(`#pg-challenge input[data-id="${id}"][data-k="${k}"]`).focus({ preventScroll: true });
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderPill(); }); // 날짜가 바뀌었을 수 있음
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) renderChal(); }); // 날짜가 바뀌었을 수 있음
 
   // ── 로그인, 기기 사이 기록 맞추기, 챌린지 초대 (Firebase) ──
   const FB = 'https://www.gstatic.com/firebasejs/12.6.0/';
@@ -1205,7 +1988,7 @@ function app(BIBLE) {
     return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? p : PERSON}</span>`;
   }
 
-  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof });
+  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got });
   const newer = (a, b, k = 't') => (!a ? b : !b ? a : (b[k] || 0) > (a[k] || 0) ? b : a) || null;
   const maxMap = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = Math.max(o[k] || 0, b[k]); return o; };
   // 두 기기의 기록을 합침. 어느 쪽에서 쓴 것도 잃지 않게
@@ -1221,6 +2004,9 @@ function app(BIBLE) {
       const n = b.timed[k], o = m.timed[k];
       if (!o || n.left > o.left || (n.left === o.left && n.chars > o.chars)) m.timed[k] = n;
     }
+    m.got = maxMap(a.got, b.got);
+    m.marks = { ...a.marks };
+    for (const k in b.marks || {}) m.marks[k] = newer(m.marks[k], b.marks[k]);
     const recs = new Map([...(a.records || []), ...(b.records || [])].map((r) => [r.t, r]));
     m.records = [...recs.values()].sort((x, y) => y.t - x.t).slice(0, 500);
     const cs = new Map();
@@ -1235,13 +2021,13 @@ function app(BIBLE) {
   }
   function load(m) {
     bibleDone = new Set(m.done || []); partial = m.partial || {}; partT = m.partT || {}; cut = m.cut || {}; gone = m.gone || {};
-    last = m.last || null; chals = m.chals || []; prof = m.prof || null;
-    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, records: m.records || [], timed: m.timed || {} };
+    last = m.last || null; chals = m.chals || []; prof = m.prof || null; marks = m.marks || {}; got = m.got || {};
+    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, marks, got, records: m.records || [], timed: m.timed || {} };
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
     if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);
-    renderToc(); renderRecords(); renderPill(); renderMe();
-    if ($('#chal').open) renderChal();
+    renderWhere(); renderRecords(); renderChal(); renderMe();
+    if (page === 'mark') renderMarks();
   }
 
   // 기록이 바뀌면 ms 안에 한 번 올림
@@ -1282,54 +2068,56 @@ function app(BIBLE) {
 
   // ── 함께하는 챌린지 ──
   const bitsOf = (ch) => planOf(ch).map((day) => (day.every((x) => ch.done[x.k]) ? '1' : '0')).join('');
+  // 서버에는 일차별 완료 표시 뒤에 마지막으로 참여한 날을 붙여 보냄
+  const tailOf = (ch) => (joinedOn(ch).size ? `|${[...joinedOn(ch)].sort().pop()}` : '');
+  const mateToday = (bits) => (String(bits).endsWith(`|${ymd()}`) ? '<b class="ok">오늘 참여</b>' : '오늘 아직');
   async function sendMates() {
     if (!prof) return;
     for (const ch of chals.filter((c) => c.cid)) {
-      const me = { name: prof.name, photo: prof.photo, bits: bitsOf(ch), n: doneN(ch) }, text = JSON.stringify(me);
+      const me = { name: prof.name, photo: prof.photo, bits: bitsOf(ch) + tailOf(ch), n: doneN(ch) }, text = JSON.stringify(me);
       if (sent[ch.cid] === text) continue;
       await fb.setDoc(fb.doc(db, 'chals', ch.cid, 'members', user.uid), me);
       sent[ch.cid] = text;
     }
   }
-  async function loadMates() {
+  async function loadMates(synced) {
     if (!user) return;
-    await sync();
+    if (!synced) await sync();
     await Promise.all(chals.filter((c) => c.cid).map(async (ch) => {
       try {
         const snap = await fb.getDocs(fb.collection(db, 'chals', ch.cid, 'members'));
         mates[ch.cid] = snap.docs.map((d) => ({ uid: d.id, ...d.data() }));
       } catch (e) { console.warn('members', e); }
     }));
-    if ($('#chal').open) renderChal();
+    renderChal();
   }
-  function matesHtml(ch, today) {
-    const btn = fb ? `<button class="quiet" data-id="${ch.id}" data-inv>+ 초대하기</button>` : '';
-    if (!ch.cid) return btn && `<div class="mates">${btn}</div>`;
+  function matesHtml(ch) {
+    if (!ch.cid) return '';
     const total = planOf(ch).flat().length, list = mates[ch.cid];
     const mine = (m) => user && m.uid === user.uid;
-    const rows = list ? list.map((m) => (mine(m) && prof ? { ...m, ...prof, bits: bitsOf(ch), n: doneN(ch) } : m)).sort((a, b) => b.n - a.n).map((m) => {
+    const rows = list ? list.map((m) => (mine(m) && prof ? { ...m, ...prof, bits: bitsOf(ch) + tailOf(ch), n: doneN(ch) } : m)).sort((a, b) => b.n - a.n).map((m) => {
       const n = Math.min(total, Math.max(0, Number(m.n) || 0));
-      const st = n === total ? '<b class="ok">완주!</b>' : today < 1 || today > ch.days ? '' : String(m.bits)[today - 1] === '1' ? '<b class="ok">오늘 완료</b>' : '오늘 아직';
+      const st = n === total ? '<b class="ok">완주!</b>' : ymd() < ch.start ? '' : mateToday(m.bits);
       return `<li><span class="who">${faceHtml(m.photo)}${esc(String(m.name))}${mine(m) ? ' (나)' : ''}</span><span class="st">${st} · ${Math.floor(n / total * 100)}%</span></li>`.replace('<span class="st"> · ', '<span class="st">');
     }).join('') : '<li class="desc">함께하는 사람을 불러오는 중…</li>';
-    return `<div class="mates"><div class="row"><span class="desc">함께하는 사람${list ? ` ${list.length}명` : ''}</span>${btn}</div><ul>${rows}</ul></div>`;
+    return `<div class="mates"><div class="row"><span class="desc">함께하는 사람${list ? ` ${list.length}명` : ''}</span></div><ul>${rows}</ul></div>`;
   }
   function shareChal(id) {
     withUser(async () => {
       const ch = chals.find((c) => c.id === id);
       if (!ch) return;
-      if (!$('#chal').open) $('#chalBtn').click();
+      goPage('challenge');
       try {
         if (!ch.cid) {
           const ref = fb.doc(fb.collection(db, 'chals'));
-          await fb.setDoc(ref, { owner: user.uid, name: ch.name, from: ch.from, to: ch.to, days: ch.days, psalms: !!ch.psalms, start: ch.start });
+          await fb.setDoc(ref, { owner: user.uid, name: ch.name, from: ch.from + (ch.set ? 100 : 0) + (ch.min ? 200 : 0), to: ch.to, days: ch.days, psalms: !!ch.psalms, start: ch.start });
           const now = chals.find((c) => c.id === id); // 그사이 기록이 합쳐졌을 수 있음
           now.cid = ref.id; now.t = Date.now(); saveChals();
           ch.cid = ref.id;
           loadMates();
         }
       } catch (e) { console.warn('share', e); return toast('초대 링크를 만들지 못했어요. 잠시 뒤 다시 해주세요.'); }
-      $('#linkUrl').value = `${location.origin}${location.pathname}#c=${ch.cid}`;
+      $('#linkUrl').value = `${location.origin}${location.pathname}#c=${ch.cid}${ch.set ? `&s=${ch.set}` : ''}${ch.min ? `&m=${ch.min}` : ''}`;
       $('#linkTitle').textContent = ch.name;
       $('#linkSend').hidden = !navigator.share;
       if (!$('#link').open) $('#link').showModal();
@@ -1352,31 +2140,35 @@ function app(BIBLE) {
   }
   // 초대 링크(#c=…)로 들어왔을 때. 남이 만든 값이라 모두 확인하고 씀
   async function openInvite() {
-    const m = location.hash.match(/^#c=([A-Za-z0-9]{20})$/);
+    // 고른 장(s)과 제한 시간(m)은 링크에 담겨 옴. 서버의 from에 +100, +200으로 있는지 표시해 둠
+    const m = location.hash.match(/^#c=([A-Za-z0-9]{20})(?:&s=([\d.:_-]+))?(?:&m=(\d{1,2}))?$/);
     if (!m) return;
     const cid = m[1];
     let c = null;
     try { const snap = await fb.getDoc(fb.doc(db, 'chals', cid)); c = snap.exists() && snap.data(); } catch (e) { console.warn('invite', e); return toast('초대 내용을 불러오지 못했어요. 새로고침해 주세요.'); }
     const int = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
-    const ok = c && typeof c.name === 'string' && c.name.trim() && int(c.from, 0, 65) && int(c.to, c.from, 65) &&
+    const flag = c ? Math.floor(c.from / 100) : 0, set = m[2], min = +(m[3] || 0), list = set && parseSet(set);
+    if (c) c = { ...c, from: c.from % 100 };
+    const full = flag === (set ? 1 : 0) + (min ? 2 : 0) && (!set || (list && c && c.days <= list.flat().length && !c.psalms));
+    const ok = c && full && typeof c.name === 'string' && c.name.trim() && int(c.from, 0, 65) && int(c.to, c.from, 65) &&
       int(c.days, 1, BIBLE.slice(c.from, c.to + 1).reduce((s, b) => s + b.c.length, 0)) && /^\d{4}-\d\d-\d\d$/.test(c.start) && !isNaN(utcOf(c.start)) &&
       (!c.psalms || (c.days === 365 && c.from < PSALMS && c.to > PSALMS));
     if (!ok) return toast('없거나 잘못된 초대 링크예요.');
-    if (chals.some((x) => x.cid === cid)) { clearHash(); if (!$('#chal').open) $('#chalBtn').click(); return; }
-    invited = { cid, name: c.name.slice(0, 30), from: c.from, to: c.to, days: c.days, psalms: !!c.psalms, start: c.start };
+    if (chals.some((x) => x.cid === cid)) { clearHash(); goPage('challenge'); return; }
+    invited = { cid, name: c.name.slice(0, 30), from: c.from, to: c.to, days: c.days, psalms: !!c.psalms, set, min, start: c.start };
     const [y, mo, d] = c.start.split('-').map(Number);
     $('#invTitle').textContent = invited.name;
-    $('#invDesc').textContent = `${BIBLE[c.from].n}${c.to > c.from ? ` ~ ${BIBLE[c.to].n}` : ''} · ${c.days}일 · ${y}년 ${mo}월 ${d}일 시작`;
+    $('#invDesc').textContent = `${BIBLE[c.from].n}${c.to > c.from ? ` ~ ${BIBLE[c.to].n}` : ''}${set ? ` 중 ${list.flat().length}장` : ''} · ${c.days}일${min ? ` · 타임 ${min}분` : ''} · ${y}년 ${mo}월 ${d}일 시작`;
     $('#invJoin').textContent = user ? '참여하기' : '구글로 로그인하고 참여하기';
     if (!$('#invite').open) $('#invite').showModal();
   }
-  const clearHash = () => history.replaceState(null, '', location.pathname + location.search);
+  const clearHash = () => history.replaceState(history.state, '', location.pathname + location.search);
   $('#invClose').addEventListener('click', () => $('#invite').close());
   $('#invJoin').addEventListener('click', () => withUser(() => {
     const v = invited;
     $('#invite').close(); clearHash();
     if (v && !chals.some((x) => x.cid === v.cid)) { addChal(v, v.start, v.cid); toast('챌린지에 참여했어요!'); }
-    if ($('#chal').open) loadMates(); else $('#chalBtn').click();
+    goPage('challenge'); loadMates();
   }));
   window.addEventListener('hashchange', () => { if (fb) openInvite(); });
 
@@ -1405,13 +2197,14 @@ function app(BIBLE) {
   }
   async function onUser(u) {
     user = u; sent = {}; mates = {};
-    renderMe();
+    renderMe(); renderChal();
     if (!u) return;
     const owner = store.get('tt.uid', null);
-    if (owner && owner !== u.uid) { load({}); openChapter(0, 0); } // 다른 사람 기록과 섞이지 않게
+    if (owner && owner !== u.uid) { load({}); startWrite(0, 0); } // 다른 사람 기록과 섞이지 않게
     store.set('tt.uid', u.uid);
     const ok = await sync();
     if (user !== u) return;
+    if (ok) loadMates(true);
     if (ok && !prof) openMe();
     else if (after) { const fn = after; after = null; if (ok) fn(); else toast('서버에 연결하지 못했어요. 잠시 뒤 다시 해주세요.'); }
   }
@@ -1457,7 +2250,7 @@ function app(BIBLE) {
     if (!(await sync())) return toast('기록을 서버에 저장하지 못해서 로그아웃을 멈췄어요.');
     await fb.signOut(auth);
     user = null;
-    store.set('tt.uid', null); load({}); openChapter(0, 0); // 같은 컴퓨터를 쓰는 다음 사람과 섞이지 않게
+    store.set('tt.uid', null); load({}); startWrite(0, 0); // 같은 컴퓨터를 쓰는 다음 사람과 섞이지 않게
     $('#me').close(); toast('로그아웃했어요. 다시 로그인하면 기록이 돌아와요.');
   });
   (async () => {
@@ -1476,88 +2269,88 @@ function app(BIBLE) {
   })();
 
   // ── 이벤트 ──
-  $('#sideBody').addEventListener('click', (e) => {
-    const bb = e.target.closest('button[data-book]');
-    if (bb) {
-      const b = +bb.dataset.book, box = $('#sideBody'), before = bb.getBoundingClientRect().top;
-      tocBook = tocBook === b ? -1 : b;
-      renderToc();
-      // 위쪽 권이 접혀도 누른 권이 제자리에 있게
-      const now = $(`button[data-book="${b}"]`);
-      box.scrollTop += now.getBoundingClientRect().top - before;
-      now.focus({ preventScroll: true });
-      return;
-    }
-    const cb = e.target.closest('button[data-chap]');
-    if (cb) { setDrawer(false); openChapter(tocBook, +cb.dataset.chap); }
-  });
-  $('#tabs').addEventListener('click', (e) => {
-    const t = e.target.closest('button');
-    if (!t) return;
-    tocNT = t.dataset.nt === '1';
-    renderToc();
-    $('#sideBody').scrollTop = 0;
-    if (tocNT === (bpos.b >= OT)) revealBook();
-  });
-  $('#sideBtn').addEventListener('click', () => {
-    if (isNarrow()) return setDrawer(true);
-    sideOn = !sideOn; store.set('tt.side', sideOn); applySide(); renderBoard();
-  });
-  const closeDrawer = () => { setDrawer(false); $('#sideBtn').focus({ preventScroll: true }); };
-  $('#sideClose').addEventListener('click', closeDrawer);
-  $('#backdrop').addEventListener('click', closeDrawer);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#layout').classList.contains('drawer')) closeDrawer(); });
-  window.addEventListener('resize', () => { if (!isNarrow()) setDrawer(false); renderBoard(); });
+  window.addEventListener('resize', () => renderBoard());
   $('#resumeBtn').addEventListener('click', (e) => {
     const go = JSON.parse(e.currentTarget.dataset.go);
-    setVer(go.ver, go.b, go.c);
+    setCtx(last.ctx || null); setVer(go.ver, go.b, go.c);
   });
+  async function loadWeb() {
+    if (!TEXT.web) await new Promise((ok) => {
+      const el = document.createElement('script');
+      el.src = 'bible-web.js'; el.onload = el.onerror = ok;
+      document.body.appendChild(el);
+    });
+    if (window.BIBLE_WEB) TEXT.web = window.BIBLE_WEB;
+    return !!TEXT.web;
+  }
   // 번역본 바꾸기. 영어 본문은 처음 고를 때만 내려받음
-  async function setVer(v, b = bpos.b, c = bpos.c) {
+  async function setVer(v, b, c) {
     if (!TEXT[v]) {
       $('#verSel').disabled = true;
       $('#pTitle').textContent = '영어 성경을 불러오는 중…';
-      await new Promise((ok) => {
-        const el = document.createElement('script');
-        el.src = 'bible-web.js'; el.onload = el.onerror = ok;
-        document.body.appendChild(el);
-      });
+      const ok = await loadWeb();
       $('#verSel').disabled = false;
-      if (window.BIBLE_WEB) TEXT.web = window.BIBLE_WEB;
-      else { v = ver; toast('영어 성경을 불러오지 못했어요. 다시 해주세요.'); }
+      if (!ok) { v = ver; toast('영어 성경을 불러오지 못했어요. 다시 해주세요.'); }
     }
     ver = v; store.set('tt.ver', v); $('#verSel').value = v;
-    openChapter(b, c);
+    openChapter(b ?? bpos.b, c ?? bpos.c, b === undefined && timed && !finished ? timed.min : 0); // 불러오는 사이에 다른 장을 폈을 수 있음
+    renderChal();
   }
   $('#verSel').addEventListener('click', (e) => e.stopPropagation()); // 본문으로 초점이 넘어가지 않게
   $('#verSel').addEventListener('change', (e) => setVer(e.target.value));
   $('#prevChap').addEventListener('click', () => moveChapter(-1));
-  $('#nextBtn').addEventListener('click', () => moveChapter(1));
+  $('#nextBtn').addEventListener('click', goNext);
+  $('#rShare').addEventListener('click', () => openShare(ctx.id));
   $('#rClose').addEventListener('click', () => $('#result').close());
-  $('#rNext').addEventListener('click', () => { $('#result').close(); if (timed && timed.over) openChapter(bpos.b, bpos.c, timed.min); else moveChapter(1); });
+  $('#rNext').addEventListener('click', () => { $('#result').close(); if (timed && timed.over) openChapter(bpos.b, bpos.c, timed.min); else goNext(); });
 
-  const curTheme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-  const themeLabel = () => { $('#themeBtn').setAttribute('aria-checked', curTheme() === 'dark'); };
-  themeLabel();
-  $('#themeBtn').addEventListener('click', () => {
-    const t = curTheme() === 'dark' ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t; store.set('tt.theme', t); themeLabel();
-  });
   $('#optFont').innerHTML = Object.entries(FONTS).map(([k, f]) => `<option value="${k}">${f[0]}</option>`).join('');
+  // 동그란 색 단추들. 마지막 무지개 단추는 원하는 색 직접 고르기
+  const swatch = (box, list, key) => {
+    $(box).innerHTML = list.map(([v, c, n]) => `<button data-v="${v}" style="--c:${c || v}" title="${n}" aria-label="${n}"></button>`).join('')
+      + '<label title="직접 고르기"><input type="color" aria-label="색 직접 고르기"></label>';
+    $(box).addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { opt[key] = b.dataset.v; saveLook(); } });
+    $(box).addEventListener('input', (e) => { opt[key] = e.target.value; saveLook(); });
+  };
+  const markSw = (box, v) => {
+    let hit = false;
+    for (const b of $(box).querySelectorAll('button')) { const on = b.dataset.v === v; hit = hit || on; b.setAttribute('aria-pressed', on); }
+    $(box).querySelector('label').classList.toggle('on', !hit);
+    $(box).querySelector('input').value = v[0] === '#' ? v : OLIVE;
+  };
+  const saveLook = () => { store.set('tt.opt', opt); applyOpt(); };
+  swatch('#swMain', COLORS, 'color'); swatch('#swPen', PENS, 'pen');
+  const CHECKS = { cpm: '#optCpm', acc: '#optAcc', vn: '#optVn', pause: '#optPause' };
+  const PICKS = { sound: '#optSound', font: '#optFont', bg: '#optBg', lh: '#optLh', paper: '#optPaper', cur: '#optCur' };
   function applyOpt() {
-    $('#optCpm').checked = opt.cpm; $('#optPause').checked = opt.pause;
-    $('#optSound').value = opt.sound; $('#optVol').value = opt.vol; $('#optFont').value = opt.font; $('#volRow').hidden = !opt.sound;
-    $('#sCpmBox').hidden = !opt.cpm; $('#fsNow').textContent = fs;
+    for (const k in CHECKS) $(CHECKS[k]).checked = opt[k];
+    for (const k in PICKS) $(PICKS[k]).value = opt[k];
+    $('#optVol').value = opt.vol; $('#volRow').hidden = !opt.sound;
+    $('#sCpmBox').hidden = !opt.cpm; $('#sAccBox').hidden = !opt.acc; $('#fsNow').textContent = fs;
+    markSw('#swMain', opt.color); markSw('#swPen', opt.pen);
+    const root = document.documentElement;
+    Object.assign(root.dataset, { paper: opt.paper, cur: opt.cur, vn: opt.vn ? 'on' : 'off' });
+    root.style.setProperty('--lh', opt.lh);
+    root.dataset.theme = opt.bg === 'dark' ? 'dark' : 'light'; store.set('tt.theme', root.dataset.theme);
+    applySkin();
   }
   $('#settings').addEventListener('change', (e) => {
+    if (e.target.type === 'color') return;
     if (started && !finished && !opt.pause) { active = elapsedMs(); lastInput = Date.now(); }
-    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked, sound: $('#optSound').value, vol: +$('#optVol').value, font: $('#optFont').value };
-    store.set('tt.opt', opt); applyOpt(); renderStats();
+    for (const k in CHECKS) opt[k] = $(CHECKS[k]).checked;
+    for (const k in PICKS) opt[k] = $(PICKS[k]).value;
+    opt.vol = +$('#optVol').value;
+    saveLook(); renderStats();
     if (e.target.id === 'optFont') applyFont();
+    if (e.target.matches('#optLh, #optVn')) renderBoard();
     if (opt.sound && e.target.matches('#optSound, #optVol') && audio()) { // 미리 듣기
       const id = opt.sound;
       pack(id).wait.then(() => [0, 140, 260, 400, 520, 700].forEach((ms, i) => setTimeout(() => { if (opt.sound === id) keySound(i === 5); }, ms)));
     }
+  });
+  $('#setReset').addEventListener('click', () => {
+    if (started && !finished && !opt.pause) { active = elapsedMs(); lastInput = Date.now(); }
+    opt = { ...OPT }; saveLook(); setFs(window.innerWidth < 600 ? 18 : 22); applyFont(); renderStats(); toast('처음 설정으로 되돌렸어요.');
   });
   $('#setBtn').addEventListener('click', () => $('#settings').showModal());
   $('#setClose').addEventListener('click', () => $('#settings').close());
@@ -1587,10 +2380,17 @@ function app(BIBLE) {
     $('#moved').showModal();
   }
 
-  applySide(); applyOpt(); renderPill();
+  applyOpt();
   if (opt.font !== 'batang') applyFont();
-  openChapter(bpos.b, bpos.c);
-  renderRecords();
+  // 따라 쓰던 챌린지가 있으면 오늘 쓸 장을 펼쳐 둠. 쓰다 만 장이 있으면 그대로
+  const mine = ctxChal(), at = saveKey(bpos.b, bpos.c);
+  if (mine && (mine.min || !partial[at])) {
+    const d = dayNo(mine), x = (planOf(mine)[d - 1] || []).find((y) => !mine.done[y.k]);
+    if (x) { setCtx({ id: mine.id, d }); bpos = { b: x.b, c: x.c }; }
+  }
+  openChapter(bpos.b, bpos.c, mine && leftOn(mine, ctx.d) ? mine.min : 0); renderChal(); renderRecords();
+  if (!location.hash) history.replaceState(null, '', `#${firstPage()}`); // 뒤로 가기로 같은 페이지에 돌아오게
+  showPage(pageOf() || firstPage());
   if (store.get('tt.ver', 'krv') === 'web') setVer('web'); else $('#verSel').value = 'krv';
 }
 

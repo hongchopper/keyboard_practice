@@ -23,6 +23,21 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const k = JSON.parse(localStorage.getItem('tt.skin')); if (k) { const el = document.createElement('style'); el.id = 'skin'; el.textContent = k; document.head.append(el); } } catch {} // 고른 밝기와 색을 첫 화면부터
 </script>
+<script>
+  // 방문자 수 세기 (구글 애널리틱스). 실제 사이트에서만 켜고, 초대 링크 주소와 쓴 내용은 보내지 않음
+  window.hit = () => {};
+  if (location.hostname === 'haruhanjang-bible.web.app') {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    window.hit = (name, info) => gtag('event', name, info || {});
+    gtag('js', new Date());
+    gtag('set', { page_location: location.origin + location.pathname + (/[?&]utm_/.test(location.search) ? location.search : ''), page_referrer: document.referrer.split('#')[0] });
+    gtag('config', 'G-C5N772QN34', { allow_google_signals: false, allow_ad_personalization_signals: false });
+    const s = document.createElement('script');
+    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-C5N772QN34';
+    document.head.append(s);
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
@@ -525,7 +540,7 @@
 
   <footer class="foot">
     <div><strong>하루한장 성경 필사</strong><p>하루 한 장, 말씀을 따라 쓰며 마음에 새겨요.</p></div>
-    <nav aria-label="사이트 메뉴"><button data-ic="share" id="footShare">사이트 공유하기</button><button data-ic="info" id="footSrc">출처</button></nav>
+    <nav aria-label="사이트 메뉴"><button data-ic="share" id="footShare">사이트 공유하기</button><button data-ic="info" id="footSrc">출처와 안내</button></nav>
     <small>© 2026 하루한장</small>
   </footer>
 
@@ -553,11 +568,12 @@
 </dialog>
 
 <dialog id="src" aria-labelledby="srcTitle">
-  <div class="chal-top"><h3 id="srcTitle">출처</h3><button data-ic="x" id="srcClose">닫기</button></div>
+  <div class="chal-top"><h3 id="srcTitle">출처와 안내</h3><button data-ic="x" id="srcClose">닫기</button></div>
   <p><b>한글 성경</b>성경전서 개역한글판, 대한성서공회, 1961</p>
   <p><b>영어 성경</b>World English Bible</p>
   <p><b>타자 소리</b>Freesound의 CC0 녹음</p>
   <p><b>글씨체</b>Google Fonts의 무료 글꼴 (SIL OFL)</p>
+  <p><b>방문 기록</b>방문자 수와 많이 쓰는 기능을 알기 위해 구글 애널리틱스와 쿠키를 써요. 이름과 이메일, 쓴 내용은 보내지 않아요.</p>
 </dialog>
 
 <dialog id="add" aria-labelledby="addTitle">
@@ -1170,6 +1186,7 @@ function app(BIBLE) {
   // ── 한 장 완료 ──
   function finish() {
     finished = true;
+    hit('chapter_done');
     const title = chapName(bpos.b, bpos.c);
     bibleDone.add(saveKey(bpos.b, bpos.c));
     store.set('tt.bibleDone', [...bibleDone]);
@@ -1729,7 +1746,7 @@ function app(BIBLE) {
     if (b.dataset.do === 'mark') {
       const on = !isMarked(menuKey);
       setMark(menuKey, on); renderBoard();
-      if (on) return openDeco(menuKey, true);
+      if (on) { hit('bookmark_add'); return openDeco(menuKey, true); }
       toast('책갈피에서 뺐어요.');
     } else {
       const x = verseInfo(menuKey);
@@ -1831,6 +1848,7 @@ function app(BIBLE) {
   function addChal({ name, from, to, days, psalms = false, set, min }, start, cid) {
     const ch = { id: cid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ...(cid && { cid }), name, from, to, days, psalms, ...(set && { set }), ...(min && { min }), start, done: {}, joined: Date.now(), t: Date.now() };
     chals.unshift(ch);
+    hit('challenge_start');
     saveChals(); renderChal();
     return ch;
   }
@@ -2204,6 +2222,7 @@ function app(BIBLE) {
       const provider = new fb.GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
       await fb.signInWithPopup(auth, provider);
+      hit('login');
     } catch (e) {
       after = null;
       if (/popup-closed|cancelled-popup/.test(e.code)) return;

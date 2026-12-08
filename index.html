@@ -594,6 +594,7 @@
 
 <dialog id="deco" aria-labelledby="decoTitle">
   <div class="chal-top"><h3 id="decoTitle">디자인 고르기</h3><button data-ic="x" id="decoClose">닫기</button></div>
+  <p class="note" id="decoSub" style="margin:-8px 0 0" hidden>마음에 드는 카드 디자인을 골라 보세요.</p>
   <div id="decoCard"></div>
   <div class="picker" id="decoPick" role="group" aria-label="카드 디자인"></div>
   <div class="actions" style="margin:16px 0 0"><span class="spacer"></span><button class="primary" data-ic="check" id="decoOk">이걸로 할게요</button></div>
@@ -1594,9 +1595,10 @@ function app(BIBLE) {
   }
   let decoKey = '';
   const drawDeco = () => { $('#decoCard').innerHTML = cardHtml(verseInfo(decoKey), styleOf(decoKey)); };
-  function openDeco(k) { decoKey = k; drawDeco(); cardPicker($('#decoPick'), k, () => { drawDeco(); renderMarks(); }); $('#deco').showModal(); }
+  function openDeco(k, fresh) { decoKey = k; $('#decoTitle').textContent = fresh ? '책갈피에 넣었어요' : '디자인 고르기'; $('#decoSub').hidden = !fresh; drawDeco(); cardPicker($('#decoPick'), k, () => { drawDeco(); renderMarks(); }); $('#deco').showModal(); }
   $('#decoClose').addEventListener('click', () => $('#deco').close());
   $('#decoOk').addEventListener('click', () => $('#deco').close());
+  $('#deco').addEventListener('close', () => { if (page === 'write') typer.focus({ preventScroll: true }); });
   const cardSize = (x) => { const n = x.text.length * (x.v === 'web' ? .52 : 1); return (n <= 30 ? 25 : n <= 60 ? 21 : n <= 100 ? 18 : n <= 140 ? 16 : n <= 190 ? 14 : 12.5) * FONTS[opt.font][2]; };
   const cardHtml = (x, s) => `<figure class="vcard" style="color:${CARDS[s].ink};--k:${cardSize(x)};--low:${CARDS[s].low || 10}%;${cardBg(s)}"><div><blockquote>${esc(x.text || '불러오는 중…')}</blockquote><figcaption>${esc(x.name)}</figcaption></div></figure>`;
 
@@ -1727,7 +1729,8 @@ function app(BIBLE) {
     if (b.dataset.do === 'mark') {
       const on = !isMarked(menuKey);
       setMark(menuKey, on); renderBoard();
-      toast(on ? '책갈피에 넣었어요.' : '책갈피에서 뺐어요.');
+      if (on) return openDeco(menuKey, true);
+      toast('책갈피에서 뺐어요.');
     } else {
       const x = verseInfo(menuKey);
       try { await navigator.clipboard.writeText(`${x.text}\n${x.name}`); toast('말씀을 복사했어요.'); } catch { toast('복사하지 못했어요.'); }
@@ -2041,6 +2044,7 @@ function app(BIBLE) {
     if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);
     renderWhere(); renderRecords(); renderChal(); renderMe();
     if (page === 'mark') renderMarks();
+    if (page === 'write') renderBoard(); // 다른 기기에서 넣은 책갈피도 본문에 표시
   }
 
   // 기록이 바뀌면 ms 안에 한 번 올림

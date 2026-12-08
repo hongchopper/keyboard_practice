@@ -358,7 +358,7 @@
   .card li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; font-family: var(--serif); font-size: 18px; }
   .card label.ck:has(:checked) { color: var(--muted); }
-  .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); font-size: 17px; line-height: 1; }
+  .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); }
   .face svg { width: 100%; height: 100%; color: var(--accent); opacity: .75; }
   .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .tools #meBtn:has(.face) { display: flex; padding: 3px; margin: 0 10px 0 4px; border-radius: 50%; }
@@ -371,7 +371,7 @@
   .faces { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px 10px; margin: 32px -5px 0; }
   .faces button { display: flex; aspect-ratio: 1; padding: 3px; border-radius: 50%; border: 2px solid transparent; }
   .faces button[aria-pressed="true"] { border-color: var(--accent); }
-  .faces .face { width: 100%; height: 100%; font-size: 20px; }
+  .faces .face { width: 100%; height: 100%; }
   .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
   .card .mates { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
   .card .mates li { padding: 6px 0; }
@@ -1974,7 +1974,12 @@ function app(BIBLE) {
     projectId: 'bible-keyboard-92677',
     appId: '1:1005702070495:web:389a0593872a52f7fe296a',
   };
-  const FACES = ['🌿', '🕊️', '🐑', '🌾', '🍇', '🐟', '⭐', '🌙', '☀️', '🌷', '🦁', '📖'];
+  // 프로필 그림. 왼쪽 기호는 예전부터 저장해 온 값이라 그대로 두고, 화면에는 cards/f-*.jpg 풍경을 보여줌
+  const FACE = {
+    '🌿': ['mist', '안개 낀 산'], '🕊️': ['cloud', '구름'], '🐑': ['easter', '부활 언덕'], '🌾': ['thanks', '밀밭'], '🍇': ['lent', '십자가 언덕'], '🐟': ['summer', '바다'],
+    '⭐': ['xmas', '성탄 별'], '🌙': ['night', '밤하늘'], '☀️': ['newyear', '해돋이'], '🌷': ['spring', '봄꽃'], '🦁': ['autumn', '단풍'], '📖': ['window', '창가 햇살'],
+  };
+  const FACES = Object.keys(FACE);
   let fb = null, auth = null, db = null, user = null;
   let after = null;         // 로그인과 프로필을 마친 뒤 이어서 할 일
   let invited = null;       // 초대 링크로 받은 챌린지
@@ -1993,7 +1998,7 @@ function app(BIBLE) {
   const PERSON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9.2" r="4.2"/><path d="M12 15c-4.6 0-8 2.6-8 6.2V24h16v-2.8c0-3.6-3.4-6.2-8-6.2z"/></svg>';
   function faceHtml(photo) {
     const p = String(photo || '');
-    return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? p : PERSON}</span>`;
+    return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? `<img src="cards/f-${FACE[p][0]}.jpg" alt="">` : PERSON}</span>`;
   }
 
   const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got });
@@ -2225,12 +2230,12 @@ function app(BIBLE) {
   let face = ''; // 빈 값은 기본 그림
   function renderFaces() {
     const opts = [...(user && user.photoURL ? [user.photoURL] : []), '', ...FACES];
-    $('#faces').innerHTML = opts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === face}" aria-label="${p === (user && user.photoURL) ? '구글 사진' : p || '기본 그림'}">${faceHtml(p)}</button>`).join('');
+    $('#faces').innerHTML = opts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === face}" aria-label="${p === (user && user.photoURL) ? '구글 사진' : FACE[p] ? FACE[p][1] : '기본 그림'}">${faceHtml(p)}</button>`).join('');
     $('#faces').onclick = (e) => {
       const t = e.target.closest('button');
       if (!t) return;
-      face = opts[t.dataset.i]; renderFaces();
-      $(`#faces button[data-i="${t.dataset.i}"]`).focus();
+      face = opts[t.dataset.i];
+      for (const b of $('#faces').children) b.setAttribute('aria-pressed', b === t);
     };
   }
   function openMe() {

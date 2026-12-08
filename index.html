@@ -101,7 +101,7 @@
   .board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 28px; }
   .board-head h2 { font-family: var(--serif); font-size: 36px; line-height: 1.25; letter-spacing: -.5px; margin: 0; }
   .head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
-  #verSel { font: inherit; font-size: 13px; height: 34px; padding: 0 8px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
+  #verSel, .pick { font: inherit; font-size: 13px; height: 34px; padding: 0 8px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
   .stats { display: flex; gap: 22px; margin-left: auto; color: var(--ink); }
   .stats .stat { display: flex; flex-direction: column; align-items: flex-end; }
   .stat b { font-size: 17px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -119,6 +119,7 @@
   .ch.bad, .ch.comp { color: transparent; }
   .ch.bad { background: var(--bad-bg); }
   .ch .y { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; white-space: pre; line-height: 1; }
+  .ch.gap { display: inline-block; width: 1em; white-space: pre; }
   .ch.bad .y { color: var(--bad); }
   .ch.comp .y { color: var(--comp); }
   .board.focused .ch.cursor { box-shadow: inset 2px 0 0 var(--accent); animation: blink 1.1s steps(1) infinite; }
@@ -175,6 +176,7 @@
   .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; }
   .card label.ck:has(:checked) { color: var(--muted); }
   .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); font-size: 17px; line-height: 1; }
+  .face svg { width: 100%; height: 100%; color: var(--accent); opacity: .75; }
   .face img { width: 100%; height: 100%; object-fit: cover; }
   .tools #meBtn:has(.face) { padding: 3px; margin: 0 10px 0 4px; border-radius: 50%; }
   .faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
@@ -190,9 +192,10 @@
   .toast { border: 0; inset: auto auto 32px 50%; transform: translateX(-50%); margin: 0; max-width: calc(100vw - 32px); width: max-content; padding: 12px 20px; border-radius: 14px; background: var(--ink); color: var(--bg); text-align: center; }
   .set { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); font-size: 15px; }
   label.set { cursor: pointer; }
+  .set input[type="range"] { width: 150px; accent-color: var(--accent); }
   #fsNow { display: inline-block; min-width: 28px; text-align: center; font-weight: 500; }
   .stats .left b { color: var(--accent); }
-  #chal input[type="checkbox"], .set input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+  #chal input[type="checkbox"], .set input[type="checkbox"] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
   #chal button { white-space: nowrap; }
   .card .quiet { font-size: 12px; }
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -261,7 +264,7 @@
     </div>
     <div class="tools">
       <button id="setBtn" class="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.18-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.9 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-      <button id="meBtn" hidden>로그인</button>
+      <button id="meBtn" hidden></button>
     </div>
   </header>
 
@@ -291,7 +294,7 @@
       <input id="typer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="흐린 글자를 따라 입력하세요">
     </div></div>
     <div class="progress"><div id="bar"></div></div>
-    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 줄을 다 치면 Enter나 Space로 다음 줄로 가요. 쓴 곳은 자동으로 기억해요.</span></div>
+    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 앞부분도 지우기(⌫)로 되돌아가 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span></div>
   </main>
 
   <div class="actions">
@@ -399,6 +402,8 @@
   <div class="set"><span>글자 크기</span><span><button id="fsDown" aria-label="글자 작게">가-</button><b id="fsNow"></b><button id="fsUp" aria-label="글자 크게">가+</button></span></div>
   <label class="set">타수 보이기<input type="checkbox" id="optCpm"></label>
   <label class="set">가만히 있으면 타수 멈추기<input type="checkbox" id="optPause"></label>
+  <label class="set">타자 소리<select id="optSound" class="pick"><option value="">끄기</option><option value="key">도각도각 키보드</option><option value="type">옛날 타자기</option><option value="drop">물방울</option><option value="bell">오르골</option></select></label>
+  <label class="set" id="volRow">소리 크기<input type="range" id="optVol" min="10" max="100" step="10"></label>
 </dialog>
 
 <script>
@@ -471,7 +476,7 @@ function app(BIBLE) {
   let bibleDone = new Set(store.get('tt.bibleDone', []));     // 다 쓴 장
   let partial = store.get('tt.partial', {});                  // 쓰다 만 장: { 'b:c': [친 줄들] }
   let last = store.get('tt.last', null);                      // 마지막으로 쓴 곳 { b, c, v, done, t }
-  let opt = { cpm: true, pause: true, ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기
+  let opt = { cpm: true, pause: true, sound: 'key', vol: 50, ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기, 타자 소리와 크기
   let partT = store.get('tt.partT', {});                      // 쓰다 만 장을 마지막으로 고친 때
   let cut = store.get('tt.cut', {});                          // 그 장을 끝까지 쓴 때 (다른 기기의 옛 조각을 버리는 기준)
   let gone = store.get('tt.gone', {});                        // 그만둔 챌린지
@@ -485,6 +490,7 @@ function app(BIBLE) {
   // ── 연습 상태 ──
   let lines = [], verseOf = [], firstOf = [], idx = 0, done = [];
   let composing = false, pendingEnter = false;
+  let backed = 0; // 지워서 되돌아간 줄 수
   let acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
   let timed = null; // 시간 안에 쓰기: { min, ms, end }. 이때는 쓰다 만 곳을 건드리지 않음
   let active = 0, lastInput = 0, started = false, finished = false;
@@ -581,7 +587,7 @@ function app(BIBLE) {
     idx = done.length;
     acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
     active = 0; lastInput = 0; started = false; finished = false;
-    typer.value = ''; composing = false; pendingEnter = false;
+    typer.value = ''; composing = false; pendingEnter = false; backed = 0;
     $('#pTitle').textContent = chapName(b, c);
     $('#prevChap').disabled = b === 0 && c === 0;
     renderToc(); revealBook(); renderBoard(); renderStats();
@@ -604,6 +610,7 @@ function app(BIBLE) {
       if (i < typed.length) {
         if (current && composing && i === typed.length - 1) cls += ' comp';
         else cls += typed[i] === target[i] ? ' ok' : ' bad';
+        if (target[i] === ' ' && typed[i] !== ' ') cls += ' gap';
         if (!cls.endsWith(' ok')) over = `<span class="y">${esc(typed[i])}</span>`;
       }
       if (current && i === (composing ? typed.length - 1 : typed.length)) cls += ' cursor';
@@ -694,9 +701,11 @@ function app(BIBLE) {
     }
     const s = score(target, typed, false);
     acc.keys += s.keys; acc.correct += s.correct;
-    acc.judged += Math.max(typed.length, target.length);
+    const judged = Math.max(typed.length, target.length);
+    acc.judged += judged;
     acc.chars += target.length;
-    done.push({ target, typed });
+    done.push({ target, typed, s: { keys: s.keys, correct: s.correct, judged, chars: target.length } });
+    if (backed) backed--;
     idx++;
     typer.value = '';
     const k = saveKey(bpos.b, bpos.c);
@@ -719,6 +728,29 @@ function app(BIBLE) {
       renderBoard(); renderStats(); renderToc(); followLine();
     }
   }
+  // Enter: 줄을 다 쳤을 때만 넘어감. 화면에서 줄이 바뀌는 자리면 띄어쓰기로 받아 줌
+  function pressEnter() {
+    const v = typer.value, target = lines[idx];
+    if (finished || !v) return;
+    if (v.length >= target.length) return commitLine();
+    if (target[v.length] === ' ') { typer.value = v + ' '; update(); }
+    else if (!v.endsWith(' ')) toast('아직 덜 쓴 글자가 있어요.');
+  }
+  // 빈 줄에서 지우면 앞줄로 돌아가 이어서 지울 수 있음
+  function stepBack() {
+    if (finished || !done.length) return;
+    const d = done.pop();
+    if (d.s) for (const k in d.s) acc[k] -= d.s[k];
+    idx--; backed++;
+    typer.value = d.typed;
+    toEnd(); renderBoard(); renderStats(); followLine();
+  }
+  // 보이지 않는 입력칸의 커서는 늘 맨 끝에
+  function toEnd() {
+    const n = typer.value.length;
+    if (!composing && (typer.selectionStart !== n || typer.selectionEnd !== n)) typer.setSelectionRange(n, n);
+  }
+  ['click', 'focus', 'keyup', 'select'].forEach((t) => typer.addEventListener(t, toEnd));
   function update() {
     if (finished) return;
     if (!composing && /[‘’“”—–]/.test(typer.value)) typer.value = typer.value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, '-'); // 휴대폰이 바꿔 넣는 둥근 따옴표
@@ -735,7 +767,7 @@ function app(BIBLE) {
   typer.addEventListener('compositionend', () => {
     composing = false;
     update();
-    if (pendingEnter) { pendingEnter = false; commitLine(); }
+    if (pendingEnter) { pendingEnter = false; pressEnter(); }
   });
   typer.addEventListener('input', (e) => {
     if (finished) return;
@@ -743,12 +775,76 @@ function app(BIBLE) {
     composing = !!e.isComposing;
     update();
   });
+  // ── 타자 소리 (소리 파일 없이 그 자리에서 만듦) ──
+  let ac = null, out = null, noise = null;
+  function audio() {
+    if (!ac) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      ac = new AC();
+      const comp = ac.createDynamicsCompressor(); // 빨리 쳐도 찢어지지 않게
+      out = ac.createGain(); out.connect(comp); comp.connect(ac.destination);
+      noise = ac.createBuffer(1, ac.sampleRate * 0.1, ac.sampleRate);
+      const d = noise.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    out.gain.value = (opt.vol / 100) ** 1.5;
+    return true;
+  }
+  function fade(node, vol, at, len) {
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, at);
+    g.gain.exponentialRampToValueAtTime(vol, at + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+    node.connect(g); g.connect(out);
+  }
+  function tone(type, from, to, vol, len, wait = 0) {
+    const o = ac.createOscillator(), at = ac.currentTime + wait;
+    o.type = type;
+    o.frequency.setValueAtTime(from, at);
+    o.frequency.exponentialRampToValueAtTime(to, at + len);
+    fade(o, vol, at, len); o.start(at); o.stop(at + len);
+  }
+  function click(freq, q, vol, len, wait = 0) {
+    const n = ac.createBufferSource(), f = ac.createBiquadFilter(), at = ac.currentTime + wait;
+    n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
+    n.connect(f); fade(f, vol, at, len); n.start(at, Math.random() * 0.03); n.stop(at + len);
+  }
+  const SCALE = [523, 587, 659, 784, 880, 1047, 1175]; // 어떤 순서로 쳐도 어울리는 다섯 음
+  let note = 3;
+  function keySound(big) { // big: 스페이스, 엔터처럼 큰 키
+    if (!opt.sound || !audio()) return;
+    const r = 0.92 + Math.random() * 0.16; // 매번 조금씩 다르게
+    if (opt.sound === 'key') {
+      click((big ? 1300 : 2100) * r, 1.2, 0.7, 0.028);
+      tone('sine', (big ? 150 : 210) * r, (big ? 80 : 115) * r, 0.55, big ? 0.085 : 0.06);
+    } else if (opt.sound === 'type') {
+      click(3600 * r, 0.8, 0.8, 0.02); click(1700 * r, 1.5, 0.6, 0.04, 0.012);
+      tone('triangle', (big ? 240 : 420) * r, 160, 0.25, 0.04);
+    } else if (opt.sound === 'drop') {
+      tone('sine', (big ? 320 : 480) * r, (big ? 700 : 1150) * r, 0.4, 0.085);
+    } else {
+      note = Math.max(0, Math.min(SCALE.length - 1, note + Math.floor(Math.random() * 5) - 2));
+      const f = big ? SCALE[0] / 2 : SCALE[note];
+      tone('sine', f, f, 0.32, 0.4); tone('sine', f * 3, f * 3, 0.05, 0.12);
+    }
+  }
+  function doneSound() { // 한 장을 마쳤을 때
+    if (opt.sound && audio()) [523, 659, 784, 1047].forEach((f, i) => { tone('sine', f, f, 0.3, 0.7, i * 0.11); tone('sine', f * 2, f * 2, 0.06, 0.4, i * 0.11); });
+  }
   typer.addEventListener('keydown', (e) => {
+    if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|HangulMode|HanjaMode|Arrow.*|F\d+)$/.test(e.key)) keySound(e.code === 'Space' || e.code === 'Enter' || e.key === ' ' || e.key === 'Enter');
     if (e.key === 'Enter') {
       e.preventDefault();
       if (e.isComposing || e.keyCode === 229) { pendingEnter = true; setTimeout(() => { pendingEnter = false; }, 400); return; }
-      commitLine();
+      pressEnter();
+      return;
     }
+    if (e.isComposing || e.keyCode === 229) return;
+    if (/^(Arrow(Left|Right|Up|Down)|Home|End)$/.test(e.key)) { e.preventDefault(); return; }
+    toEnd();
+    if (e.key === 'Backspace' && !typer.value) { e.preventDefault(); if (!e.repeat) stepBack(); } // 꾹 눌러도 앞줄까지 한꺼번에 지워지지 않게
   });
   $('#board').addEventListener('click', () => typer.focus({ preventScroll: true }));
   typer.addEventListener('focus', () => $('#board').classList.add('focused'));
@@ -783,6 +879,7 @@ function app(BIBLE) {
     else if (accuracy === 100) msg = '한 글자도 틀리지 않았어요. 정말 또박또박!';
     else if (accuracy >= 95) msg = '아주 정확하게 쓰셨어요.';
     else msg = '속도보다 정확도를 먼저 챙기면 타수는 저절로 올라가요.';
+    doneSound();
     $('#rHead').textContent = '한 장을 마쳤어요!';
     $('#rNext').textContent = '다음 장 →';
     if (timed) {
@@ -1043,9 +1140,11 @@ function app(BIBLE) {
     t.showPopover();
     clearTimeout(toast.t); toast.t = setTimeout(() => t.hidePopover(), 3500);
   }
+  // 사진을 고르지 않았을 때의 기본 프로필 그림
+  const PERSON = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="9.2" r="4.2"/><path d="M12 15c-4.6 0-8 2.6-8 6.2V24h16v-2.8c0-3.6-3.4-6.2-8-6.2z"/></svg>';
   function faceHtml(photo) {
     const p = String(photo || '');
-    return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? p : FACES[0]}</span>`;
+    return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? p : PERSON}</span>`;
   }
 
   const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof });
@@ -1057,7 +1156,8 @@ function app(BIBLE) {
     for (const x of [a, b]) for (const k in x.partial || {}) {
       const t = (x.partT || {})[k] || 0;
       if (m.cut[k] && t <= m.cut[k]) continue; // 다른 기기에서 이미 끝까지 쓴 장
-      if (!m.partial[k] || x.partial[k].length > m.partial[k].length) { m.partial[k] = x.partial[k]; m.partT[k] = t; }
+      const o = m.partial[k], len = x.partial[k].length;
+      if (!o || len > o.length || (len === o.length && t > m.partT[k])) { m.partial[k] = x.partial[k]; m.partT[k] = t; }
     }
     for (const k in b.timed || {}) {
       const n = b.timed[k], o = m.timed[k];
@@ -1081,7 +1181,7 @@ function app(BIBLE) {
     const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, records: m.records || [], timed: m.timed || {} };
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
-    if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx) openChapter(bpos.b, bpos.c);
+    if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);
     renderToc(); renderRecords(); renderPill(); renderMe();
     if ($('#chal').open) renderChal();
   }
@@ -1260,13 +1360,14 @@ function app(BIBLE) {
   function renderMe() {
     const b = $('#meBtn');
     b.hidden = !fb;
-    b.innerHTML = user ? faceHtml(prof ? prof.photo : user.photoURL) : '로그인';
-    b.setAttribute('aria-label', user ? '내 프로필' : '구글로 로그인');
+    b.innerHTML = faceHtml(user ? (prof ? prof.photo : user.photoURL) : '');
+    b.title = user ? '내 프로필' : '구글로 로그인';
+    b.setAttribute('aria-label', b.title);
   }
-  let face = FACES[0];
+  let face = ''; // 빈 값은 기본 그림
   function renderFaces() {
-    const opts = user && user.photoURL ? [user.photoURL, ...FACES] : FACES;
-    $('#faces').innerHTML = opts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === face}" aria-label="${p === (user && user.photoURL) ? '구글 사진' : p}">${faceHtml(p)}</button>`).join('');
+    const opts = [...(user && user.photoURL ? [user.photoURL] : []), '', ...FACES];
+    $('#faces').innerHTML = opts.map((p, i) => `<button type="button" data-i="${i}" aria-pressed="${p === face}" aria-label="${p === (user && user.photoURL) ? '구글 사진' : p || '기본 그림'}">${faceHtml(p)}</button>`).join('');
     $('#faces').onclick = (e) => {
       const t = e.target.closest('button');
       if (!t) return;
@@ -1276,7 +1377,7 @@ function app(BIBLE) {
   }
   function openMe() {
     $('#meForm').elements.name.value = prof ? prof.name : (user.displayName || '').slice(0, 20);
-    face = prof ? prof.photo : user.photoURL || FACES[0];
+    face = prof ? prof.photo : user.photoURL || '';
     $('#meTitle').textContent = prof ? '내 프로필' : '프로필 만들기';
     renderFaces();
     if (!$('#me').open) $('#me').showModal();
@@ -1386,12 +1487,14 @@ function app(BIBLE) {
   });
   function applyOpt() {
     $('#optCpm').checked = opt.cpm; $('#optPause').checked = opt.pause;
+    $('#optSound').value = opt.sound; $('#optVol').value = opt.vol; $('#volRow').hidden = !opt.sound;
     $('#sCpmBox').hidden = !opt.cpm; $('#fsNow').textContent = fs;
   }
-  $('#settings').addEventListener('change', () => {
+  $('#settings').addEventListener('change', (e) => {
     if (started && !finished && !opt.pause) { active = elapsedMs(); lastInput = Date.now(); }
-    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked };
+    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked, sound: $('#optSound').value, vol: +$('#optVol').value };
     store.set('tt.opt', opt); applyOpt(); renderStats();
+    if (e.target.matches('#optSound, #optVol')) [0, 130, 260, 420].forEach((ms, i) => setTimeout(() => keySound(i === 3), ms)); // 미리 듣기
   });
   $('#setBtn').addEventListener('click', () => $('#settings').showModal());
   $('#setClose').addEventListener('click', () => $('#settings').close());

@@ -22,6 +22,8 @@ https://haruhanjang-bible.web.app/
 | `bible.js` | 같은 데이터. `index.html`을 내 컴퓨터에서 더블클릭해 열 때 사용 |
 | `bible-web.js` | 영어 성경(World English Bible). 영어를 고를 때만 불러옴 |
 | `sounds/` | 키보드 스위치 타건음. 소리마다 파일 하나이고, 고른 것만 불러옴 |
+| `robots.txt`, `sitemap.xml` | 검색 엔진용 안내 파일 |
+| `og.png`, `icon.png` | 링크 미리보기 그림과 사이트 아이콘 |
 | `firebase.json` | Firebase 호스팅 설정. `npx firebase-tools deploy --only hosting`으로 올립니다 |
 | `firestore.rules` | Firebase 보안 규칙. Firebase 콘솔의 Firestore 규칙 탭에 붙여 넣어 씁니다 |
 

@@ -18,7 +18,7 @@
     --bg: #1b2220; --side: #161c1a; --raise: #25302c; --ink: #f0f2ea; --muted: #96a39c; --ghost: #84928b;
     --line: #2d3834; --accent: #b5d3a7; --accent-soft: #2b3a32; --on-accent: #18211b;
     --bad: #ff9d8f; --bad-bg: #4b2d2b; --comp: #f0d48a;
-    --serif: 'Gowun Batang', 'Batang', serif; --sans: 'Noto Sans KR', system-ui, sans-serif;
+    --serif: 'Gowun Batang', 'Batang', serif; --read: var(--serif); --sans: 'Noto Sans KR', system-ui, sans-serif;
     color-scheme: dark;
   }
   :root[data-theme="light"] {
@@ -59,17 +59,9 @@
   .theme .moon, :root[data-theme="light"] .theme .sun { color: var(--on-accent); }
   :root[data-theme="light"] .theme .moon { color: var(--muted); }
 
-  /* ── 전체 진행도 ── */
-  .toc { margin-top: 44px; }
-  .overall .bar { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; }
-  .overall .bar div { height: 100%; background: var(--accent); border-radius: 99px; min-width: 4px; }
-  .where { display: flex; align-items: center; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; min-height: 40px; margin-top: 18px; color: var(--muted); }
-  .now b { color: var(--accent); font-weight: 500; }
-  .now .sub { font-size: 12px; margin-left: 8px; }
-  .now { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; color: var(--muted); }
-  .where button, .now button { white-space: nowrap; }
-  #ovText { color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
-  #ovText small { font-size: 13px; font-weight: 400; color: var(--muted); margin-left: 5px; }
+  /* ── 이어 쓰기 줄: 단추가 없을 때도 자리를 비워 둬서 상자가 움직이지 않음 ── */
+  .where { display: flex; align-items: center; justify-content: flex-end; height: 36px; margin: 18px 0 10px; }
+  #resumeBtn { margin-right: -12px; white-space: nowrap; color: var(--accent); font-weight: 500; }
 
   /* ── 성경 사이드바 ── */
   .side { position: sticky; top: env(safe-area-inset-top, 0px); height: 100vh; height: 100dvh; display: flex; flex-direction: column;
@@ -97,20 +89,34 @@
   .chap.cur, .chap.cur:hover { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 
   /* ── 필사 화면 ── */
-  .board { margin-top: 56px; cursor: text; }
-  .board-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 24px; flex-wrap: wrap; margin-bottom: 28px; }
-  .board-head h2 { font-family: var(--serif); font-size: 36px; line-height: 1.25; letter-spacing: -.5px; margin: 0; }
+  .board { cursor: text; }
+  .board-head { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; flex-wrap: wrap; padding: 24px 36px 22px; }
+  .board-head h2 { font-family: var(--serif); font-size: 30px; line-height: 1.25; letter-spacing: -.5px; margin: 0; }
   .head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
-  #verSel, .pick { font: inherit; font-size: 13px; height: 34px; padding: 0 8px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: 99px; cursor: pointer; }
-  .stats { display: flex; gap: 22px; margin-left: auto; color: var(--ink); }
-  .stats .stat { display: flex; flex-direction: column; align-items: flex-end; }
+  #verSel, .pick { height: 34px; padding: 0 34px 0 16px; border: 0; border-radius: 99px; background-color: var(--accent-soft); color: var(--accent); font: 500 14px var(--sans); }
+  /* 드롭다운: 화살표와 펼친 목록을 사이트 모양에 맞춤 (안 되는 브라우저는 기본 목록) */
+  select { appearance: none; cursor: pointer; field-sizing: content; background: no-repeat right 13px center / 11px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%237c9484' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E"); }
+  select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  @supports (appearance: base-select) {
+    select, ::picker(select) { appearance: base-select; }
+    select { display: inline-flex; align-items: center; }
+    select::picker-icon { display: none; }
+    ::picker(select) { margin-block: 8px; padding: 6px; max-height: 320px; border: 1px solid var(--line); border-radius: 16px; background: var(--raise); color: var(--ink); box-shadow: 0 14px 40px rgba(0,0,0,.2); }
+    option { display: flex; align-items: center; gap: 18px; min-height: 40px; padding: 0 14px; border-radius: 11px; font: 400 14px var(--sans); color: var(--ink); cursor: pointer; }
+    option:hover, option:focus-visible { background: var(--accent-soft); outline: 0; }
+    option:checked { color: var(--accent); font-weight: 500; }
+    option::checkmark { content: '✓'; order: 1; margin-left: auto; }
+  }
+  .stats { display: flex; gap: 20px; }
+  .stats .stat { display: flex; align-items: baseline; gap: 5px; }
+  .stats .stat b { font-size: 16px; }
   .stat b { font-size: 17px; font-weight: 500; line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .stat span { font-size: 12px; color: var(--muted); }
 
   /* 장 전체를 흐리게 깔고, 친 글자가 그 위에 덧입혀짐 */
-  .paper { background: var(--raise); border: 1px solid var(--line); border-radius: 20px; padding: 32px 20px 32px 36px; }
+  .paper { background: var(--raise); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
   .board.focused .paper { border-color: var(--accent); }
-  .text { position: relative; height: calc(100vh - 525px); min-height: 360px; overflow-y: auto; overscroll-behavior: contain; padding-right: 16px; font-family: var(--serif); font-size: var(--fs, 22px); line-height: 1.55; padding-left: 2em; }
+  .text { position: relative; height: calc(100vh - 385px); min-height: 360px; margin: 30px 20px 30px 36px; overflow-y: auto; overscroll-behavior: contain; padding-right: 16px; font-family: var(--read); font-size: var(--fs, 22px); line-height: 1.55; padding-left: 2em; }
   .verse { position: relative; white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere; color: var(--ghost); }
   .verse + .verse { margin-top: .8em; }
   .vn { position: absolute; left: -3.6em; width: 2.6em; text-align: left; font-size: .55em; line-height: 2.82; color: var(--muted); font-family: var(--sans); user-select: none; }
@@ -128,8 +134,8 @@
   /* 실제 입력칸은 투명하게 지금 치는 줄 위에 겹쳐 둠 (한글 입력기 동작용) */
   #typer { position: absolute; left: 0; top: 0; width: 100%; height: 1.8em; opacity: 0; border: 0; padding: 0;
     font-size: var(--fs, 22px); caret-color: transparent; cursor: text; background: transparent; }
-  .progress { height: 2px; background: var(--line); border-radius: 99px; overflow: hidden; margin-top: 28px; }
-  .progress div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .progress { height: 3px; background: var(--line); }
+  .progress div { height: 100%; width: 0; background: var(--accent); border-radius: 0 99px 99px 0; transition: width .2s; }
   .hint { font-size: 12px; color: var(--muted); margin-top: 14px; }
   .focus-hint { display: none; color: var(--accent); }
   .board:not(.focused) .focus-hint { display: inline; }
@@ -142,6 +148,15 @@
   .records h3 { font-family: var(--serif); font-size: 22px; margin: 0 0 24px; }
   .summary { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-bottom: 28px; }
   .summary .stat b { display: block; }
+  .goals { margin-bottom: 32px; }
+  .goal { display: block; width: 100%; padding: 12px 0; text-align: left; color: var(--ink); background: none; border-radius: 0; }
+  .goal .row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .goal .nm { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+  .goal .pct { font-size: 13px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .goal .bar { display: block; height: 4px; margin-top: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+  .goal .bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+  button.goal:hover { background: none; }
+  button.goal:hover .nm { color: var(--accent); }
   table { width: 100%; border-collapse: collapse; }
   th, td { text-align: left; padding: 14px 8px 14px 0; border-top: 1px solid var(--line); }
   th { font-weight: 400; color: var(--muted); font-size: 12px; border: 0; }
@@ -158,7 +173,8 @@
 
 
   /* ── 챌린지 ── */
-  .where .pill { background: var(--accent-soft); color: var(--accent); border-radius: 99px; padding: 6px 14px; font-weight: 500; }
+  #chalBtn { display: flex; align-items: center; gap: 6px; margin-right: 6px; padding: 6px 14px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+  #chalBtn i { min-width: 20px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font: 500 12px/20px var(--sans); text-align: center; }
   #chal { max-width: 580px; max-height: calc(100dvh - 32px); overflow-y: auto; }
   .chal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .chal-top h3 { margin: 0; }
@@ -177,12 +193,12 @@
   .card label.ck:has(:checked) { color: var(--muted); }
   .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); font-size: 17px; line-height: 1; }
   .face svg { width: 100%; height: 100%; color: var(--accent); opacity: .75; }
-  .face img { width: 100%; height: 100%; object-fit: cover; }
-  .tools #meBtn:has(.face) { padding: 3px; margin: 0 10px 0 4px; border-radius: 50%; }
-  .faces { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
-  .faces button { padding: 4px; border-radius: 50%; border: 2px solid transparent; }
+  .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .tools #meBtn:has(.face) { display: flex; padding: 3px; margin: 0 10px 0 4px; border-radius: 50%; }
+  .faces { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px 2px; margin: 18px -4px 0; }
+  .faces button { display: flex; aspect-ratio: 1; padding: 3px; border-radius: 50%; border: 2px solid transparent; }
   .faces button[aria-pressed="true"] { border-color: var(--accent); }
-  .faces .face { width: 38px; height: 38px; font-size: 21px; }
+  .faces .face { width: 100%; height: 100%; font-size: 20px; }
   .note { font-size: 13px; color: var(--muted); margin: 14px 0 0; }
   .card .mates { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 12px; }
   .card .mates li { padding: 6px 0; }
@@ -201,7 +217,9 @@
   .form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .form label { display: block; min-width: 0; font-size: 13px; color: var(--muted); }
   .form .wide { grid-column: 1 / -1; }
-  .form input, .form select { display: block; width: 100%; min-width: 0; height: 42px; margin-top: 6px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .form input, .form select { display: block; width: 100%; min-width: 0; height: 42px; margin-top: 6px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--ink); background-color: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+  .form select { padding-right: 32px; field-sizing: fixed; }
+  @supports (appearance: base-select) { .form select { display: flex; } }
 
   .backdrop { position: fixed; inset: 0; z-index: 19; background: rgba(8,12,10,.6); }
   /* 좁은 화면: 사이드바는 버튼을 누르면 왼쪽에서 열림 */
@@ -219,18 +237,16 @@
     .wrap { padding-block: 18px 88px; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
     h1 { font-size: 15px; }
     .tools button { padding-inline: 8px; }
-    .toc { margin-top: 28px; }
-    .board { margin-top: 44px; }
-    .board-head { margin-bottom: 24px; row-gap: 12px; }
-    .progress { margin-top: 22px; }
+    .where { margin: 8px 0 6px; }
+    #chalBtn { padding: 5px 10px; margin-right: 2px; }
+    #chalBtn .nm { display: none; }
+    .board-head { padding: 18px 18px 14px; }
     .actions { margin-top: 32px; }
     .records { margin-top: 96px; }
-    .board-head h2 { font-size: 28px; }
-    .where { row-gap: 18px; }
+    .board-head h2 { font-size: 25px; }
     .stats { width: 100%; justify-content: space-between; gap: 8px; }
-    .stats .stat { align-items: flex-start; }
-    .paper { padding: 22px 8px 22px 18px; border-radius: 16px; }
-    .text { height: 46vh; min-height: 260px; padding-left: 1.7em; padding-right: 10px; }
+    .paper { border-radius: 16px; }
+    .text { height: 46vh; min-height: 260px; margin: 20px 8px 20px 18px; padding-left: 1.7em; padding-right: 10px; }
     .vn { left: -3.1em; width: 2.2em; }
     .actions button { padding-inline: 10px; }
     .actions button.primary { padding-inline: 16px; }
@@ -239,6 +255,7 @@
     .form label:has([type="number"]), .form label:has([type="date"]) { grid-column: 1 / -1; }
     th, td { font-size: 13px; }
   }
+  @media (max-width: 400px) { h1 .lbl { display: none; } }
   @media (prefers-reduced-motion: reduce) {
     .board.focused .ch.cursor { animation: none; }
     .progress div, .side, .knob { transition: none !important; }
@@ -263,17 +280,19 @@
       <h1>하루한장<span class="lbl"> 성경 필사</span></h1>
     </div>
     <div class="tools">
+      <button id="chalBtn" hidden></button>
       <button id="setBtn" class="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.18-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.9 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button id="meBtn" hidden></button>
     </div>
   </header>
 
-  <!-- 전체 진행도 -->
-  <section class="toc" aria-label="필사 진행도">
-    <div class="overall"><div class="bar" role="progressbar" aria-label="전체 필사 진행도"><div id="ovBar"></div></div></div>
-    <div class="where">
-      <span id="ovText"></span>
-      <button class="pill" id="chalBtn" hidden>챌린지</button>
+  <div class="where"><button id="resumeBtn" hidden></button></div>
+
+  <main class="board" id="board">
+    <div class="paper">
+    <div class="board-head">
+      <div class="head"><h2 id="pTitle"></h2>
+        <select id="verSel" aria-label="번역본"><option value="krv">개역한글</option><option value="web">English (WEB)</option></select></div>
       <div class="stats">
         <div class="stat left" id="sLeftBox" hidden><b id="sLeft" role="timer"></b><span>남은 시간</span></div>
         <div class="stat" id="sCpmBox"><b id="sCpm">0</b><span>타수</span></div>
@@ -281,19 +300,11 @@
         <div class="stat"><b id="sProg">0 / 0</b><span>절</span></div>
       </div>
     </div>
-  </section>
-
-  <main class="board" id="board">
-    <div class="board-head">
-      <div class="head"><h2 id="pTitle"></h2>
-        <select id="verSel" aria-label="번역본"><option value="krv">개역한글</option><option value="web">English (WEB)</option></select></div>
-      <span class="now"><span id="whereText"></span><button class="primary" id="resumeBtn">이어 쓰기 →</button></span>
-    </div>
-    <div class="paper"><div class="text" id="text">
+    <div class="progress"><div id="bar"></div></div>
+    <div class="text" id="text">
       <div id="lines"></div>
       <input id="typer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="흐린 글자를 따라 입력하세요">
     </div></div>
-    <div class="progress"><div id="bar"></div></div>
     <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 앞부분도 지우기(⌫)로 되돌아가 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span></div>
   </main>
 
@@ -310,6 +321,10 @@
       <div class="stat"><b id="rToday">0</b><span>오늘 쓴 글자</span></div>
       <div class="stat"><b id="rTodayCh">0</b><span>오늘 마친 장</span></div>
       <div class="stat"><b id="rBest">0</b><span>최고 타수</span></div>
+    </div>
+    <div class="goals">
+      <div class="goal"><span class="row"><span class="nm">성경 전체</span><span class="pct" id="ovText"></span></span><span class="bar"><i id="ovBar"></i></span></div>
+      <div id="chalGoals"></div>
     </div>
     <div id="recTable"></div>
   </section>
@@ -399,10 +414,11 @@
         <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7z" fill="currentColor"/></svg>
       </button>
   </div>
+  <label class="set">글씨체<select id="optFont" class="pick"></select></label>
   <div class="set"><span>글자 크기</span><span><button id="fsDown" aria-label="글자 작게">가-</button><b id="fsNow"></b><button id="fsUp" aria-label="글자 크게">가+</button></span></div>
   <label class="set">타수 보이기<input type="checkbox" id="optCpm"></label>
   <label class="set">가만히 있으면 타수 멈추기<input type="checkbox" id="optPause"></label>
-  <label class="set">타자 소리<select id="optSound" class="pick"><option value="">끄기</option><option value="key">도각도각 키보드</option><option value="type">옛날 타자기</option><option value="drop">물방울</option><option value="bell">오르골</option></select></label>
+  <label class="set">타자 소리<select id="optSound" class="pick"><option value="">끄기</option><option value="rainy">Rainy 75 · 크리미</option><option value="yellow">가테론 황축 · 윤활</option><option value="gblack">가테론 흑축 · 묵직</option><option value="violet">하코 바이올렛 · 포근</option><option value="red">체리 적축 · 부드러움</option><option value="brown">체리 갈축 · 도각도각</option><option value="blue">체리 청축 · 찰칵찰칵</option></select></label>
   <label class="set" id="volRow">소리 크기<input type="range" id="optVol" min="10" max="100" step="10"></label>
 </dialog>
 
@@ -476,7 +492,15 @@ function app(BIBLE) {
   let bibleDone = new Set(store.get('tt.bibleDone', []));     // 다 쓴 장
   let partial = store.get('tt.partial', {});                  // 쓰다 만 장: { 'b:c': [친 줄들] }
   let last = store.get('tt.last', null);                      // 마지막으로 쓴 곳 { b, c, v, done, t }
-  let opt = { cpm: true, pause: true, sound: 'key', vol: 50, ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기, 타자 소리와 크기
+  let opt = { cpm: true, pause: true, sound: 'rainy', vol: 50, font: 'batang', ...store.get('tt.opt', {}) }; // 설정: 타수 보이기, 쉬면 타수 멈추기, 타자 소리와 크기, 글씨체
+  if (['key', 'type', 'drop', 'bell'].includes(opt.sound)) opt.sound = 'rainy'; // 예전 소리를 고른 사람
+  // 글씨체: 모두 구글 폰트의 무료 글꼴(SIL OFL). [이름, 글꼴, 크기 배율(손글씨는 작아 보여서)]
+  const FONTS = {
+    batang: ['고운바탕', 'Gowun Batang', 1], myeongjo: ['나눔명조', 'Nanum Myeongjo', 1], serif: ['본명조', 'Noto Serif KR', 1], hahmlet: ['함렛', 'Hahmlet', 1],
+    dodum: ['고운돋움', 'Gowun Dodum', 1], gothic: ['나눔고딕', 'Nanum Gothic', 1],
+    pen: ['나눔손글씨 펜', 'Nanum Pen Script', 1.3], melody: ['하이멜로디', 'Hi Melody', 1.2], gaegu: ['개구쟁이', 'Gaegu', 1.15],
+  };
+  if (!FONTS[opt.font]) opt.font = 'batang';
   let partT = store.get('tt.partT', {});                      // 쓰다 만 장을 마지막으로 고친 때
   let cut = store.get('tt.cut', {});                          // 그 장을 끝까지 쓴 때 (다른 기기의 옛 조각을 버리는 기준)
   let gone = store.get('tt.gone', {});                        // 그만둔 챌린지
@@ -522,29 +546,23 @@ function app(BIBLE) {
       `<span class="ct">${n} / ${total}장</span></span>${n ? `<span class="mini"><i style="width:${n / total * 100}%"></i></span>` : ''}</button>` +
       (open ? chapGrid(b) : '');
   }
-  function verseText(b, c, v) { return `${BIBLE[b].n} ${c + 1}장 ${v}절`; }
+  // 마지막으로 쓴 곳에서 이어 쓸 장
   function whereInfo() {
-    if (!last || !BIBLE[last.b]) return null; // 아직 쓴 곳이 없으면 아무것도 보여 주지 않음
-    const d = new Date(last.t), lv = last.ver || 'krv', tag = lv === ver ? '' : ` (${VER_NAME[lv]})`;
-    const when = new Date().toDateString() === d.toDateString() ? `오늘 ${pad2(d.getHours())}:${pad2(d.getMinutes())}` : `${d.getMonth() + 1}월 ${d.getDate()}일`;
-    if (last.done) {
-      let b = last.b, c = last.c + 1;
-      if (c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
-      return { text: `마지막으로 <b>${BIBLE[last.b].n} ${last.c + 1}장${tag}</b>을 끝까지 썼어요.<span class="sub">${when}</span>`, go: { b, c, ver: lv }, label: `${BIBLE[b].n} ${c + 1}장 쓰기 →` };
-    }
-    return { text: `<b>${verseText(last.b, last.c, last.v)}${tag}</b>까지 썼어요.<span class="sub">${when}</span>`, go: { b: last.b, c: last.c, ver: lv }, label: '이어 쓰기 →' };
+    if (!last || !BIBLE[last.b]) return null;
+    const v = last.ver || 'krv', tag = v === ver ? '' : ` (${VER_NAME[v]})`;
+    let { b, c } = last;
+    if (last.done && ++c >= BIBLE[b].c.length) { b = (b + 1) % BIBLE.length; c = 0; }
+    return { go: { b, c, ver: v }, label: `${BIBLE[b].n} ${c + 1}장${tag} ${last.done ? '쓰기' : '이어 쓰기'} →` };
   }
   function renderToc() {
     const n = countDone();
-    $('#ovText').innerHTML = `${n.toLocaleString()}장<small>/ ${TOTAL.toLocaleString()}장 · ${(n / TOTAL * 100).toFixed(1)}%</small>`;
     $('#ovBar').style.width = (n / TOTAL * 100) + '%';
+    $('#ovText').textContent = `${n.toLocaleString()} / ${TOTAL.toLocaleString()}장 · ${(Math.floor(n / TOTAL * 1000) / 10).toFixed(1)}%`;
     const w = whereInfo();
-    $('.now').hidden = !w;
+    $('#resumeBtn').hidden = !w || (w.go.b === bpos.b && w.go.c === bpos.c && w.go.ver === ver && !finished);
     if (w) {
-      $('#whereText').innerHTML = w.text;
       $('#resumeBtn').textContent = w.label;
       $('#resumeBtn').dataset.go = JSON.stringify(w.go);
-      $('#resumeBtn').hidden = w.go.b === bpos.b && w.go.c === bpos.c && w.go.ver === ver && !finished;
     }
 
     const range = (a, z) => Array.from({ length: z - a }, (_, i) => a + i);
@@ -775,21 +793,33 @@ function app(BIBLE) {
     composing = !!e.isComposing;
     update();
   });
-  // ── 타자 소리 (소리 파일 없이 그 자리에서 만듦) ──
-  let ac = null, out = null, noise = null;
+  // ── 타자 소리: sounds/에 있는 실제 스위치 녹음 (모두 CC0, 출처는 README) ──
+  // 파일 하나에 0.12초짜리 한 타가 여러 개 이어져 있음
+  const HIT = 0.12, packs = {};
+  let ac = null, out = null, vol = null, noise = null, lastHit = -1, ringing = null;
+  function pack(id) {
+    const p = packs[id] ||= {};
+    p.raw ||= fetch(`sounds/${id}.wav?v=3`).then((r) => { if (!r.ok) throw r.status; return r.arrayBuffer(); }).catch(() => { p.bad = true; });
+    if (ac && !p.wait) p.wait = p.raw.then((d) => d && ac.decodeAudioData(d)).then((b) => { p.buf = b; }).catch(() => { p.bad = true; });
+    return p;
+  }
+  if (opt.sound) pack(opt.sound); // 첫 타부터 소리가 나게 미리 받아 둠
   function audio() {
     if (!ac) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return false;
       ac = new AC();
-      const comp = ac.createDynamicsCompressor(); // 빨리 쳐도 찢어지지 않게
-      out = ac.createGain(); out.connect(comp); comp.connect(ac.destination);
+      // 큰 소리만 살짝 눌러 찢어지지 않게. 컴프레서는 빨리 칠 때 첫소리를 뭉개서 안 씀
+      const soft = ac.createWaveShaper();
+      soft.curve = Float32Array.from({ length: 2049 }, (_, i) => Math.tanh((i / 1024 - 1) * 3));
+      out = ac.createGain(); out.gain.value = 1 / 3; vol = ac.createGain();
+      out.connect(soft); soft.connect(vol); vol.connect(ac.destination);
       noise = ac.createBuffer(1, ac.sampleRate * 0.1, ac.sampleRate);
       const d = noise.getChannelData(0);
       for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     }
     if (ac.state !== 'running') ac.resume().catch(() => {});
-    out.gain.value = (opt.vol / 100) ** 1.5;
+    vol.gain.value = opt.vol / 100;
     return true;
   }
   function fade(node, vol, at, len) {
@@ -811,23 +841,21 @@ function app(BIBLE) {
     n.buffer = noise; f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q;
     n.connect(f); fade(f, vol, at, len); n.start(at, Math.random() * 0.03); n.stop(at + len);
   }
-  const SCALE = [523, 587, 659, 784, 880, 1047, 1175]; // 어떤 순서로 쳐도 어울리는 다섯 음
-  let note = 3;
   function keySound(big) { // big: 스페이스, 엔터처럼 큰 키
     if (!opt.sound || !audio()) return;
-    const r = 0.92 + Math.random() * 0.16; // 매번 조금씩 다르게
-    if (opt.sound === 'key') {
+    const r = 0.97 + Math.random() * 0.06, p = pack(opt.sound); // 매번 조금씩 다르게
+    if (p.buf) {
+      const n = Math.round(p.buf.duration / HIT), src = ac.createBufferSource(), g = ac.createGain();
+      let k = Math.floor(Math.random() * n);
+      if (k === lastHit) k = (k + 1) % n;
+      lastHit = k;
+      src.buffer = p.buf; src.playbackRate.value = r * (big ? 0.82 : 1); g.gain.value = big ? 1.6 : 1.4;
+      if (ringing) ringing.gain.setTargetAtTime(0, ac.currentTime, 0.006); // 앞 타의 남은 울림을 끊어 한 타씩 또렷하게
+      ringing = g;
+      src.connect(g); g.connect(out); src.start(0, k * HIT, HIT);
+    } else if (p.bad) { // 녹음을 못 받았을 때(인터넷 없이 파일로 연 경우)만 만들어서 냄
       click((big ? 1300 : 2100) * r, 1.2, 0.7, 0.028);
       tone('sine', (big ? 150 : 210) * r, (big ? 80 : 115) * r, 0.55, big ? 0.085 : 0.06);
-    } else if (opt.sound === 'type') {
-      click(3600 * r, 0.8, 0.8, 0.02); click(1700 * r, 1.5, 0.6, 0.04, 0.012);
-      tone('triangle', (big ? 240 : 420) * r, 160, 0.25, 0.04);
-    } else if (opt.sound === 'drop') {
-      tone('sine', (big ? 320 : 480) * r, (big ? 700 : 1150) * r, 0.4, 0.085);
-    } else {
-      note = Math.max(0, Math.min(SCALE.length - 1, note + Math.floor(Math.random() * 5) - 2));
-      const f = big ? SCALE[0] / 2 : SCALE[note];
-      tone('sine', f, f, 0.32, 0.4); tone('sine', f * 3, f * 3, 0.05, 0.12);
     }
   }
   function doneSound() { // 한 장을 마쳤을 때
@@ -847,7 +875,7 @@ function app(BIBLE) {
     if (e.key === 'Backspace' && !typer.value) { e.preventDefault(); if (!e.repeat) stepBack(); } // 꾹 눌러도 앞줄까지 한꺼번에 지워지지 않게
   });
   $('#board').addEventListener('click', () => typer.focus({ preventScroll: true }));
-  typer.addEventListener('focus', () => $('#board').classList.add('focused'));
+  typer.addEventListener('focus', () => { $('#board').classList.add('focused'); if (opt.sound && audio()) pack(opt.sound); });
   typer.addEventListener('blur', () => $('#board').classList.remove('focused'));
 
   // ── 한 장 완료 ──
@@ -1016,7 +1044,14 @@ function app(BIBLE) {
     const on = chals.filter((ch) => dayNo(ch) >= 1 && dayNo(ch) <= ch.days);
     const n = on.reduce((s, ch) => s + leftOn(ch, dayNo(ch)), 0);
     $('#chalBtn').hidden = false;
-    $('#chalBtn').textContent = '🏆 ' + (!on.length ? '챌린지 하기' : n ? `챌린지 · 오늘 ${n}개 남음` : '챌린지 · 오늘 다 했어요');
+    $('#chalBtn').innerHTML = `<span>🏆</span><span class="nm">챌린지</span>${on.length ? `<i>${n || '✓'}</i>` : ''}`;
+    $('#chalBtn').title = !on.length ? '챌린지 하기' : n ? `챌린지 · 오늘 ${n}개 남음` : '챌린지 · 오늘 다 했어요';
+    $('#chalBtn').setAttribute('aria-label', $('#chalBtn').title);
+    // 아래쪽 '오늘 쓴 장'에 챌린지별 진행도
+    $('#chalGoals').innerHTML = chals.map((ch) => {
+      const total = planOf(ch).reduce((s, x) => s + x.length, 0), n = doneN(ch);
+      return `<button class="goal"><span class="row"><span class="nm">${esc(ch.name)}</span><span class="pct">${n === total ? '완주했어요!' : `${n.toLocaleString()} / ${total.toLocaleString()} · ${Math.floor(n / total * 100)}%`}</span></span><span class="bar"><i style="width:${n / total * 100}%"></i></span></button>`;
+    }).join('') || '<button class="goal"><span class="row"><span class="nm">챌린지</span><span class="pct">시작하기 →</span></span></button>';
   }
   function chalCard(ch) {
     const plan = planOf(ch), today = dayNo(ch), d = viewDay[ch.id] ?? Math.min(ch.days, Math.max(1, today));
@@ -1085,6 +1120,7 @@ function app(BIBLE) {
     dropId = null; F.start.value = ymd();
     calcForm(); renderChal(); $('#chal').showModal(); $('#chal').scrollTop = 0; loadMates();
   });
+  $('#chalGoals').addEventListener('click', (e) => { if (e.target.closest('button')) $('#chalBtn').click(); });
   $('#chalClose').addEventListener('click', () => $('#chal').close());
   $('#chal').addEventListener('click', (e) => {
     const t = e.target.closest('button');
@@ -1485,23 +1521,37 @@ function app(BIBLE) {
     const t = curTheme() === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = t; store.set('tt.theme', t); themeLabel();
   });
+  $('#optFont').innerHTML = Object.entries(FONTS).map(([k, f]) => `<option value="${k}">${f[0]}</option>`).join('');
   function applyOpt() {
     $('#optCpm').checked = opt.cpm; $('#optPause').checked = opt.pause;
-    $('#optSound').value = opt.sound; $('#optVol').value = opt.vol; $('#volRow').hidden = !opt.sound;
+    $('#optSound').value = opt.sound; $('#optVol').value = opt.vol; $('#optFont').value = opt.font; $('#volRow').hidden = !opt.sound;
     $('#sCpmBox').hidden = !opt.cpm; $('#fsNow').textContent = fs;
   }
   $('#settings').addEventListener('change', (e) => {
     if (started && !finished && !opt.pause) { active = elapsedMs(); lastInput = Date.now(); }
-    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked, sound: $('#optSound').value, vol: +$('#optVol').value };
+    opt = { cpm: $('#optCpm').checked, pause: $('#optPause').checked, sound: $('#optSound').value, vol: +$('#optVol').value, font: $('#optFont').value };
     store.set('tt.opt', opt); applyOpt(); renderStats();
-    if (e.target.matches('#optSound, #optVol')) [0, 130, 260, 420].forEach((ms, i) => setTimeout(() => keySound(i === 3), ms)); // 미리 듣기
+    if (e.target.id === 'optFont') applyFont();
+    if (opt.sound && e.target.matches('#optSound, #optVol') && audio()) { // 미리 듣기
+      const id = opt.sound;
+      pack(id).wait.then(() => [0, 140, 260, 400, 520, 700].forEach((ms, i) => setTimeout(() => { if (opt.sound === id) keySound(i === 5); }, ms)));
+    }
   });
   $('#setBtn').addEventListener('click', () => $('#settings').showModal());
   $('#setClose').addEventListener('click', () => $('#settings').close());
   function setFs(v) {
     fs = Math.min(36, Math.max(16, v)); store.set('tt.fs', fs);
-    document.documentElement.style.setProperty('--fs', fs + 'px');
-    applyOpt(); renderBoard();
+    sizeText(); applyOpt(); renderBoard();
+  }
+  function sizeText() { document.documentElement.style.setProperty('--fs', Math.round(fs * FONTS[opt.font][2]) + 'px'); }
+  function applyFont() {
+    const [, name] = FONTS[opt.font], id = 'font-' + opt.font;
+    const use = () => { document.documentElement.style.setProperty('--read', `'${name}', var(--serif)`); sizeText(); renderBoard(); };
+    if (opt.font === 'batang' || document.getElementById(id)) return use();
+    const l = document.createElement('link'); // 고른 글씨체만 받음
+    l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=${name.replace(/ /g, '+')}&display=swap`;
+    l.onload = l.onerror = () => use();
+    document.head.append(l);
   }
   $('#fsDown').addEventListener('click', () => setFs(fs - 2));
   $('#fsUp').addEventListener('click', () => setFs(fs + 2));
@@ -1516,6 +1566,7 @@ function app(BIBLE) {
   }
 
   applySide(); applyOpt(); renderPill();
+  if (opt.font !== 'batang') applyFont();
   openChapter(bpos.b, bpos.c);
   renderRecords();
   if (store.get('tt.ver', 'krv') === 'web') setVer('web'); else $('#verSel').value = 'krv';
@@ -1523,7 +1574,7 @@ function app(BIBLE) {
 
 // ── 성경 본문 불러오기 (게시된 페이지: bible.json / 내 컴퓨터에서 바로 열 때: bible.js) ──
 (async () => {
-  const say = (msg) => { document.getElementById('pTitle').textContent = msg; document.getElementById('ovText').textContent = msg; };
+  const say = (msg) => { document.getElementById('pTitle').textContent = msg; };
   say('성경 본문을 불러오는 중…');
   let data = null;
   try {

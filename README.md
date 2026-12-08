@@ -5,12 +5,12 @@ https://haruhanjang-bible.web.app/
 성경 66권 1,189장을 한 장씩 따라 치는 타자 연습 사이트입니다.
 
 - 장 전체가 흐리게 깔리고, 치는 글자가 그 위에 덧입혀집니다. 틀린 글자는 빨간색으로 표시됩니다.
-- 왼쪽 사이드바 목차에서 권과 장을 고르고(휴대폰은 ☰ 목차 버튼), 위쪽에서 전체 진행도와 "어디까지 썼는지"를 볼 수 있습니다.
+- 왼쪽 사이드바 목차에서 권과 장을 고르고(휴대폰은 ☰ 목차 버튼), 본문 상자 위쪽 막대에서 지금 장의 진행도를, 아래 '오늘 쓴 장'에서 성경 전체와 챌린지 진행도를 볼 수 있습니다.
 - 한 줄을 넘길 때마다 쓴 곳이 저장되어, 다음에 열면 이어서 쓸 수 있습니다.
 - 타수(두벌식 기준 분당 타수), 정확도, 오늘 쓴 장 기록을 보여 줍니다.
 - 챌린지: 잠언 한 달, 성경 1년 1독, 구약 1년 반독을 시작하거나 직접 만들 수 있습니다. 필사하면 저절로 체크되고, 읽기만 했을 때는 직접 체크합니다.
 - 시간 안에 쓰기: 장과 제한 시간을 골라 도전합니다. 쓰다 만 곳은 그대로 남습니다.
-- 설정에서 글자 크기, 타수 보이기, 가만히 있으면 타수 멈추기, 화면 밝기, 타자 소리를 바꿀 수 있습니다.
+- 설정에서 글씨체, 글자 크기, 타수 보이기, 가만히 있으면 타수 멈추기, 화면 밝기, 타자 소리를 바꿀 수 있습니다.
 - 다크 모드가 기본이고, 웹과 휴대폰 화면 모두에서 쓸 수 있습니다.
 
 ## 파일
@@ -21,6 +21,7 @@ https://haruhanjang-bible.web.app/
 | `bible.json` | 성경 본문 데이터. 웹 주소로 열 때 사용 |
 | `bible.js` | 같은 데이터. `index.html`을 내 컴퓨터에서 더블클릭해 열 때 사용 |
 | `bible-web.js` | 영어 성경(World English Bible). 영어를 고를 때만 불러옴 |
+| `sounds/` | 키보드 스위치 타건음. 소리마다 파일 하나이고, 고른 것만 불러옴 |
 | `firebase.json` | Firebase 호스팅 설정. `npx firebase-tools deploy --only hosting`으로 올립니다 |
 | `firestore.rules` | Firebase 보안 규칙. Firebase 콘솔의 Firestore 규칙 탭에 붙여 넣어 씁니다 |
 
@@ -35,3 +36,19 @@ https://haruhanjang-bible.web.app/
 - 데이터: [crizin/bible-db](https://github.com/crizin/bible-db)의 `data/krv/krv_holybible.jsonl`을 변환했습니다.
 - 영어: **World English Bible**, 퍼블릭 도메인. [eBible.org](https://ebible.org/find/show.php?id=engwebp)의 본문을 그대로 사용하며, 화면에서는 치기 쉽게 둥근 따옴표와 긴 줄표만 키보드 글자로 보여 줍니다.
 - 개역개정판(1998)은 대한성서공회 저작권이 있으므로 이 사이트에 포함하지 않았습니다.
+
+## 타건음과 글씨체 출처
+
+타건음은 모두 [Freesound](https://freesound.org)에 올라온 **CC0(퍼블릭 도메인)** 녹음에서 한 타씩 잘라 만들었습니다. (2026년 12월 8일 확인)
+
+| 파일 | 녹음 |
+|---|---|
+| `rainy.wav` | [Typing on a rainy 75](https://freesound.org/people/Techrul/sounds/815614/), Techrul |
+| `yellow.wav` | [Unidentified Technics keyboard](https://freesound.org/people/zrrion/sounds/665075/) (윤활한 가테론 황축), zrrion |
+| `gblack.wav` | [Gateron Black Switches Sound](https://freesound.org/people/el_boss/sounds/643559/), el_boss |
+| `violet.wav` | [Keyboard Typing 10 (WhiteFox, Hako Violet)](https://freesound.org/people/grcekh/sounds/546167/), grcekh |
+| `red.wav` | [Cherry Red Mechanical](https://freesound.org/people/handygaber/sounds/499773/), handygaber |
+| `brown.wav` | [Cherry MX Brown Mechanical Keyboard Sound](https://freesound.org/people/NickTHH/sounds/432432/), NickTHH |
+| `blue.wav` | [Typing on a keyboard](https://freesound.org/people/SamsterBirdies/sounds/489424/) (체리 청축), SamsterBirdies |
+
+글씨체는 모두 구글 폰트에서 불러오는 무료 글꼴(SIL Open Font License)입니다: 고운바탕, 고운돋움, 나눔명조, 나눔고딕, 나눔손글씨 펜, 본명조(Noto Serif KR), 함렛, 하이멜로디, 개구쟁이(Gaegu), Noto Sans KR.

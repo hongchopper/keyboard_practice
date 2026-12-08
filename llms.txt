@@ -1,0 +1,17 @@
+# 하루한장 성경 필사 (온라인 성경 타자 필사)
+
+> 컴퓨터와 휴대폰 브라우저에서 성경을 따라 치는 무료 온라인 성경 필사(성경쓰기, 성경 타자 통독) 사이트. 설치와 회원가입 없이 쓸 수 있다.
+
+- 본문: 개역한글, 영어 World English Bible. 66권 1,189장
+- 챌린지: 21일부터 365일까지 9가지. 직접 만들기와 친구 초대도 가능
+- 절기 추천, 말씀 책갈피와 카드 만들기, 타수와 정확도 기록
+- 구글 로그인은 선택. 로그인하면 여러 기기에서 이어 쓰고 함께 챌린지를 할 수 있다
+
+## 페이지
+
+- [필사 시작하기](https://haruhanjang-bible.web.app/): 사이트 첫 화면
+- [성경 필사 방법과 자주 묻는 질문](https://haruhanjang-bible.web.app/guide.html): 쓰는 방법, 챌린지 기간표, 질문과 답
+
+## English
+
+Haruhanjang (하루한장 성경 필사) is a free web app for typing through the Bible in Korean (KRV 1961) or English (WEB). No sign-up or install required.

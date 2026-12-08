@@ -5,13 +5,13 @@
 <meta name="google-site-verification" content="zpayYU6A5DjOk8X59ub_t7q1k_DjZPS4k9qn_MijVXY">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>하루한장 성경 필사 - 무료 온라인 성경 타자 필사</title>
-<meta name="description" content="성경 66권을 한 장씩 따라 치는 무료 온라인 성경 필사. 개역한글과 영어 성경으로 타자 연습을 하고, 성경 1년 1독 같은 챌린지도 함께해요.">
+<meta name="description" content="가입 없이 바로 쓰는 무료 온라인 성경 필사. 개역한글과 영어 성경 66권을 컴퓨터와 휴대폰으로 따라 치며 성경쓰기, 성경 타자 통독, 1년 1독 챌린지를 함께해요.">
 <link rel="canonical" href="https://haruhanjang-bible.web.app/">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="하루한장 성경 필사">
-<meta property="og:description" content="하루 한 장, 말씀을 따라 치며 마음에 새겨요. 성경 66권 필사와 함께하는 챌린지.">
+<meta property="og:title" content="하루한장 성경 필사 - 무료 온라인 성경 타자">
+<meta property="og:description" content="가입 없이 무료로 쓰는 온라인 성경 필사. 하루 한 장, 말씀을 따라 치며 마음에 새겨요.">
 <meta property="og:url" content="https://haruhanjang-bible.web.app/">
 <meta property="og:site_name" content="하루한장 성경 필사">
 <meta property="og:locale" content="ko_KR">
@@ -19,7 +19,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"하루한장 성경 필사","alternateName":"하루한장","url":"https://haruhanjang-bible.web.app/","inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "하루한장 성경 필사", "alternateName": ["하루한장", "하루한장 성경 타자"], "url": "https://haruhanjang-bible.web.app/", "inLanguage": "ko"}, {"@type": "WebApplication", "name": "하루한장 성경 필사", "url": "https://haruhanjang-bible.web.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "개역한글과 영어 성경 66권을 따라 치는 무료 온라인 성경 필사, 성경 타자 통독 사이트", "featureList": ["성경 66권 타자 필사", "성경 통독 챌린지", "절기별 말씀 추천", "말씀 카드 만들기", "영어 성경 필사"], "image": "https://haruhanjang-bible.web.app/og.png"}]}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const k = JSON.parse(localStorage.getItem('tt.skin')); if (k) { const el = document.createElement('style'); el.id = 'skin'; el.textContent = k; document.head.append(el); } } catch {} // 고른 밝기와 색을 첫 화면부터
 </script>
@@ -228,7 +228,9 @@
   .ch.extra { color: var(--bad); background: var(--bad-bg); text-decoration: line-through; }
   @keyframes blink { 50% { box-shadow: none; } }
   /* 실제 입력칸은 투명하게 지금 치는 줄 위에 겹쳐 둠 (한글 입력기 동작용) */
-  #typer { position: absolute; left: 0; top: 0; width: 100%; height: 1.8em; opacity: 0; border: 0; padding: 0;
+  #fixer { pointer-events: none; }
+  .ch.bad, .ch.extra { cursor: pointer; }
+  #typer, #fixer { position: absolute; left: 0; top: 0; width: 100%; height: 1.8em; opacity: 0; border: 0; padding: 0;
     font-size: var(--fs, 22px); caret-color: transparent; cursor: text; background: transparent; }
   .progress { height: 3px; background: var(--line); }
   .progress div { height: 100%; width: 0; background: var(--accent); border-radius: 0 99px 99px 0; transition: width .2s; }
@@ -239,21 +241,16 @@
   .actions { display: flex; align-items: center; gap: 4px; margin: 44px 0 0 -12px; flex-wrap: wrap; }
   .actions .spacer { flex: 1; }
 
-  /* ── 오늘 쓴 장 ── */
-  .summary { display: flex; flex-wrap: wrap; gap: 16px 48px; margin-bottom: 28px; }
-  .summary .stat b { display: block; }
   /* ── 푸터 ── */
   .foot { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-top: 96px; padding-top: 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
   .foot strong { display: block; font-family: var(--serif); font-size: 18px; color: var(--ink); }
   .foot p { margin: 4px 0 0; }
   .foot nav { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 -12px; }
+  .foot nav a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; }
+  .foot nav a:hover { background: var(--raise); color: var(--ink); }
   .foot small { flex-basis: 100%; font-size: 12px; }
   #src p { margin: 0 0 14px; font-size: 14px; line-height: 1.7; word-break: keep-all; }
   #src b { display: block; font-size: 12px; font-weight: 500; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 14px 8px 14px 0; border-top: 1px solid var(--line); }
-  th { font-weight: 400; color: var(--muted); font-size: 12px; border: 0; }
-  td.num { font-variant-numeric: tabular-nums; }
 
   dialog { border: 0; border-radius: 18px; padding: 30px; background: var(--raise); color: var(--ink); max-width: 400px; width: calc(100% - 32px); box-shadow: 0 24px 70px rgba(0,0,0,.4); }
   dialog::backdrop { background: rgba(8,12,10,.6); }
@@ -262,11 +259,17 @@
   dialog .big { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
   dialog .big b { display: block; font-size: 24px; }
   dialog button:not(.primary):hover { background: var(--line); }
+  /* 팝업 아래 버튼은 어디서나 같은 크기로 나란히 */
+  dialog .actions { gap: 8px; margin: 24px 0 0; flex-wrap: nowrap; }
+  dialog .actions button:is(.primary, *) { flex: 1 1 0; min-width: 0; padding: 12px 6px; border-radius: 99px; font-size: 15px; font-weight: 500; text-align: center; white-space: nowrap; }
+  dialog .actions button:not(.primary) { background: var(--line); color: var(--ink); }
+  dialog .actions button:not(.primary):hover { filter: brightness(.95); }
+  dialog .actions button::before { display: none; }
 
 
   .chal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
   .chal-top h3 { margin: 0; }
-  /* ── 챌린지 페이지, 기록 페이지 ── */
+  /* ── 챌린지 페이지, 책갈피 페이지 ── */
   .page { padding-top: 56px; min-height: calc(100vh - 340px); }
   .page-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
   .page h2 { font-family: var(--serif); font-size: 28px; line-height: 1.3; letter-spacing: -.5px; margin: 0; word-break: keep-all; }
@@ -274,32 +277,38 @@
   /* ── 절기 추천: 사진 위에 오늘의 말씀과 모으기 ── */
   #pg-challenge { padding-top: 28px; }
   #season { margin-bottom: 72px; }
-  .hero { display: flex; flex-direction: column; justify-content: space-between; gap: 190px; padding: 40px 32px 32px; border-radius: 28px;
-    background: linear-gradient(transparent 250px, var(--hb) 440px), var(--img) 70% 0 / max(100%, 968px) auto no-repeat var(--hb); }
-  .hero h2 { font-size: 38px; }
-  .hero p { margin: 0 0 8px; font-size: 14px; font-weight: 500; }
-  .hero h2 + p { margin: 10px 0 0; font-size: 16px; font-weight: 400; word-break: keep-all; }
-  .hero-cards { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; }
-  .hero-cards > div { display: flex; flex-direction: column; min-width: 0; padding: 22px 24px; border-radius: 22px; background: var(--raise); color: var(--ink); box-shadow: 0 10px 34px rgba(0,0,0,.16); }
-  .hero-cards h3 { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 16px; font-size: 15px; font-weight: 700; }
-  .hero-cards h3 span { font-size: 13px; font-weight: 500; color: var(--muted); }
-  .hero-cards strong { font-family: var(--serif); font-size: 26px; line-height: 1.3; }
-  .hero-cards small { margin: 4px 0 18px; font-size: 13px; color: var(--muted); word-break: keep-all; }
-  .hero-cards .go { margin-top: auto; min-height: 46px; border-radius: 99px; }
-  .hero-cards .go:not(.primary) { border: 1px solid var(--line); color: var(--accent); font-weight: 500; }
-  .stamps { display: grid; grid-template-columns: repeat(5, 1fr) 1.5fr; gap: 10px; align-items: center; }
-  .stamps i { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; max-width: 52px; width: 100%; margin: auto; border: 1.5px dashed var(--ghost); border-radius: 50%; font: 500 14px var(--sans); color: var(--muted); }
-  .stamps i.on { border: 2px solid var(--accent); background: center / cover; }
-  .stamps i.next { border: 2px solid var(--accent); color: var(--accent); font-weight: 700; }
-  .stamps button { grid-column: 6; grid-row: 1 / span 2; position: relative; align-self: center; justify-self: end; width: 100%; max-width: 92px; aspect-ratio: 4 / 5; padding: 0; border-radius: 12px; background: center / cover !important; box-shadow: 0 4px 14px rgba(0,0,0,.2); overflow: hidden; opacity: 1; }
-  .stamps button:disabled::after { content: '선물'; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--raise) 45%, transparent); backdrop-filter: blur(5px); color: var(--ink); font: 700 13px var(--sans); }
-  .hero-cards .tip { margin: 16px 0 0; font-size: 13px; font-weight: 400; color: var(--muted); word-break: keep-all; }
+  .hero { padding: 40px 36px 44px; border-radius: 28px; background: var(--img) 70% var(--y, 0) / max(100%, 968px) auto no-repeat var(--hb); }
+  .hero h2 { font-size: 38px; text-wrap: balance; }
+  .hero p { margin: 0; font-size: 14px; font-weight: 500; word-break: keep-all; }
+  .hero h2 + p { margin: 12px 0 4px; font-size: 17px; }
+  .hero p:has(.dday) { margin-bottom: 12px; font-size: 15px; }
+  .hero .dday { padding: 0; background: none; color: inherit; font-size: inherit; text-shadow: inherit; }
+  .hero .dday::before { content: "·"; margin: 0 7px; }
+  .hero button { min-height: 50px; margin-top: 40px; padding: 0 28px; font-size: 15px; text-shadow: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
+  .dday { white-space: nowrap; padding: 5px 12px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; text-shadow: none; font-variant-numeric: tabular-nums; }
+  #recList:has(.card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
+  #recList .card { min-width: 0; margin: 0; background: var(--raise); }
+  #recList .none { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
+  .rec { display: flex; align-items: center; gap: 18px; }
+  .rec i { flex: none; width: 72px; height: 90px; border-radius: 12px; background: center / cover; }
+  .rec p { margin: 6px 0 4px; font-size: 14px; word-break: keep-all; }
+  .rec small { font-size: 13px; color: var(--muted); }
   #mineBox { margin-bottom: 80px; }
-  #chalMine { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; align-items: start; }
-  #chalMine .card { min-width: 0; margin: 0; padding: 24px; background: var(--raise); }
-  #chalMine .card strong { font-size: 20px; }
-  .chal-head .bar { margin: 14px 0 0; }
-  .chal-head .desc { margin-top: 10px; font-size: 14px; }
+  /* 진행 중인 챌린지: 옆으로 넘겨 봄 */
+  #chalMine { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
+  #chalMine::-webkit-scrollbar { display: none; }
+  #chalMine .card { flex: 0 0 304px; display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 18px 18px 8px; border-radius: 20px; scroll-snap-align: start; background: var(--raise); color: var(--ink); }
+  #chalMine .card strong { font-size: 17px; line-height: 1.35; }
+  #mineMove { display: flex; gap: 4px; }
+  #mineMove button { width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; }
+  .chal-head .who { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .ring { position: relative; flex: none; width: 58px; height: 58px; padding: 3px; border-radius: 50%; background: conic-gradient(var(--accent) var(--p), var(--line) 0); }
+  .ring i { display: block; height: 100%; border: 3px solid var(--raise); border-radius: 50%; background: 50% 80% / cover; }
+  .ring b { position: absolute; bottom: -5px; left: 50%; translate: -50%; padding: 1px 6px; border-radius: 99px; background: var(--raise); box-shadow: 0 0 0 1px var(--line); font-size: 10.5px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+  .chal-head strong { margin-right: 8px; }
+  .chal-head .dday { display: inline-block; padding: 2px 8px; background: var(--line); color: var(--ink); font-size: 11px; vertical-align: 2px; }
+  .chal-head .desc { font-size: 13px; line-height: 1.4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chal-head .who > div { min-width: 0; }
   #addBtn { flex: none; border: 1px solid var(--line); border-radius: 99px; padding: 10px 18px; color: var(--accent); font-weight: 500; }
   #addBtn:hover { border-color: var(--accent); }
   .cats { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -308,22 +317,40 @@
   .cats button[aria-pressed="true"] { background: var(--accent); box-shadow: none; color: var(--on-accent); font-weight: 500; }
   .presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 20px; }
   .preset { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 0; padding: 0 22px 20px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: var(--raise); text-align: left; color: var(--ink); word-break: keep-all; white-space: normal; }
-  .preset i { flex: none; align-self: stretch; height: 150px; margin: 0 -22px 18px; background: 50% 72% / cover; }
-  .preset:hover { border-color: var(--accent); }
-  .preset:disabled { background: var(--raise); }
+  .preset i { flex: none; align-self: stretch; height: 120px; margin: 0 -22px 18px; background: 50% 72% / cover; }
+  .preset { position: relative; }
+  .preset .dday { position: absolute; top: 14px; left: 14px; color: var(--on-accent); }
+  .preset:hover { border-color: var(--ghost); background: var(--raise); color: var(--ink); }
+  .preset:disabled { opacity: .6; background: var(--raise); }
   .preset small { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--muted); }
   .preset strong { font-family: var(--serif); font-size: 21px; line-height: 1.4; }
   .preset span { margin-top: 4px; font-size: 14px; }
   .preset .len { margin-top: auto; padding-top: 16px; font-size: 13px; color: var(--muted); }
   .preset .len { display: inline-flex; align-items: center; gap: 5px; }
   .preset b { color: var(--accent); font-weight: 700; }
-  #logList { margin-top: 64px; }
-  #logList h3, .records h3 { font-family: var(--serif); font-size: 20px; margin: 0 0 8px; }
-  .log-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 18px 0; border-top: 1px solid var(--line); border-radius: 0; text-align: left; color: var(--ink); font-size: 15px; }
-  .log-row:hover { background: none; color: var(--accent); }
-  button.log-row { display: flex; justify-content: flex-start; }
-  .log-row::before { color: var(--accent); }
-  .log-row span { margin-left: auto; font-size: 13px; color: var(--muted); text-align: right; }
+  /* 챌린지 카드: 설정에서 고른 색과 상관없는 차분한 무채색 */
+  .calm { --raise: #262a2b; --ink: #eceeed; --muted: #a3a9a8; --ghost: #737a79; --line: #373c3d; --accent: #dfe3e1; --accent-soft: #303536; --on-accent: #222626; }
+  :root[data-theme="light"] .calm { --raise: #ffffff; --ink: #2b2e33; --muted: #6b7077; --ghost: #a5aab1; --line: #e6e8eb; --accent: #3d434b; --accent-soft: #f5f6f7; --on-accent: #ffffff; }
+  .tone { --muted: color-mix(in srgb, var(--ink) 76%, var(--raise)); --ghost: color-mix(in srgb, var(--ink) 45%, var(--raise)); --line: color-mix(in srgb, var(--ink) 16%, var(--raise)); --accent: var(--ink); --on-accent: var(--raise); --accent-soft: color-mix(in srgb, #fff var(--lift), var(--raise)); }
+  .picker .shut i { opacity: .5; }
+  /* 챌린지를 시작하기 전에 범위를 보여 주는 창 */
+  #join { max-width: 440px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  #joinPic { display: block; height: 120px; margin: -30px -30px 24px; background: 50% 72% / cover; }
+  #joinName { font-size: 26px; line-height: 1.3; }
+  #joinDesc { margin: 4px 0 22px; font-size: 15px; color: var(--muted); }
+  #joinSum { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 18px 0; border-radius: 14px; background: var(--accent-soft); text-align: center; }
+  #joinSum div { display: flex; flex-direction: column; }
+  #joinSum div + div { border-left: 1px solid var(--line); }
+  #joinSum dt { font-size: 13px; color: var(--muted); }
+  #joinSum dd { margin: 0; font-size: min(24px, 5.4vw); font-weight: 700; line-height: 1.4; }
+  #join h4 { margin: 26px 0 4px; font-size: 16px; font-weight: 700; }
+  #joinList { margin: 0; padding: 0; list-style: none; font-size: 15px; }
+  #joinList li { display: flex; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  #joinList li:last-child { border: 0; }
+  #joinList b { flex: none; min-width: 88px; font-weight: 500; }
+  #joinList span { color: var(--muted); word-break: keep-all; }
+  #joinNote { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
+  #join .actions { position: sticky; bottom: -30px; margin: 8px -30px -30px; padding: 14px 30px 24px; background: var(--raise); }
   /* 챌린지 추가하기 창 */
   #add { max-width: 620px; max-height: calc(100dvh - 32px); overflow-y: auto; }
   .chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; max-height: 190px; overflow-y: auto; margin-top: 8px; }
@@ -332,47 +359,44 @@
   .picked { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; min-height: 34px; font-size: 13px; color: var(--muted); }
   .picked button { padding: 6px 12px; border-radius: 99px; background: var(--accent-soft); color: var(--accent); font-size: 13px; white-space: normal; text-align: left; }
   .form .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-  .form .row .desc { font-size: 13px; color: var(--muted); }
+  .form .desc { font-size: 13px; color: var(--muted); }
   .form .row button { white-space: nowrap; }
   .card li small { font-family: var(--sans); font-size: 11px; color: var(--muted); }
   /* 한 주씩 보여 주는 날짜 도장 */
-  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin: 14px -6px 6px; }
-  .week button { width: 100%; max-width: 46px; justify-self: center; display: grid; gap: 4px; justify-items: center; padding: 6px 0; font-size: 11px; }
-  .week b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; border: 1px solid var(--line); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
-  .week .done b { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .card .todo { flex: 1 0 auto; flex-direction: row-reverse; justify-content: space-between; width: 100%; min-height: 76px; margin: 18px 0 12px; padding: 12px 16px 12px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); text-align: left; white-space: normal; }
+  .card .todo:hover { background: var(--line); color: var(--ink); }
+  .todo small { display: block; font-size: 12px; line-height: 1.45; color: var(--muted); }
+  .todo b { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 2px 0; font: 700 17px/1.4 var(--serif); word-break: keep-all; }
+  .todo br { display: none; }
+  .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .week button { display: grid; gap: 3px; justify-items: center; width: 100%; padding: 4px 0; font-size: 12px; color: var(--muted); }
+  .week button:hover { background: none; }
+  .week b { display: grid; place-items: center; width: 100%; max-width: 42px; aspect-ratio: 1; border: 1.5px dashed var(--ghost); border-radius: 50%; background: center / cover; font-size: 13px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .week .done b { border: 2px solid var(--accent); background: var(--accent); color: var(--on-accent); }
   .week .now { color: var(--accent); font-weight: 700; }
-  .week .now:not(.done) b { border-color: var(--accent); }
-  .week [aria-pressed="true"] { background: var(--accent-soft); }
-  .card .move { margin: 0 -8px; }
+  .week .now:not(.done) b { border: 2px solid var(--accent); font-weight: 700; }
+  .week [aria-pressed="true"]:not(.now) b { box-shadow: 0 0 0 3px var(--raise), 0 0 0 5px var(--ghost); }
+  .week small { min-height: 16px; font-size: 11px; line-height: 16px; font-variant-numeric: tabular-nums; }
   .chal-head .desc.ok { color: var(--accent); font-weight: 500; }
+  .chal-foot { display: flex; align-items: center; margin: auto -8px 0; }
+  .chal-foot button { width: 38px; height: 38px; padding: 0; }
+  .chal-foot button::before { width: 17px; height: 17px; }
+  .chal-foot [data-ic="trash"]:hover { color: var(--bad); }
+  .chal-foot .spacer { flex: 1; }
   .card .tail { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 14px -8px -10px; padding-top: 8px; border-top: 1px solid var(--line); }
   .card .tail button { flex-direction: column; gap: 4px; padding: 8px 0; font-size: 12px; }
   .card .tail button::before { width: 20px; height: 20px; }
   .card .tail button:hover { background: none; color: var(--accent); }
   .card .tail [data-ic="trash"]:hover { color: var(--bad); }
   button.primary.danger { background: var(--bad); color: var(--bg); }
-  /* 참여 기록 달력 */
-  #log .big { margin: 4px 0 24px; }
-  .cal-top { display: flex; align-items: center; justify-content: space-between; margin: 0 -8px 6px; font-weight: 500; }
-  .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 0; justify-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .cal small { color: var(--muted); font-size: 11px; padding-bottom: 4px; }
-  .cal span { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; color: var(--muted); }
-  .cal .in { background: var(--accent); color: var(--on-accent); font-weight: 700; }
-  .cal .today { outline: 2px solid var(--accent); outline-offset: 1px; }
   #shareImg { display: block; width: 100%; aspect-ratio: 1; border-radius: 14px; background: var(--bg); }
-  .card li.here label.ck { color: var(--accent); font-weight: 700; }
   .card { border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
   .card .row, .card.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .card strong { font-family: var(--serif); font-size: 18px; overflow-wrap: anywhere; }
-  .card .desc, .card .pct { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .card .pct { white-space: nowrap; }
-  .card .bar { height: 4px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 14px 0; }
-  .card .bar div { height: 100%; background: var(--accent); }
+  .card .desc { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
   .card .day { font-size: 13px; color: var(--muted); }
   .card ul { list-style: none; margin: 8px 0; padding: 0; }
   .card li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .card label.ck { display: flex; align-items: center; gap: 10px; flex: 1; padding: 9px 0; cursor: pointer; font-family: var(--serif); font-size: 18px; }
-  .card label.ck:has(:checked) { color: var(--muted); }
   .face { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 30px; height: 30px; border-radius: 50%; overflow: hidden; background: var(--accent-soft); }
   .face svg { width: 100%; height: 100%; color: var(--accent); opacity: .75; }
   .face img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -381,7 +405,7 @@
   #me .chal-top { margin-bottom: 32px; }
   #me .form input { height: 50px; margin-top: 10px; padding: 0 16px; }
   #me .note { margin-top: 28px; }
-  #me .actions { margin: 36px 0 0 -12px; }
+  #me .actions { margin-top: 32px; }
   #syncMsg:empty { display: none; }
   .faces { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 16px 10px; margin: 32px -5px 0; }
   .faces button { display: flex; aspect-ratio: 1; padding: 3px; border-radius: 50%; border: 2px solid transparent; }
@@ -435,14 +459,14 @@
     .page h2 { font-size: 24px; }
     #pg-challenge { padding-top: 0; }
     #season { margin-bottom: 56px; }
-    .hero { gap: 130px; min-height: 0; margin: 0 -20px; padding: 28px 20px 24px; border-radius: 0 0 26px 26px; background: linear-gradient(transparent 260px, var(--hb) 420px), var(--img) 78% 0 / auto 440px no-repeat var(--hb); }
+    .hero { margin: 0 -20px; padding: 28px 20px 36px; border-radius: 0 0 26px 26px; background: var(--img) 78% 0 / auto max(100%, 400px) no-repeat var(--hb); }
     .hero h2 { font-size: 30px; }
-    .hero-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    .hero-cards > div { padding: 20px; }
+    .hero h2 + p { font-size: 16px; }
     #mineBox { margin-bottom: 56px; }
-    #chalMine .card { padding: 18px; }
+    #chalMine { gap: 12px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
+    #chalMine .card { flex-basis: min(304px, 84vw); }
+    #mineMove { display: none; }
     .cats button { padding: 8px 14px; font-size: 14px; }
-    .preset i { height: 130px; }
     .tools button { padding-inline: 8px; }
     .where { margin: 8px 0 6px; }
     .board-head { padding: 18px 18px 14px; }
@@ -454,7 +478,6 @@
     .vn { left: -3.1em; width: 2.2em; }
     .actions button { padding-inline: 10px; }
     .actions button.primary { padding-inline: 16px; }
-    .summary { gap: 16px 28px; }
     #add { padding: 22px 18px; }
     .form label:has([type="date"]) { grid-column: 1 / -1; }
     th, td { font-size: 13px; }
@@ -469,7 +492,7 @@
 <div class="wrap">
   <header>
     <h1><a href="#write">하루한장</a></h1>
-    <nav class="menu" id="menu" aria-label="메뉴"><a href="#write" data-ic="pen">필사</a><a href="#challenge" data-ic="flag">챌린지</a><a href="#mark" data-ic="mark">책갈피</a><a href="#record" data-ic="cal">기록</a></nav>
+    <nav class="menu" id="menu" aria-label="메뉴"><a href="#write" data-ic="pen">필사</a><a href="#challenge" data-ic="flag">챌린지</a><a href="#mark" data-ic="mark">책갈피</a><a href="#record" data-ic="cal">내 기록</a></nav>
     <div class="tools">
       <button id="setBtn" class="gear" aria-label="설정" title="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-2.8 1.17V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-2.9-1.08l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 3.2 14H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.18-2.8l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9.9 3.2V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 2.8 1.18l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0 1.17 2.8H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
       <button id="meBtn" hidden></button>
@@ -495,8 +518,9 @@
     <div class="text" id="text">
       <div id="lines"></div>
       <input id="typer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="흐린 글자를 따라 입력하세요">
+      <input id="fixer" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" tabindex="-1" aria-label="틀린 글자를 다시 입력하세요">
     </div></div>
-    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 앞부분도 지우기(⌫)로 되돌아가 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span> <span id="markHint"></span></div>
+    <div class="hint"><span class="focus-hint">본문을 누르면 쓸 수 있어요</span><span class="key-hint">한 절을 다 치면 Enter나 Space로 넘어가요. 틀린 글자는 누르면 바로 고칠 수 있어요. 쓴 곳은 자동으로 기억해요.</span> <span id="markHint"></span></div>
   </main>
 
   <div class="actions">
@@ -511,11 +535,11 @@
   <div class="page" id="pg-challenge" hidden>
     <section id="season"></section>
     <section id="mineBox">
-      <div class="page-top"><div><h2>하고 있는 챌린지</h2></div></div>
+      <div class="page-top"><div><h2>진행 중인 챌린지</h2></div><div id="mineMove"><button data-ic="left" aria-label="앞 챌린지"></button><button data-ic="right" aria-label="다음 챌린지"></button></div></div>
       <div id="chalMine"></div>
     </section>
     <section>
-      <div class="page-top"><div><h2>어떤 말씀을 써볼까요?</h2><p>여러 성경에서 골라 담은 말씀 꾸러미예요. 누르면 바로 시작해요.</p></div><button data-ic="plus" id="addBtn">직접 만들기</button></div>
+      <div class="page-top"><div><h2>어떤 말씀을 써볼까요?</h2><p>주제에 맞는 말씀을 모았어요. 하나를 눌러 범위를 확인해 보세요.</p></div><button data-ic="plus" id="addBtn">직접 만들기</button></div>
       <div id="addList" class="presets"></div>
     </section>
   </div>
@@ -526,21 +550,13 @@
   </div>
 
   <div class="page" id="pg-record" hidden>
-    <div class="page-top"><h2>오늘 쓴 말씀</h2></div>
-  <section class="records">
-    <div class="summary">
-      <div class="stat"><b id="rToday">0</b><span>오늘 쓴 글자</span></div>
-      <div class="stat"><b id="rTodayCh">0</b><span>오늘 마친 장</span></div>
-      <div class="stat"><b id="rBest">0</b><span>최고 타수</span></div>
-    </div>
-    <div id="recTable"></div>
-  </section>
-    <section id="logList"></section>
+    <div class="page-top"><div><h2>완료한 챌린지</h2><p id="recSub"></p></div></div>
+    <div id="recList"></div>
   </div>
 
   <footer class="foot">
-    <div><strong>하루한장 성경 필사</strong><p>하루 한 장, 말씀을 따라 쓰며 마음에 새겨요.</p></div>
-    <nav aria-label="사이트 메뉴"><button data-ic="share" id="footShare">사이트 공유하기</button><button data-ic="info" id="footSrc">출처와 안내</button></nav>
+    <div><strong>하루한장 성경 필사</strong><p>가입 없이 무료로 쓰는 온라인 성경 필사, 성경 타자 통독</p></div>
+    <nav aria-label="사이트 메뉴"><a data-ic="book" href="guide.html">성경 필사 방법</a><button data-ic="share" id="footShare">사이트 공유하기</button><button data-ic="info" id="footSrc">출처와 안내</button></nav>
     <small>© 2026 하루한장</small>
   </footer>
 
@@ -555,9 +571,8 @@
     <div class="stat"><b id="rChars">0</b><span>글자 수</span></div>
   </div>
   <div class="msg" id="rMsg"></div>
-  <div class="actions" style="margin:28px 0 0">
+  <div class="actions">
     <button data-ic="x" id="rClose">닫기</button><button data-ic="share" id="rShare">공유하기</button>
-    <span class="spacer"></span>
     <button data-ic="pen" id="rNext" class="primary">다음 장</button>
   </div>
 </dialog>
@@ -589,23 +604,27 @@
     <label>며칠 동안<input name="days" type="number" min="1" inputmode="numeric" required></label>
     <label>타임 챌린지<select name="min"></select></label>
     <label class="wide">시작하는 날<input name="start" type="date" required></label>
-    <div class="wide row"><span class="desc" id="chalCalc" aria-live="polite"></span><button data-ic="play" class="primary" id="chalMake">시작하기</button></div>
+    <div class="wide"><span class="desc" id="chalCalc" aria-live="polite"></span><div class="actions" style="margin-top:14px"><button data-ic="play" class="primary" id="chalMake">시작하기</button></div></div>
   </form>
-</dialog>
-
-<dialog id="log" aria-labelledby="logTitle">
-  <div class="chal-top"><h3 id="logTitle"></h3><button data-ic="x" id="logClose">닫기</button></div>
-  <div id="logBody"></div>
-  <p class="note" id="logEnd"></p>
-  <div class="actions" style="margin:20px 0 0"><button data-ic="trash" id="logDrop">챌린지 삭제</button><span class="spacer"></span><button data-ic="share" class="primary" id="logShare">공유하기</button></div>
 </dialog>
 
 <div id="vmenu" popover="manual" role="menu" aria-labelledby="vmName"><b id="vmName"></b><button role="menuitem" data-do="mark" data-ic="mark"></button><button role="menuitem" data-do="card" data-ic="share">말씀 카드 공유</button><button role="menuitem" data-do="copy" data-ic="copy">말씀 복사</button></div>
 
+<dialog id="join" class="calm" aria-labelledby="joinName">
+  <i id="joinPic"></i>
+  <h3 id="joinName"></h3>
+  <p id="joinDesc"></p>
+  <dl id="joinSum"></dl>
+  <h4>쓸 말씀</h4>
+  <ul id="joinList"></ul>
+  <p id="joinNote"></p>
+  <div class="actions"><button id="joinNo">닫기</button><button class="primary" id="joinYes" data-ic="pen" autofocus>시작하기</button></div>
+</dialog>
+
 <dialog id="drop" aria-labelledby="dropTitle">
   <h3 id="dropTitle">챌린지를 삭제할까요?</h3>
   <p class="note" id="dropText"></p>
-  <div class="actions" style="margin:24px 0 0"><button id="dropNo" data-ic="x">취소</button><span class="spacer"></span><button class="primary danger" id="dropYes" data-ic="trash">삭제</button></div>
+  <div class="actions"><button id="dropNo" data-ic="x">취소</button><button class="primary danger" id="dropYes" data-ic="trash">삭제</button></div>
 </dialog>
 
 <dialog id="deco" aria-labelledby="decoTitle">
@@ -613,14 +632,14 @@
   <p class="note" id="decoSub" style="margin:-8px 0 0" hidden>마음에 드는 카드 디자인을 골라 보세요.</p>
   <div id="decoCard"></div>
   <div class="picker" id="decoPick" role="group" aria-label="카드 디자인"></div>
-  <div class="actions" style="margin:16px 0 0"><span class="spacer"></span><button class="primary" data-ic="check" id="decoOk">이걸로 할게요</button></div>
+  <div class="actions"><button class="primary" data-ic="check" id="decoOk">이걸로 할게요</button></div>
 </dialog>
 
 <dialog id="share" aria-labelledby="shareTitle">
   <div class="chal-top"><h3 id="shareTitle">공유하기</h3><button data-ic="x" id="shareClose">닫기</button></div>
   <img id="shareImg" alt="">
   <div class="picker" id="sharePick" role="group" aria-label="카드 디자인" hidden></div>
-  <div class="actions" style="margin:20px 0 0"><button data-ic="copy" id="shareCopy">글 복사</button><span class="spacer"></span><button data-ic="save" id="shareSave">그림 저장</button><button data-ic="send" class="primary" id="shareSend">보내기</button></div>
+  <div class="actions"><button data-ic="copy" id="shareCopy">글 복사</button><button data-ic="save" id="shareSave">그림 저장</button><button data-ic="send" class="primary" id="shareSend">보내기</button></div>
 </dialog>
 
 <dialog id="me" aria-labelledby="meTitle">
@@ -629,7 +648,7 @@
     <div class="form"><label class="wide">이름<input name="name" maxlength="20" required autocomplete="nickname"></label></div>
     <div class="faces" id="faces" role="group" aria-label="프로필 사진"></div>
     <p class="note">이름과 사진은 같은 챌린지에 참여한 사람에게 보여요.</p>
-    <div class="actions"><button data-ic="out" type="button" id="outBtn">로그아웃</button><span class="spacer"></span><button class="primary" data-ic="check">저장</button></div>
+    <div class="actions"><button data-ic="out" type="button" id="outBtn">로그아웃</button><button class="primary" data-ic="check">저장</button></div>
     <p class="note" id="syncMsg" aria-live="polite"></p>
   </form>
 </dialog>
@@ -638,14 +657,14 @@
   <div class="sub" style="margin:0">함께할 사람에게 이 링크를 보내세요</div>
   <h3 id="linkTitle"></h3>
   <div class="form"><label class="wide"><input id="linkUrl" readonly aria-label="초대 링크"></label></div>
-  <div class="actions" style="margin:20px 0 0"><button data-ic="x" id="linkClose">닫기</button><span class="spacer"></span><button data-ic="send" id="linkSend">보내기</button><button data-ic="copy" class="primary" id="linkCopy">링크 복사</button></div>
+  <div class="actions"><button data-ic="x" id="linkClose">닫기</button><button data-ic="send" id="linkSend">보내기</button><button data-ic="copy" class="primary" id="linkCopy">링크 복사</button></div>
 </dialog>
 
 <dialog id="invite" aria-labelledby="invTitle">
   <div class="sub" style="margin:0">챌린지에 초대받았어요</div>
   <h3 id="invTitle"></h3>
   <p class="note" id="invDesc"></p>
-  <div class="actions" style="margin:24px 0 0"><button data-ic="later" id="invClose">나중에</button><span class="spacer"></span><button data-ic="flag" class="primary" id="invJoin">참여하기</button></div>
+  <div class="actions"><button data-ic="later" id="invClose">나중에</button><button data-ic="flag" class="primary" id="invJoin">참여하기</button></div>
 </dialog>
 
 <div class="toast" id="toast" role="status" popover="manual"></div>
@@ -653,7 +672,7 @@
 <dialog id="moved" aria-labelledby="movedTitle">
   <h3 id="movedTitle">새 주소로 이사했어요</h3>
   <p class="note">이제 <b>haruhanjang-bible.web.app</b>에서 만나요. 여기서 쓴 기록을 가져가려면 먼저 구글로 로그인해 주세요. 새 주소에서 다시 로그인하면 이어져요.</p>
-  <div class="actions" style="margin:24px 0 0"><button data-ic="in" id="movedClose">여기서 로그인하기</button><span class="spacer"></span><button data-ic="send" class="primary" id="movedGo">새 주소로 가기</button></div>
+  <div class="actions"><button data-ic="in" id="movedClose">여기서 로그인하기</button><button data-ic="send" class="primary" id="movedGo">새 주소로 가기</button></div>
 </dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
@@ -830,10 +849,12 @@ function app(BIBLE) {
   let timed = null; // 시간 안에 쓰기: { min, ms, end }. 이때는 쓰다 만 곳을 건드리지 않음
   let active = 0, lastInput = 0, started = false, finished = false;
 
-  const typer = $('#typer');
+  const typer = $('#typer'), fixer = $('#fixer');
+  const TOUCH = window.matchMedia('(pointer: coarse)').matches;
+  let fix = null; // 눌러서 고치고 있는 틀린 글자
   document.documentElement.style.setProperty('--fs', fs + 'px');
 
-  // ── 페이지: 필사(#write), 챌린지(#challenge), 책갈피(#mark), 기록(#record) ──
+  // ── 페이지: 필사(#write), 챌린지(#challenge), 책갈피(#mark), 내 기록(#record) ──
   let page = 'write';
   function showPage(name) {
     if (timed && name !== 'write') { setCtx(null); openChapter(bpos.b, bpos.c); } // 타임 챌린지 중에 나가면 그만둠
@@ -841,8 +862,7 @@ function app(BIBLE) {
     page = name;
     for (const x of ['write', 'challenge', 'mark', 'record']) $(`#pg-${x}`).hidden = x !== name;
     document.querySelectorAll('#menu a').forEach((a) => { if (a.hash === `#${name}`) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-    if (name === 'challenge') renderChal();
-    if (name === 'record') renderRecords();
+    if (name === 'challenge' || name === 'record') renderChal();
     closeMenu();
     if (moved) takenOut.clear();
     if (name === 'mark') renderMarks();
@@ -909,7 +929,7 @@ function app(BIBLE) {
     idx = done.length;
     acc = { keys: 0, correct: 0, judged: 0, chars: 0 };
     active = 0; lastInput = 0; started = false; finished = false;
-    typer.value = ''; composing = false; pendingEnter = false; backed = 0;
+    typer.value = ''; composing = false; pendingEnter = false; backed = 0; fix = null;
     $('#pTitle').textContent = chapName(b, c);
     $('#prevChap').disabled = b === 0 && c === 0;
     renderWhere(); renderBoard(); renderStats();
@@ -926,7 +946,7 @@ function app(BIBLE) {
   }
 
   // ── 필사 판 그리기 ──
-  function lineHtml(target, typed, current) {
+  function lineHtml(target, typed, current, composing) {
     let h = '';
     for (let i = 0; i < target.length; i++) {
       let cls = 'ch', over = '';
@@ -954,8 +974,10 @@ function app(BIBLE) {
     lines.forEach((t, i) => {
       if (firstOf[i]) h += `${i ? '</div>' : ''}<div class="verse${isMarked(markKey(verseOf[i])) ? ' marked' : ''}" data-v="${verseOf[i]}"><span class="vn" title="책갈피">${verseOf[i]}</span>`;
       else h += ' ';
-      if (i < done.length) h += `<span class="line">${lineHtml(t, done[i].typed, false)}</span>`;
-      else if (i === idx && !finished) h += `<span class="line" id="current">${lineHtml(t, typer.value, true)}</span>`;
+      const now = i === idx && !finished, typed = i < done.length ? done[i].typed : now ? typer.value : null;
+      if (typed !== null) h += `<span class="line" data-i="${i}"${now ? ' id="current"' : ''}>${fix && fix.i === i
+        ? lineHtml(t.slice(0, fix.a), typed.slice(0, fix.a)) + lineHtml(t.slice(fix.a, fix.b), fixer.value, true, fix.comp) + lineHtml(t.slice(fix.b), typed.slice(fix.b))
+        : lineHtml(t, typed, now && !fix, composing)}</span>`;
       else h += `<span class="line">${esc(t)}</span>`;
     });
     $('#lines').innerHTML = h + '</div>';
@@ -968,8 +990,8 @@ function app(BIBLE) {
   }
 
   // 치는 줄이 박스 아래쪽으로 가면 박스 안을 부드럽게 따라 내림
-  function followLine(jump) {
-    const cur = $('#current'), box = $('#text');
+  function followLine(jump, cur = $('#current')) {
+    const box = $('#text');
     if (!cur) return;
     const h = box.clientHeight, y = lineTop(cur);
     let pos = box.scrollTop;
@@ -1074,9 +1096,10 @@ function app(BIBLE) {
     if (!composing && (typer.selectionStart !== n || typer.selectionEnd !== n)) typer.setSelectionRange(n, n);
   }
   ['click', 'focus', 'keyup', 'select'].forEach((t) => typer.addEventListener(t, toEnd));
+  const plain = (t) => t.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, '-'); // 휴대폰이 바꿔 넣는 둥근 따옴표
   function update() {
     if (finished) return;
-    if (!composing && /[‘’“”—–]/.test(typer.value)) typer.value = typer.value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/[—–]/g, '-'); // 휴대폰이 바꿔 넣는 둥근 따옴표
+    if (!composing && /[‘’“”—–]/.test(typer.value)) typer.value = plain(typer.value);
     if (!composing && /^\s/.test(typer.value)) typer.value = typer.value.replace(/^\s+/, '');
     const target = lines[idx];
     const v = typer.value;
@@ -1166,8 +1189,11 @@ function app(BIBLE) {
   function doneSound() { // 한 장을 마쳤을 때
     if (opt.sound && audio()) [523, 659, 784, 1047].forEach((f, i) => { tone('sine', f, f, 0.3, 0.7, i * 0.11); tone('sine', f * 2, f * 2, 0.06, 0.4, i * 0.11); });
   }
-  typer.addEventListener('keydown', (e) => {
+  function tapSound(e) {
     if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(Shift|Control|Alt|Meta|CapsLock|Tab|Escape|HangulMode|HanjaMode|Arrow.*|F\d+)$/.test(e.key)) keySound(e.code === 'Space' || e.code === 'Enter' || e.key === ' ' || e.key === 'Enter');
+  }
+  typer.addEventListener('keydown', (e) => {
+    tapSound(e);
     if (e.key === 'Enter') {
       e.preventDefault();
       if (e.isComposing || e.keyCode === 229) { pendingEnter = true; setTimeout(() => { pendingEnter = false; }, 400); return; }
@@ -1179,9 +1205,77 @@ function app(BIBLE) {
     toEnd();
     if (e.key === 'Backspace' && !typer.value) { e.preventDefault(); if (!e.repeat) stepBack(); } // 꾹 눌러도 앞줄까지 한꺼번에 지워지지 않게
   });
-  $('#board').addEventListener('click', () => typer.focus({ preventScroll: true }));
+  $('#board').addEventListener('click', () => { if (!fix) typer.focus({ preventScroll: true }); });
   typer.addEventListener('focus', () => { $('#board').classList.add('focused'); if (opt.sound && audio()) pack(opt.sound); });
   typer.addEventListener('blur', () => $('#board').classList.remove('focused'));
+
+  // ── 틀린 글자를 눌러 그 자리만 고치기 ──
+  // fix: { i: 줄, a~b: 이어진 빨간 글자, comp: 한글 조합 중 }. 고치는 동안 친 글자는 fixer에 담김
+  function badAt(x, y) { // 투명한 입력칸 아래까지 살핌. 손가락으로 누를 때는 조금 빗나가도 됨
+    for (const [dx, dy] of TOUCH ? [[0, 0], [-10, 0], [10, 0], [0, -10], [0, 10]] : [[0, 0]]) {
+      const el = document.elementsFromPoint(x + dx, y + dy).map((n) => n.closest('#lines .ch.bad, #lines .ch.extra')).find(Boolean);
+      if (el) return el;
+    }
+    return null;
+  }
+  // 누르는 순간 초점이 바뀌며 글자가 다시 그려지면 click이 오지 않아서 mouseup으로 받음
+  $('#text').addEventListener('mouseup', (e) => {
+    if (e.button || !getSelection().isCollapsed) return;
+    if (timed || e.target.matches('.vn') || !badAt(e.clientX, e.clientY)) return;
+    if (composing) typer.blur(); // 쓰던 글자를 먼저 마무리
+    const el = badAt(e.clientX, e.clientY);
+    if (!el) return;
+    const row = el.parentNode, all = [...row.children], i = +row.dataset.i, n = lines[i].length;
+    let a = all.indexOf(el), b = a;
+    if (el.matches('.extra')) a = b = n; // 더 쓴 글자는 지우기만
+    else {
+      while (a > 0 && all[a - 1].matches('.bad')) a--;
+      while (b < n && all[b].matches('.bad')) b++;
+    }
+    fix = { i, a, b, comp: false };
+    fixer.value = '';
+    if (a === b) return endFix(true);
+    fixer.style.top = lineTop(el) + 'px';
+    fixer.focus({ preventScroll: true });
+    renderBoard(); followLine(false, $(`#lines [data-i="${i}"]`));
+  });
+  function endFix(ok) {
+    const { i, a, b } = fix, t = lines[i], d = done[i];
+    fix = null;
+    typer.focus({ preventScroll: true });
+    if (ok) {
+      const typed = (d ? d.typed : typer.value).slice(0, a) + t.slice(a, b) + (d ? d.typed : typer.value).slice(b, t.length);
+      if (!d) { typer.value = typed; return update(); }
+      d.typed = typed;
+      if (d.s) { // 고친 만큼 정확도와 타수도 다시 셈
+        const s = score(t, typed, false), now = { keys: s.keys, correct: s.correct, judged: Math.max(typed.length, t.length), chars: t.length };
+        for (const k in now) acc[k] += now[k] - d.s[k];
+        d.s = now;
+      }
+      if (!finished) {
+        const k = saveKey(bpos.b, bpos.c);
+        partial[k] = done.map((x) => x.typed); partT[k] = Date.now();
+        store.set('tt.partial', partial); store.set('tt.partT', partT);
+        changed(20000);
+      }
+    }
+    renderBoard(); if (!finished) renderStats();
+  }
+  fixer.addEventListener('input', (e) => {
+    if (!fix) return;
+    if (started && !finished) touch();
+    fix.comp = !!e.isComposing;
+    if (plain(fixer.value).endsWith(lines[fix.i].slice(fix.a, fix.b))) return endFix(true);
+    renderBoard();
+  });
+  fixer.addEventListener('compositionend', () => { if (fix) { fix.comp = false; renderBoard(); } });
+  fixer.addEventListener('keydown', (e) => {
+    tapSound(e);
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); if (fix) endFix(false); } // 그만두면 원래대로
+  });
+  fixer.addEventListener('focus', () => $('#board').classList.add('focused'));
+  fixer.addEventListener('blur', () => { $('#board').classList.remove('focused'); if (fix) { fix = null; renderBoard(); } });
 
   // ── 한 장 완료 ──
   function finish() {
@@ -1229,7 +1323,6 @@ function app(BIBLE) {
       msg = `타임 챌린지 ${timed.min}분에서 ${clock(left)} 남기고 끝까지 썼어요.${saveBest(left, acc.correct) ? ' 🎉 최고 기록이에요!' : ''}`;
     }
     $('#rMsg').textContent = msg;
-    renderRecords();
     $('#result').showModal();
   }
 
@@ -1270,37 +1363,21 @@ function app(BIBLE) {
   // 시간이 다 된 창을 닫으면 원래 쓰던 곳으로
   $('#result').addEventListener('close', () => { if (finished && timed && timed.over) startWrite(bpos.b, bpos.c); });
 
-  // ── 오늘 쓴 장 ──
-  function renderRecords() {
-    const recs = store.get('tt.records', []);
-    const today = new Date().toDateString();
-    const todays = recs.filter((r) => new Date(r.t).toDateString() === today);
-    $('#rToday').textContent = todays.reduce((s, r) => s + r.chars, 0).toLocaleString();
-    $('#rTodayCh').textContent = todays.length;
-    $('#rBest').textContent = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
-    if (!todays.length) { $('#recTable').innerHTML = ''; return; }
-    $('#recTable').innerHTML = `<table><thead><tr><th>시각</th><th>장</th><th>타수</th><th>정확도</th></tr></thead><tbody>${
-      todays.map((r) => {
-        const d = new Date(r.t);
-        return `<tr><td class="num">${pad2(d.getHours())}:${pad2(d.getMinutes())}</td><td>${esc(r.title)}</td><td class="num">${r.cpm}</td><td class="num">${r.acc}%</td></tr>`;
-      }).join('')}</tbody></table>`;
-  }
-
   // ── 챌린지 ──
   // 챌린지 하나: { id, name, from, to, days, psalms, start: 'YYYY-MM-DD', done: { 분량키: 날짜 } }
   const PSALMS = 18;
   // set: 띄엄띄엄 고른 장. '0'(창세기 전체) '0-4'(여러 권) '39:4-6'(마태복음 5~7장)을 '.'으로 잇고, '_'로 나누면 날마다 나란히 씀
   // 여러 성경에서 골라 담은 말씀 꾸러미. img는 cards/ 안의 사진, from·to는 set에 든 첫 권과 끝 권
   const ALL = [
-    { name: '마음이 지칠 때', desc: '울고 싶은 날부터 다시 일어나는 날까지', has: '욥기, 시편, 이사야, 요나, 마태복음, 로마서, 빌립보서 등', img: 'mist', from: 17, to: 49, set: '17:0.17:37.17:41.18:22.18:26.18:41.18:45.18:90.18:120.22:39-40.31.39:5.39:10.42:13.44:7.46:3.49:3', days: 21 },
-    { name: '예수님을 만나고 싶을 때', desc: '태어나신 밤부터 부활의 아침까지', has: '마태, 마가, 누가, 요한복음', img: 'w-easter', from: 39, to: 42, set: '41:0-1.39:2-6.40:3-5.41:9.41:14.41:18.42:2-3.42:5.42:8-10.42:12-16.40:13-14.42:19-20', days: 28 },
-    { name: '지혜가 필요할 때', desc: '말과 일, 돈과 시간을 다루는 법', has: '잠언, 전도서, 야고보서', img: 'window', from: 19, to: 58, set: '19.20.58', days: 48 },
-    { name: '사랑이 어려울 때', desc: '가족, 친구, 미운 사람까지 품는 마음', has: '창세기, 룻기, 누가복음, 고린도전서, 요한일서 등', img: 'cloud', from: 0, to: 61, set: '0:44.0:49.7.18:132.39:17.41:14.44:11.45:12.48:3-5.50:2.56.61', days: 21 },
-    { name: '기도하고 감사하고 싶을 때', desc: '성경 속 사람들의 기도를 따라 써요', has: '시편, 사무엘상, 다니엘, 누가복음, 데살로니가전서 등', img: 'leaf', from: 8, to: 51, set: '8:0-1.15:0.18:50.18:62.18:99.18:102.18:106.18:135.18:137.18:144.26:8.34:2.39:5.41:10.41:16-17.42:16.48:2.49:0.51:4', days: 21 },
-    { name: '믿음이 흔들릴 때', desc: '무엇을 왜 믿는지 천천히 다시', has: '로마서, 갈라디아서, 에베소서, 빌립보서, 히브리서', img: 'water', from: 44, to: 57, set: '44.47-49.57', days: 45 },
-    { name: '믿음의 사람들 이야기', desc: '아브라함, 요셉, 모세, 다윗, 에스더, 바울', has: '창세기, 출애굽기, 사무엘, 열왕기, 다니엘, 사도행전 등', img: 'hanji', from: 0, to: 43, set: '0:11.0:14.0:21.0:36.0:38.0:40.0:44.1:2.1:13.1:19.5:0.5:5.6:5-6.8:15-16.9:6.9:11.10:2.10:17-18.11:4.15:1.16:3.16:6.26:2.26:5.43:8.43:15.43:26', days: 30 },
-    { name: '하루 한 장, 신약 1독', desc: '예수님 이야기부터 새 하늘과 새 땅까지', has: '마태복음부터 요한계시록까지 27권', img: 'w-newyear', from: 39, to: 65, days: 260 },
-    { name: '성경 1년 1독', desc: '차례대로 쓰면서 시편도 매일 조금씩', has: '창세기부터 요한계시록까지 66권', img: 'night', from: 0, to: 65, days: 365, psalms: true },
+    { name: '마음이 지칠 때', desc: '위로와 힘을 주는 말씀', img: 'mist', art: 'mist', from: 17, to: 49, set: '17:0.17:37.17:41.18:22.18:26.18:41.18:45.18:90.18:120.22:39-40.31.39:5.39:10.42:13.44:7.46:3.49:3', days: 21 },
+    { name: '예수님을 만나고 싶을 때', desc: '탄생부터 부활까지의 이야기', img: 'w-easter', art: 'easter', from: 39, to: 42, set: '41:0-1.39:2-6.40:3-5.41:9.41:14.41:18.42:2-3.42:5.42:8-10.42:12-16.40:13-14.42:19-20', days: 28 },
+    { name: '지혜가 필요할 때', desc: '말과 일, 돈과 시간에 대한 말씀', img: 'window', art: 'window', from: 19, to: 58, set: '19.20.58', days: 48 },
+    { name: '사랑이 어려울 때', desc: '가족과 이웃 사랑에 대한 말씀', img: 'cloud', art: 'cloud', from: 0, to: 61, set: '0:44.0:49.7.18:132.39:17.41:14.44:11.45:12.48:3-5.50:2.56.61', days: 21 },
+    { name: '기도하고 감사하고 싶을 때', desc: '기도와 감사에 대한 말씀', img: 'leaf', art: 'leaf', from: 8, to: 51, set: '8:0-1.15:0.18:50.18:62.18:99.18:102.18:106.18:135.18:137.18:144.26:8.34:2.39:5.41:10.41:16-17.42:16.48:2.49:0.51:4', days: 21 },
+    { name: '믿음이 흔들릴 때', desc: '복음을 다시 짚어 보는 말씀', img: 'water', art: 'water', from: 44, to: 57, set: '44.47-49.57', days: 45 },
+    { name: '믿음의 사람들 이야기', desc: '아브라함부터 바울까지의 이야기', img: 'hanji', art: 'hanji', from: 0, to: 43, set: '0:11.0:14.0:21.0:36.0:38.0:40.0:44.1:2.1:13.1:19.5:0.5:5.6:5-6.8:15-16.9:6.9:11.10:2.10:17-18.11:4.15:1.16:3.16:6.26:2.26:5.43:8.43:15.43:26', days: 30 },
+    { name: '하루 한 장, 신약 1독', desc: '마태복음부터 요한계시록까지', img: 'w-newyear', art: 'newyear', from: 39, to: 65, days: 260 },
+    { name: '성경 1년 1독', desc: '창세기부터 요한계시록까지', img: 'night', art: 'night', from: 0, to: 65, days: 365, psalms: true },
   ];
 
   // set을 [[권, 장], …] 묶음들로 풂. 남이 보낸 링크에서도 오므로 잘못된 값이면 null
@@ -1327,6 +1404,8 @@ function app(BIBLE) {
   const strokeLen = {};
   const strokesOf = (b, c) => (strokeLen[keyOf(b, c)] ??= [...BIBLE[b].c[c].join(' ')].reduce((s, x) => s + strokes(x), 0));
   // 300타로 칠 때 하루 몇 분쯤 걸리는지
+  // 하루에 몇 장씩인지. 날마다 다르면 "3~4장"
+  const chapsOf = (p) => { const n = planOf(p).filter((d) => d.length).map((d) => new Set(d.map((x) => keyOf(x.b, x.c))).size), a = Math.min(...n), b = Math.max(...n); return a === b ? `${a}장` : `${a}~${b}장`; };
   const minsOf = (p) => (p.mins ??= Math.max(1, Math.round(planOf(p).flat().reduce((s, x) => s + strokesOf(x.b, x.c) * (x.v1 ? (x.v2 - x.v1 + 1) / BIBLE[x.b].c[x.c].length : 1), 0) / p.days / 300)));
   let chals = store.get('tt.chals', []);
   const viewDay = {};   // 챌린지마다 지금 보고 있는 날
@@ -1344,12 +1423,7 @@ function app(BIBLE) {
     for (let i = ch.days; i > 0; i--) if (!leftOn(ch, i) && doneDay(ch, i) === now) return i;
     return undone(ch)[0] || ch.days;
   }
-  // i일차를 쓴 날, 아직이면 오늘부터 하루에 하나씩 쓸 때의 날
-  function dateOf(ch, i) {
-    if (!leftOn(ch, i) && doneDay(ch, i)) return new Date(utcOf(doneDay(ch, i)));
-    const now = ymd(), d = dayNo(ch), wait = d > 0 && !leftOn(ch, d) ? 1 : 0;
-    return new Date(utcOf(now < ch.start ? ch.start : now) + (undone(ch).filter((x) => x < i).length + wait) * 864e5);
-  }
+  const dayText = (t) => t.split('-').slice(1).map(Number).join('월 ') + '일'; // '2026-12-08' -> 12월 8일
   const joinedOn = (ch) => new Set(Object.values(ch.done).filter(Boolean)); // 참여한 날짜들
   // 며칠 이어서 했는지. 오늘은 아직 안 했어도 됨
   function streakOf(ch) {
@@ -1415,72 +1489,56 @@ function app(BIBLE) {
     const ch = ctxChal();
     if (ch && !full && !leftOn(ch, ctx.d)) toast(`${ctx.d}일차 분량을 다 썼어요! 여기서 마쳐도 돼요.`);
   }
+  // 하루 분량을 '로마서 1장~4장, 시편 1편'처럼 묶어 적음
+  function rangeName(items) {
+    const runs = [];
+    for (const x of items) {
+      const r = runs[runs.length - 1], part = x.v1 && !x.all;
+      if (r && !part && !r.part && r.b === x.b && x.c === r.to + 1) r.to = x.c; else runs.push({ b: x.b, c: x.c, to: x.c, part, x });
+    }
+    return runs.map((r, i) => { const t = itemName(r.x) + (r.to > r.c ? `&NoBreak;~&NoBreak;${r.to + 1}${r.b === PSALMS ? '편' : '장'}` : ''); return i && runs[i - 1].b === r.b ? t.slice(BIBLE[r.b].n.length + 1) : t; }).join(', ');
+  }
   function bestText(ch, x) {
     const best = ch.min && store.get('tt.timed', {})[bestKey(x.b, x.c, ch.min)];
     return best ? `<br><small>최고 기록 ${best.left ? `${clock(best.left)} 남김` : `${best.chars.toLocaleString()}자`}</small>` : '';
   }
+  // '이사야, 미가 등 6권'처럼 어떤 성경인지 짧게 적음
+  const booksOf = (p) => { const b = [...new Set(planOf(p).flat().map((x) => x.b))].sort((i, j) => i - j).map((i) => BIBLE[i].n); return b.slice(0, 2).join(', ') + (b.length > 2 ? ` 등 ${b.length}권` : ''); };
   function chalCard(ch) {
     const plan = planOf(ch), today = dayNo(ch), d = viewDay[ch.id] ?? Math.max(1, today);
     const total = plan.reduce((s, x) => s + x.length, 0), n = doneN(ch);
-    const left = leftOn(ch, today), todo = (plan[today - 1] || []).filter((x) => !ch.done[x.k]);
-    const joined = joinedOn(ch).has(ymd()), more = left ? `${itemName(todo[0])}${left > 1 ? ` 외 ${left - 1}개` : ''}` : '';
+    const left = leftOn(ch, today);
+    const joined = joinedOn(ch).has(ymd());
     const ok = n === total || (today > 0 && (joined || !left));
-    const say = n === total ? '✓ 완주했어요!' : today < 1 ? `${1 - today}일 뒤에 시작해요` : !left ? '✓ 오늘 분량을 다 썼어요' : joined ? `✓ 오늘 참여했어요 · ${more} 남음` : `오늘 쓸 말씀 · ${more}`;
-    const head = `<div class="chal-head"><div class="row"><strong>${esc(ch.name)}</strong><span class="pct">${ch.min ? `타임 ${ch.min}분 · ` : ''}${n} / ${total}</span></div><div class="bar"><div style="width:${n / total * 100}%"></div></div><div class="desc${ok ? ' ok' : ''}">${say}</div></div>`;
+    const say = n === total ? '✓ 완주했어요!' : today < 1 ? `${1 - today}일 뒤에 시작해요` : !left ? '✓ 오늘 분량을 다 썼어요' : joined ? '✓ 오늘 참여했어요' : '';
+    const S = Object.values(SEASONS).find((x) => samePlan(ch, x)), P = ALL.find((x) => samePlan(ch, x)), art = artOf(ch);
+    const about = S ? S.say : P ? P.desc : booksOf(ch);
+    const pct = n && Math.max(1, Math.floor(n / total * 100)); // 한 장이라도 쓰면 1%부터
+    const dday = S && n < total && samePlan(ch, SEASONS[seasonOf(ymd())[0]]) ? `<b class="dday">${ddayOf(ymd())}</b>` : '';
+    const head = `<div class="chal-head"><div class="who"><span class="ring" style="--p:${pct}%" role="img" aria-label="${pct}% 완료" title="${n} / ${total}장"><i style="background-image:url(cards/s-${art}.jpg)"></i><b>${pct}%</b></span><div><strong>${esc(ch.name)}</strong>${dday}<div class="desc${say && ok ? ' ok' : ''}">${say || `${ch.min ? `타임 ${ch.min}분 · ` : ''}${about}`}</div></div></div></div>`;
     const id = `data-id="${ch.id}"`, w = Math.floor((d - 1) / 7) * 7 + 1; // w: 보고 있는 주의 첫날
-    const date = dateOf(ch, d);
     const cells = plan.slice(w - 1, w + 6).map((_, j) => {
       const i = w + j, ok = !leftOn(ch, i), now = i === today && n < total;
-      return `<button class="${ok ? ' done' : ''}${now ? ' now' : ''}" ${id} data-go="${i}" data-f="${i}" aria-pressed="${i === d}" aria-label="${i}일차${now ? ' 오늘' : ''}${ok ? ' 완료' : ''}">${now ? '오늘' : '일월화수목금토'[dateOf(ch, i).getUTCDay()]}<b>${ok ? '✓' : i}</b></button>`;
+      return `<button class="${ok ? ' done' : ''}${now ? ' now' : ''}" ${id} data-go="${i}" data-f="${i}" aria-pressed="${i === d}" aria-label="${i}일차${now ? ' 오늘' : ''}${ok ? ` ${dayText(doneDay(ch, i))} 완료` : ''}"><b>${ok ? '✓' : i}</b><small>${ok ? doneDay(ch, i).slice(5).split('-').map(Number).join('/') : now ? '오늘' : ''}</small></button>`;
     }).join('');
-    const firstLeft = plan[d - 1].find((x) => !ch.done[x.k]);
-    return `<div class="card">${head}
+    const items = plan[d - 1], left1 = leftOn(ch, d), next = items.find((x) => !ch.done[x.k]) || items[0]; // 누르면 아직 안 쓴 첫 장으로
+    const here = left1 && !timed && !finished && ctx && ctx.id === ch.id && ctx.d === d && items.some((x) => x.b === bpos.b && x.c === bpos.c);
+    return `<div class="card calm">${head}
+      <button class="todo" ${id} data-d="${d}" data-open="${keyOf(next.b, next.c)}" data-f="todo" data-ic="${left1 ? (ch.min ? 'timer' : 'pen') : 'again'}"><span><small>${[d === today && n < total ? '오늘의 말씀' : `${d}번째 말씀`, here ? '쓰는 중' : !left1 ? `${dayText(doneDay(ch, d))} 완료` : left1 < items.length ? `${items.length - left1} / ${items.length} 완료` : ''].filter(Boolean).join(' · ')}</small><b title="${rangeName(items)}">${rangeName(items)}</b>${S ? `<small>${noteOf(next)}</small>` : ''}${bestText(ch, next)}</span></button>
       <div class="week">${cells}</div>
-      <div class="row move"><button ${id} data-go="${w - 7}" data-f="prev" data-ic="left" aria-label="이전 주"${w <= 1 ? ' disabled' : ''}></button><span class="day">${d}일차 · ${date.getUTCMonth() + 1}월 ${date.getUTCDate()}일</span><button ${id} data-go="${w + 7}" data-f="next" data-ic="right" aria-label="다음 주"${w + 7 > ch.days ? ' disabled' : ''}></button></div>
-      <ul>${plan[d - 1].map((x) => { const here = !timed && ctx && ctx.id === ch.id && ctx.d === d && x.b === bpos.b && x.c === bpos.c; return `<li${here ? ' class="here"' : ''}><label class="ck"><input type="checkbox" ${id} data-k="${x.k}"${ch.done[x.k] ? ' checked' : ''}${ch.min ? ' disabled' : ''}><span>${itemName(x)}${bestText(ch, x)}</span></label><button${x === firstLeft ? ' class="primary"' : ''} ${id} data-d="${d}" data-ic="${ch.done[x.k] ? 'again' : ch.min ? 'timer' : 'pen'}" data-open="${keyOf(x.b, x.c)}">${here && !finished ? '쓰는 중' : ch.done[x.k] ? (ch.min ? '다시 도전' : '다시 쓰기') : ch.min ? '도전' : partial[saveKey(x.b, x.c)] ? '이어 쓰기' : '쓰기'}</button></li>`; }).join('')}</ul>
-      <div class="tail"><button ${id} data-act="share" data-f="share" data-ic="share">공유</button>${fb ? `<button ${id} data-inv data-ic="invite">초대</button>` : ''}<button ${id} data-act="drop" data-f="drop" data-ic="trash">삭제</button></div>${matesHtml(ch)}</div>`;
+      <div class="chal-foot">${ch.days > 7 ? `<button ${id} data-go="${w - 7}" data-f="prev" data-ic="left" aria-label="이전 날"${w <= 1 ? ' disabled' : ''}></button><span class="day">${w}~${Math.min(w + 6, ch.days)}일</span><button ${id} data-go="${w + 7}" data-f="next" data-ic="right" aria-label="다음 날"${w + 7 > ch.days ? ' disabled' : ''}></button>` : ''}<span class="spacer"></span><button ${id} data-act="share" data-f="share" data-ic="share" title="공유" aria-label="공유"></button>${fb ? `<button ${id} data-inv data-ic="invite" title="초대" aria-label="초대"></button>` : ''}<button ${id} data-act="drop" data-f="drop" data-ic="trash" title="삭제" aria-label="삭제"></button></div>${matesHtml(ch)}</div>`;
   }
 
-  // ── 참여 기록 ──
-  let logId = '', logMonth = 0; // 보고 있는 챌린지, 이번 달에서 몇 달 떨어졌는지
-  function openLog(id) {
-    logId = id; logMonth = 0; renderLog();
-    if (!$('#log').open) $('#log').showModal();
-  }
-  function renderLog() {
-    const ch = chals.find((x) => x.id === logId);
-    if (!ch) return $('#log').close();
-    const now = ymd(), [y, m] = now.split('-').map(Number), days = joinedOn(ch), plan = planOf(ch), whole = doneN(ch) === plan.flat().length;
-    const end = dateOf(ch, undone(ch).pop() || ch.days);
-    const first = new Date(Date.UTC(y, m - 1 + logMonth, 1)), len = new Date(Date.UTC(y, m + logMonth, 0)).getUTCDate();
-    let cells = '';
-    for (let d = 1; d <= len; d++) {
-      const t = strOf(first.getTime() + (d - 1) * 864e5), hit = days.has(t);
-      cells += `<span class="${hit ? 'in' : ''}${t === now ? ' today' : ''}"${d === 1 ? ` style="grid-column:${first.getUTCDay() + 1}"` : ''} title="${d}일${hit ? ' · 참여' : ''}">${d}</span>`;
-    }
-    $('#logTitle').textContent = ch.name;
-    $('#logBody').innerHTML = `<div class="big"><div class="stat"><b>${days.size}일</b><span>참여한 날</span></div><div class="stat"><b>${streakOf(ch)}일</b><span>연속 참여</span></div><div class="stat"><b>${undone(ch).length}일</b><span>남은 날</span></div></div>
-      <div class="cal-top"><button data-m="-1" data-ic="left" aria-label="이전 달"></button>${first.getUTCFullYear()}년 ${first.getUTCMonth() + 1}월<button data-m="1" data-ic="right" aria-label="다음 달"></button></div>
-      <div class="cal">${[...'일월화수목금토'].map((x) => `<small>${x}</small>`).join('')}${cells}</div>`;
-    $('#logEnd').textContent = whole ? '완주했어요!' : `${end.getUTCFullYear()}년 ${end.getUTCMonth() + 1}월 ${end.getUTCDate()}일쯤 끝나요`;
-  }
-  $('#logBody').addEventListener('click', (e) => {
-    const t = e.target.closest('button');
-    if (!t) return;
-    logMonth += +t.dataset.m; renderLog();
-    $(`#logBody [data-m="${t.dataset.m}"]`).focus();
-  });
   // 챌린지 삭제: 한 번 물어보고 지움
   let delId = '';
   function askDrop(id) {
     delId = id;
-    $('#dropText').textContent = `'${chals.find((ch) => ch.id === id).name}'의 진행 상황과 참여 기록이 지워져요. 지금까지 쓴 말씀은 그대로 남아요.`;
+    $('#dropText').textContent = `'${chals.find((ch) => ch.id === id).name}'의 진행 상황과 기록이 지워져요. 지금까지 쓴 말씀은 그대로 남아요.`;
     $('#drop').showModal();
   }
-  $('#logDrop').addEventListener('click', () => askDrop(logId));
   $('#dropNo').addEventListener('click', () => $('#drop').close());
   $('#dropYes').addEventListener('click', () => {
-    $('#drop').close(); $('#log').close();
+    $('#drop').close();
     const ch = chals.find((x) => x.id === delId);
     if (!ch) return;
     leaveCloud(ch);
@@ -1489,8 +1547,6 @@ function app(BIBLE) {
     if (ctx && ctx.id === delId) setCtx(null);
     renderWhere(); renderChal(); toast('챌린지를 삭제했어요.');
   });
-  $('#logClose').addEventListener('click', () => $('#log').close());
-  $('#logShare').addEventListener('click', () => openShare(logId));
 
   // ── 공유하기: 오늘 쓴 것을 그림 한 장으로 ──
   const SITE = 'haruhanjang-bible.web.app';
@@ -1584,32 +1640,43 @@ function app(BIBLE) {
 
   // 카드 디자인: { 이름, 글자 색, 사진(cards/ 안의 파일) 또는 바탕색, low: 글 아래에 비워 둘 높이(%) }
   const CARDS = {
-    window: { n: '창가 햇살', ink: '#43362a', img: 1 }, leaf: { n: '나뭇잎 그림자', ink: '#3d382f', img: 1 }, hanji: { n: '한지', ink: '#3f3626', img: 1 },
-    mist: { n: '안개 낀 산', ink: '#2f4143', img: 1, low: 34 }, dawn: { n: '새벽 산', ink: '#4a3a45', img: 1, low: 34 }, cloud: { n: '노을 구름', ink: '#33304a', img: 1 },
-    water: { n: '윤슬', ink: '#ffffff', img: 1 }, night: { n: '은하수', ink: '#f6f2e4', img: 1 }, black: { n: '검은 종이', ink: '#ede6d6', img: 1 },
+    window: { n: '창가 햇살', ink: '#43362a', img: 1, gift: 1 }, leaf: { n: '나뭇잎 그림자', ink: '#3d382f', img: 1, gift: 1 }, hanji: { n: '한지', ink: '#3f3626', img: 1, gift: 1 },
+    mist: { n: '안개 낀 산', ink: '#2f4143', img: 1, gift: 1, low: 34 }, dawn: { n: '새벽 산', ink: '#4a3a45', img: 1, low: 34 }, cloud: { n: '노을 구름', ink: '#33304a', img: 1, gift: 1 },
+    water: { n: '윤슬', ink: '#ffffff', img: 1, gift: 1 }, night: { n: '은하수', ink: '#f6f2e4', img: 1, gift: 1 }, black: { n: '검은 종이', ink: '#ede6d6', img: 1, gift: 1 },
     white: { n: '흰 여백', ink: '#222222', bg: () => '#ffffff' }, cream: { n: '크림', ink: '#4a4033', bg: () => '#f3ecdf' }, mine: { n: '내 대표 색', ink: '#ffffff', bg: () => palette(false).accent },
-    // 절기 말씀을 다 모으면 열리는 선물 디자인 (gift)
-    xmas: { n: '성탄', ink: '#f7f4e6', img: 1, gift: 1, low: 44 }, newyear: { n: '새해', ink: '#2f2b40', img: 1, gift: 1, low: 40 }, lent: { n: '사순절', ink: '#f8efe9', img: 1, gift: 1, low: 42 },
-    easter: { n: '부활', ink: '#37483f', img: 1, gift: 1, low: 40 }, pentecost: { n: '성령강림', ink: '#fff8ea', img: 1, gift: 1 }, thanks: { n: '감사', ink: '#4c3314', img: 1, gift: 1, low: 48 },
-    spring: { n: '봄', ink: '#5a3f47', img: 1, gift: 1 }, summer: { n: '여름', ink: '#123c52', img: 1, gift: 1, low: 38 }, autumn: { n: '가을', ink: '#4f2d14', img: 1, gift: 1 }, winter: { n: '겨울', ink: '#34464f', img: 1, gift: 1, low: 44 },
+    // gift: 챌린지를 완주하면 열리는 선물 디자인. tone: 절기 배너의 바탕색, on: 바탕 위 글자색(없으면 ink)
+    xmas: { n: '성탄', ink: '#f7f4e6', img: 1, tone: '#14292a', gift: 1, low: 44 }, newyear: { n: '새해', ink: '#2f2b40', img: 1, tone: '#3a3d60', on: '#fdf3ea', gift: 1, low: 40 }, lent: { n: '사순절', ink: '#f8efe9', img: 1, tone: '#31263e', gift: 1, low: 42 },
+    easter: { n: '부활', ink: '#37483f', img: 1, tone: '#eceedb', gift: 1, low: 40 }, pentecost: { n: '성령강림', ink: '#fff8ea', img: 1, tone: '#8f3a22', gift: 1 }, thanks: { n: '감사', ink: '#4c3314', img: 1, tone: '#f3dfb9', gift: 1, low: 48 },
+    spring: { n: '봄', ink: '#5a3f47', img: 1, tone: '#fbe8eb', gift: 1 }, summer: { n: '여름', ink: '#123c52', img: 1, tone: '#d6eaf1', gift: 1, low: 38 }, autumn: { n: '가을', ink: '#4f2d14', img: 1, tone: '#f6dcb3', gift: 1 }, winter: { n: '겨울', ink: '#34464f', img: 1, tone: '#e0e8ec', gift: 1, low: 44 },
   };
   const CARD_IDS = Object.keys(CARDS), picked = {}; // picked: 책갈피하지 않은 절을 공유할 때 고른 디자인
-  const styleOf = (k) => { const s = picked[k] || (marks[k] && marks[k].s); return Object.hasOwn(CARDS, s) ? s : CARD_IDS[[...k].reduce((n, ch) => n * 31 + ch.charCodeAt(0) >>> 0, 7) % 9]; };
+  const styleOf = (k) => { const s = picked[k] || (marks[k] && marks[k].s); if (Object.hasOwn(CARDS, s)) return s;
+    const pool = marks[k] ? CARD_IDS.slice(0, 9) : ['dawn', 'cream', ...CARD_IDS.filter((x) => got[x])]; // 예전 책갈피는 보던 디자인 그대로
+    return pool[[...k].reduce((n, ch) => n * 31 + ch.charCodeAt(0) >>> 0, 7) % pool.length];
+  };
+  // 챌린지마다 받는 카드. 직접 만든 챌린지는 검은 종이
+  const artOf = (p) => (Object.values(SEASONS).find((x) => samePlan(p, x)) || ALL.find((x) => samePlan(p, x)) || { art: 'black' }).art;
+  const isOpen = (s) => !CARDS[s].gift || !!got[s];
+  const wayTo = (s) => (s === 'black' ? '직접 만든 챌린지' : `${[...ALL, ...Object.values(SEASONS)].find((x) => x.art === s).name} 챌린지`);
+  // 절기 배너는 설정에서 고른 색과 상관없이 그림의 색을 씀
+  const toneOf = (s) => { const ink = CARDS[s].on || CARDS[s].ink; return `--raise:${CARDS[s].tone};--ink:${ink};--lift:${ink[1] > '9' ? 10 : 55}%`; }; // lift: 안쪽 칸을 밝히는 정도
   const cardBg = (s, small) => (CARDS[s].img ? `background-image:url(cards/${small ? 's-' : ''}${s}.jpg)` : `background-color:${CARDS[s].bg()}`);
   function setStyle(k, s) {
     if (isMarked(k)) { marks[k] = { ...marks[k], s, t: Date.now() }; saveMarks(); } else picked[k] = s;
   }
   // 디자인 고르는 줄. 고르면 done을 부름
   function cardPicker(box, k, done) {
-    box.innerHTML = CARD_IDS.filter((s) => !CARDS[s].gift || got[s] || s === styleOf(k)).map((s) => `<button data-s="${s}" aria-pressed="${s === styleOf(k)}"><i style="${cardBg(s, true)};color:${CARDS[s].ink}">가</i>${CARDS[s].n}</button>`).join('');
+    box.innerHTML = [...CARD_IDS].sort((a, b) => isOpen(b) - isOpen(a)).map((s) => `<button data-s="${s}"${isOpen(s) || s === styleOf(k) ? '' : ' class="shut"'} aria-pressed="${s === styleOf(k)}"><i style="${cardBg(s, true)};color:${CARDS[s].ink}">${isOpen(s) || s === styleOf(k) ? '가' : LOCK}</i>${CARDS[s].n}</button>`).join('');
     box.onclick = (e) => {
       const b = e.target.closest('button');
       if (!b) return;
+      if (b.classList.contains('shut')) return toast(`${wayTo(b.dataset.s)}를 완주하면 열려요.`);
       setStyle(k, b.dataset.s);
       for (const x of box.children) x.setAttribute('aria-pressed', x === b);
       done();
     };
   }
+  const LOCK = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="잠김"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   let decoKey = '';
   const drawDeco = () => { $('#decoCard').innerHTML = cardHtml(verseInfo(decoKey), styleOf(decoKey)); };
   function openDeco(k, fresh) { decoKey = k; $('#decoTitle').textContent = fresh ? '책갈피에 넣었어요' : '디자인 고르기'; $('#decoSub').hidden = !fresh; drawDeco(); cardPicker($('#decoPick'), k, () => { drawDeco(); renderMarks(); }); $('#deco').showModal(); }
@@ -1692,7 +1759,6 @@ function app(BIBLE) {
   }
 
   // 본문에서 오른쪽 클릭, 길게 누르기, 절 번호 누르기로 여는 메뉴
-  const TOUCH = window.matchMedia('(pointer: coarse)').matches;
   const HOW_MARK = TOUCH ? '필사하다가 마음에 남는 말씀을 길게 누르거나 절 번호를 눌러 보세요. 여기에 예쁜 카드로 모여요.' : '필사하다가 마음에 남는 말씀에서 마우스 오른쪽 버튼을 누르거나 절 번호를 눌러 보세요. 여기에 예쁜 카드로 모여요.';
   $('#markHint').textContent = TOUCH ? '말씀을 길게 누르면 책갈피할 수 있어요.' : '말씀에서 마우스 오른쪽 버튼을 누르면 책갈피할 수 있어요.';
   const vmenu = $('#vmenu');
@@ -1757,93 +1823,169 @@ function app(BIBLE) {
 
   const ended = (ch) => doneN(ch) === planOf(ch).flat().length;
   // ── 절기 추천 ──
-  // 절기마다 하루 한 장씩 쓰는 작은 챌린지(set), 다 모으면 주는 말씀 카드(art, verse)
+  // 절기마다 하루 한 장씩 쓰는 작은 챌린지(set, 쓰는 순서대로), 다 모으면 주는 말씀 카드(art, verse)
   const SEASONS = {
-    advent: { art: 'xmas', hb: '#12282a', light: 1, tag: '대림절', title: '성탄을 기다리며', say: '약속된 별을 따라 하루 한 장씩 걸어요.', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '22:8:6' },
-    xmas: { art: 'xmas', hb: '#12282a', light: 1, tag: '성탄절', title: '아기 예수님이 오셨어요', say: '가장 낮은 곳에 온 기쁜 소식을 써요.', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '41:1:14' },
-    newyear: { art: 'newyear', hb: '#34425f', light: 1, tag: '새해', title: '새해 첫 마음', say: '한 해의 첫 페이지를 말씀으로 열어요.', name: '새해 말씀 모으기', set: '0:0.5:0.18:0.18:89.19:2.20:2.22:42.39:5.49:2.65:20', verse: '22:42:19' },
-    lent: { art: 'lent', hb: '#2b2337', light: 1, tag: '사순절', title: '십자가로 가는 길', say: '조용히 걸음을 늦추고 말씀 곁에 머물러요.', name: '사순절 말씀 모으기', set: '22:52.39:3.39:15.42:9-10.42:12-13.44:4.49:1.57:11', verse: '22:52:5' },
-    holy: { art: 'lent', hb: '#2b2337', light: 1, tag: '고난주간', title: '예수님의 마지막 일주일', say: '예수님의 하루하루를 함께 따라가요.', name: '고난주간 말씀 모으기', set: '22:52.40:10-15', verse: '22:52:5' },
-    easter: { art: 'easter', hb: '#77805f', tag: '부활절', title: '다시 사신 예수님', say: '빈 무덤에서 시작된 새 아침을 써요.', name: '부활 말씀 모으기', set: '39:27.40:15.41:23.42:19-20.45:14.59:0', verse: '42:10:25' },
-    pentecost: { art: 'pentecost', hb: '#f5bf82', light: 1, tag: '성령강림절', title: '바람처럼 불꽃처럼', say: '마음을 다시 따뜻하게 데워 주는 말씀이에요.', name: '성령강림 말씀 모으기', set: '28:1.42:13.42:15.43:0-1.44:7.47:4', verse: '43:0:8' },
-    family: { art: 'spring', hb: '#f9dde0', tag: '가정의 달', title: '사랑하는 우리 집에', say: '가족을 떠올리며 한 장씩 써요.', name: '가정의 달 말씀 모으기', set: '0:1.7:0.18:126-127.45:12.48:4-5', verse: '45:12:7' },
-    harvest: { art: 'thanks', hb: '#c9954a', tag: '감사절', title: '감사가 익어가는 계절', say: '받은 은혜를 하나씩 세어 봐요.', name: '감사 말씀 모으기', set: '4:7.18:64.18:99.18:102.18:135.41:16.51:4', verse: '51:4:18' },
-    reform: { art: 'autumn', hb: '#d08a4a', tag: '종교개혁주일', title: '다시, 말씀으로', say: '오직 믿음으로 사는 길을 써 봐요.', name: '종교개혁 말씀 모으기', set: '34:1.44:0.44:2.47:1.48:1.54:2.57:10', verse: '44:0:17' },
-    spring: { art: 'spring', hb: '#f9dde0', tag: '봄', title: '새싹처럼 다시', say: '움트는 계절에 어울리는 말씀이에요.', name: '봄 말씀 모으기', set: '0:0.18:0.18:22.21:1.22:34.39:12.42:14', verse: '18:0:3' },
-    summer: { art: 'summer', hb: '#1f6f8c', tag: '여름', title: '잠시 쉬어 가는 여름', say: '지친 마음을 시원하게 적셔 주는 말씀이에요.', name: '여름 말씀 모으기', set: '10:18.18:45.18:61.18:120.22:39.39:10.40:5', verse: '39:10:28' },
-    autumn: { art: 'autumn', hb: '#d08a4a', tag: '가을', title: '깊어지는 가을', say: '천천히 생각에 잠기기 좋은 말씀이에요.', name: '가을 말씀 모으기', set: '18:7.18:18.18:89.20:2.24:2.41:14.49:3', verse: '20:2:11' },
-    winter: { art: 'winter', hb: '#8fa1a9', tag: '겨울', title: '마음이 따뜻해지는 겨울', say: '추운 날 품에 안고 싶은 말씀이에요.', name: '겨울 말씀 모으기', set: '18:26.18:33.18:90.22:42.42:13.46:3.61:3', verse: '22:42:2' },
+    advent: { art: 'xmas', hb: '#12282a', light: 1, tag: '대림절', title: '성탄을 기다리며', say: '예수님이 오시기까지의 이야기', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '22:8:6' },
+    xmas: { art: 'xmas', hb: '#12282a', light: 1, tag: '성탄절', title: '예수님이 태어나신 날', say: '예언부터 탄생까지, 성탄 이야기', name: '성탄 말씀 모으기', set: '22:6.22:8.22:10.32:4.38:2.39:0-1.41:0-1.42:0', verse: '41:1:14' },
+    newyear: { art: 'newyear', hb: '#34425f', light: 1, tag: '새해', title: '새해 첫 말씀', say: '한 해를 시작하며 쓰는 다섯 장', name: '새해 말씀 모으기', set: '5:0.18:89.22:42.49:2.65:20', verse: '22:42:19' },
+    epiphany: { art: 'winter', hb: '#8fa1a9', tag: '주현절', title: '빛으로 오신 예수님', say: '예수님이 누구신지 보여 주는 말씀', name: '주현절 말씀 모으기', set: '18:71.22:59.39:1.40:0.40:8.42:1.42:8.46:3', verse: '22:59:1' },
+    lent: { art: 'lent', hb: '#2b2337', light: 1, tag: '사순절', title: '성찰과 참회의 40일', say: '나를 돌아보고 십자가를 묵상하는 시간', name: '사순절 말씀 모으기', set: '18:50.22:57.39:3.39:15.41:14.42:10.42:12.44:4.49:1.57:11', verse: '18:50:10' },
+    holy: { art: 'lent', hb: '#2b2337', light: 1, tag: '고난주간', title: '예수님의 마지막 일주일', say: '종려주일부터 십자가까지, 하루 한 장', name: '고난주간 말씀 모으기', set: '40:10-12.22:52.40:13-14.18:129', verse: '22:52:5' },
+    easter: { art: 'easter', hb: '#77805f', tag: '부활절', title: '예수님이 살아나셨습니다', say: '빈 무덤에서 시작된 부활 이야기', name: '부활 말씀 모으기', set: '39:27.40:15.41:23.42:10.42:19-20.45:14.59:0', verse: '42:10:25' },
+    pentecost: { art: 'pentecost', hb: '#f5bf82', light: 1, tag: '성령강림절', title: '성령이 오셨습니다', say: '성령의 약속과 교회의 시작', name: '성령강림 말씀 모으기', set: '28:1.42:13.42:15.43:0-1.44:7.45:11.47:4.48:3.61:3', verse: '43:0:8' },
+    family: { art: 'spring', hb: '#f9dde0', tag: '가정의 달', title: '가족과 함께', say: '부부, 부모와 자녀, 그리고 사랑', name: '가정의 달 말씀 모으기', set: '0:1.7:0.18:126-127.45:12.48:4-5', verse: '45:12:7' },
+    harvest: { art: 'thanks', hb: '#c9954a', tag: '추수감사절', title: '범사에 감사하라', say: '한 해의 은혜를 돌아보는 말씀', name: '감사 말씀 모으기', set: '4:7.18:64.18:99.18:102.18:135.41:16.51:4', verse: '51:4:18' },
+    reform: { art: 'autumn', hb: '#d08a4a', tag: '종교개혁주일', title: '오직 믿음으로', say: '종교개혁의 바탕이 된 말씀', name: '종교개혁 말씀 모으기', set: '34:1.44:0.44:2.47:1.48:1.54:2.57:10', verse: '44:0:17' },
+    creation: { art: 'summer', hb: '#1f6f8c', tag: '창조절', title: '보시기에 좋았더라', say: '하나님이 지으신 세상 이야기', name: '창조절 말씀 모으기', set: '0:0-1.17:37.18:7.18:18.18:103.50:0', verse: '18:18:1' },
+    rest: { art: 'summer', hb: '#1f6f8c', tag: '창조절', title: '내가 너희를 쉬게 하리라', say: '지친 여름, 쉼이 되는 말씀', name: '쉼의 말씀 모으기', set: '10:18.18:45.18:61.18:120.22:39.39:10.40:3', verse: '39:10:28' },
+    kingdom: { art: 'autumn', hb: '#d08a4a', tag: '왕국절', title: '이미 시작된 하나님 나라', say: '예수님이 가르쳐 주신 하나님 나라', name: '왕국절 말씀 모으기', set: '18:144.39:4-6.39:12.41:13.44:13', verse: '39:5:33' },
+    hope: { art: 'winter', hb: '#8fa1a9', tag: '왕국절', title: '완성될 하나님 나라', say: '다시 오실 예수님과 새 하늘, 새 땅', name: '소망의 말씀 모으기', set: '18:95.22:64.26:6.39:24.45:14.60:2.65:20-21', verse: '65:20:4' },
   };
-  for (const x of Object.values(SEASONS)) { const list = parseSet(x.set)[0]; Object.assign(x, { from: list[0][0], to: list[list.length - 1][0], days: list.length }); }
-  // 오늘이 어느 절기인지. [이름, 절기의 날(없으면 '')]
+  for (const x of Object.values(SEASONS)) { const list = parseSet(x.set)[0], books = list.map(([b]) => b); Object.assign(x, { from: Math.min(...books), to: Math.max(...books), days: list.length }); }
+  // 절기 말씀 한 줄 소개. 절기의 set을 바꾸면 여기도 맞춤
+  const NOTES = {
+    '0:0': '천지창조', '0:1': '아담과 하와, 첫 가정',
+    '4:7': '광야에서 먹이신 은혜를 기억하라',
+    '5:0': '강하고 담대하라',
+    '7:0': '나오미 곁을 떠나지 않은 룻',
+    '10:18': '지친 엘리야를 먹이고 쉬게 하신 하나님',
+    '17:37': '하나님이 욥에게 물으시다',
+    '18:7': '주의 이름이 온 땅에 아름답습니다', '18:18': '하늘이 하나님의 영광을 선포하고', '18:45': '하나님은 우리의 피난처', '18:50': '다윗의 회개 기도', '18:61': '나의 영혼이 잠잠히 하나님만 바람이여', '18:64': '땅을 돌보시고 풍성하게 하시는 하나님', '18:71': '온 세상이 섬길 의로운 왕', '18:89': '우리 날을 세는 지혜', '18:95': '온 땅이여 여호와께 노래하라', '18:99': '감사함으로 그 문에 들어가며', '18:102': '그 모든 은택을 잊지 말라', '18:103': '하늘과 바다와 동물을 돌보시는 하나님', '18:120': '나의 도움이 어디서 올까', '18:126': '여호와께서 집을 세우지 않으시면', '18:127': '여호와를 경외하는 가정의 복', '18:129': '파수꾼이 아침을 기다림보다 더', '18:135': '그 인자하심이 영원함이로다', '18:144': '주의 나라는 영원한 나라',
+    '22:6': '임마누엘의 약속', '22:8': '한 아기가 우리에게 났고', '22:10': '이새의 줄기에서 날 싹', '22:39': '새 힘을 주시는 하나님', '22:42': '보라 내가 새 일을 행하리니', '22:52': '고난받는 종', '22:57': '하나님이 기뻐하시는 금식', '22:59': '일어나라 빛을 발하라', '22:64': '새 하늘과 새 땅의 약속',
+    '26:6': '영원한 나라를 받으신 인자',
+    '28:1': '내 신을 만민에게 부어 주리니',
+    '32:4': '베들레헴에서 나실 통치자',
+    '34:1': '의인은 믿음으로 살리라',
+    '38:2': '길을 예비할 사자',
+    '39:0': '예수님의 족보와 탄생', '39:1': '동방박사의 방문', '39:3': '광야에서 받으신 시험', '39:4': '산상수훈 · 팔복', '39:5': '산상수훈 · 주기도문', '39:6': '산상수훈 · 반석 위에 지은 집', '39:10': '수고하고 무거운 짐 진 자들아', '39:12': '씨 뿌리는 자와 천국 비유', '39:15': '베드로의 고백과 자기 십자가', '39:24': '열 처녀, 달란트, 양과 염소', '39:27': '빈 무덤과 지상명령',
+    '40:0': '세례받으시고 사역을 시작하시다', '40:3': '풍랑을 잔잔하게 하시다', '40:8': '산 위에서 변화되신 예수님', '40:10': '예루살렘에 들어가시다', '40:11': '성전에서 가르치시다', '40:12': '깨어 있으라', '40:13': '마지막 만찬과 겟세마네', '40:14': '십자가에 못 박히시다', '40:15': '무덤을 찾아간 여인들',
+    '41:0': '마리아에게 전해진 소식', '41:1': '예수님의 탄생과 목자들', '41:13': '하나님 나라의 큰 잔치', '41:14': '돌아온 탕자', '41:16': '돌아와 감사한 한 사람', '41:23': '엠마오로 가던 두 제자',
+    '42:0': '말씀이 육신이 되어', '42:1': '물을 포도주로 바꾸시다', '42:8': '눈을 뜬 맹인', '42:10': '나사로를 살리시다', '42:12': '제자들의 발을 씻기시다', '42:13': '보혜사 성령을 약속하시다', '42:15': '성령이 하시는 일', '42:19': '막달라 마리아와 도마', '42:20': '네가 나를 사랑하느냐',
+    '43:0': '승천, 그리고 기다림', '43:1': '오순절에 오신 성령',
+    '44:0': '복음은 하나님의 능력', '44:2': '믿음으로 의롭다 하심', '44:4': '우리를 위해 죽으신 사랑', '44:7': '성령 안에 있는 생명', '44:13': '하나님 나라는 의와 평강과 희락',
+    '45:11': '은사는 여러 가지, 성령은 하나', '45:12': '사랑은 오래 참고', '45:14': '부활의 소망',
+    '46:3': '질그릇에 담긴 보배',
+    '47:1': '율법이 아니라 믿음으로', '47:4': '성령의 열매',
+    '48:1': '은혜로 받은 구원', '48:3': '성령이 하나 되게 하신 것', '48:4': '빛의 자녀, 남편과 아내', '48:5': '부모와 자녀, 하나님의 전신갑주',
+    '49:1': '자기를 낮추신 예수님', '49:2': '푯대를 향하여',
+    '50:0': '만물보다 먼저 계신 예수님',
+    '51:4': '항상 기뻐하라, 범사에 감사하라',
+    '54:2': '모든 성경은 하나님의 감동으로',
+    '57:10': '믿음으로 산 사람들', '57:11': '예수를 바라보자',
+    '59:0': '산 소망',
+    '60:2': '주의 날을 기다리는 삶',
+    '61:3': '하나님은 사랑이시라',
+    '65:20': '눈물을 닦아 주시는 하나님', '65:21': '내가 속히 오리라',
+  };
+  const noteOf = (x) => NOTES[`${x.b}:${x.c}`] || '';
+  // 교회력: 대림절, 성탄절, 주현절, 사순절, 부활절, 성령강림절, 창조절(7월 첫 주일부터), 왕국절(9월 첫 주일부터)
+  const MOVED_PENTECOST = { 2027: '2027-05-23' }; // 교회 일정 때문에 부활절 50일째가 아닌 주일에 지키는 해
+  // 오늘이 어느 절기인지. [이름, 다가오는 절기의 날(없으면 비움)]
   function seasonOf(day) {
     const t = utcOf(day), y = +day.slice(0, 4), D = 864e5, at = (m, d) => Date.UTC(y, m - 1, d);
     const sunday = (u) => u + (7 - new Date(u).getUTCDay()) % 7 * D; // 그날이나 그다음 첫 일요일
     const g = y % 19, c = Math.floor(y / 100), h = (c - Math.floor(c / 4) - Math.floor((8 * c + 13) / 25) + 19 * g + 15) % 30; // 부활절 계산
     const i = h - Math.floor(h / 28) * (1 - Math.floor(29 / (h + 1)) * Math.floor((21 - g) / 11)), j = (y + Math.floor(y / 4) + i + 2 - c + Math.floor(c / 4)) % 7, l = i - j;
     const em = 3 + Math.floor((l + 40) / 44), E = at(em, l + 28 - 31 * Math.floor(em / 4));
-    const july = sunday(at(7, 1)), nov = sunday(at(11, 15)), oct = sunday(at(10, 25));
-    const on = (a, b) => t >= a && t <= b;
-    if (on(sunday(at(11, 27)), at(12, 24))) return ['advent', at(12, 25)];
-    if (on(at(12, 25), at(12, 31))) return ['xmas', ''];
-    if (on(at(1, 1), at(1, 20))) return ['newyear', ''];
-    if (on(E - 46 * D, E - 8 * D)) return ['lent', E];
-    if (on(E - 7 * D, E - D)) return ['holy', E];
-    if (on(E, E + 20 * D)) return ['easter', ''];
-    if (on(E + 46 * D, E + 55 * D)) return ['pentecost', t < E + 49 * D ? E + 49 * D : ''];
-    if (on(at(5, 1), at(5, 31))) return ['family', ''];
-    if (on(july - 6 * D, july + 6 * D)) return ['harvest', t < july ? july : ''];
-    if (on(oct - 6 * D, oct)) return ['reform', t < oct ? oct : ''];
-    if (on(nov - 14 * D, nov + 6 * D)) return ['harvest', t < nov ? nov : ''];
-    const m = +day.slice(5, 7);
-    return [m < 3 || m > 11 ? 'winter' : m < 6 ? 'spring' : m < 9 ? 'summer' : 'autumn', ''];
+    const P = MOVED_PENTECOST[y] ? utcOf(MOVED_PENTECOST[y]) : E + 49 * D; // 성령강림주일
+    const july = sunday(at(7, 1)), sept = sunday(at(9, 1)), reform = sunday(at(10, 25)), thanks = reform - 7 * D; // 창조절, 왕국절, 종교개혁주일, 추수감사주일
+    // 위에서부터 그 절기가 끝나는 날을 보고 처음 걸리는 것
+    return [
+      [at(1, 5), 'newyear'], [E - 47 * D, 'epiphany'], [E - 8 * D, 'lent', E], [E - D, 'holy', E], [at(4, 30), 'easter', E],
+      [P - 4 * D, 'family'], [july - D, 'pentecost', P], [at(7, 31), 'creation'], [sept - D, 'rest'],
+      [thanks - 14 * D, 'kingdom'], [thanks, 'harvest', thanks], [reform, 'reform', reform], [sunday(at(11, 27)) - D, 'hope'],
+      [at(12, 24), 'advent', at(12, 25)], [at(12, 31), 'xmas', at(12, 25)],
+    ].find(([end]) => t <= end).slice(1).map((x) => (typeof x === 'number' && x < t ? '' : x));
   }
   const whole = (ch) => doneN(ch) >= planOf(ch).flat().length;
+  // 절기의 날까지 며칠 남았는지. 지났으면 다음 절기까지
+  function ddayOf(today) {
+    const now = utcOf(today);
+    let [key, goal] = seasonOf(today);
+    if (!goal) {
+      const tag = SEASONS[key].tag;
+      goal = now;
+      do { goal += 864e5; [key] = seasonOf(strOf(goal)); } while (SEASONS[key].tag === tag || key === 'family');
+      if (key === 'pentecost' || key === 'harvest') goal = seasonOf(strOf(goal))[1];
+    }
+    const left = Math.round((goal - now) / 864e5);
+    return left ? `D-${left}` : 'D-Day';
+  }
   function renderSeason() {
-    // 다 모은 절기의 카드 디자인을 열어 둠 (챌린지를 지워도 남음)
-    let fresh = false;
-    for (const x of Object.values(SEASONS)) if (!got[x.art] && chals.some((ch) => samePlan(ch, x) && whole(ch))) { got[x.art] = Date.now(); fresh = true; }
-    if (fresh) { store.set('tt.got', got); changed(3000); }
-    const today = ymd(), [key, goal] = seasonOf(today), S = SEASONS[key];
-    const ch = chals.find((x) => samePlan(x, S) && utcOf(today) - utcOf(x.start) < 150 * 864e5); // 지난해 것은 빼고
-    const plan = planOf(ch || S), n = ch ? doneN(ch) : 0, all = !!ch && whole(ch), wrote = !!ch && joinedOn(ch).has(today);
-    const d = ch ? plan.findIndex((p) => p.some((x) => !ch.done[x.k])) : 0, x = all ? null : plan[d][0];
-    const left = goal ? Math.round((goal - utcOf(today)) / 864e5) : 0;
-    const goalName = { advent: '성탄절', lent: '부활절', holy: '부활절' }[key] || S.tag;
-    const mission = all
-      ? `<strong>모두 모았어요!</strong><small>${S.days}개의 말씀을 마음에 담았어요. 선물 카드를 열어 보세요.</small><button class="go primary" data-ic="heart" data-gift>선물 카드 보기</button>`
-      : wrote
-        ? `<strong>오늘 말씀을 썼어요</strong><small>내일은 ${itemName(x)}이에요.</small><button class="go" data-ic="pen" data-next="${d + 1}">${itemName(x)} 미리 쓰기</button>`
-        : `<strong>${itemName(x)}</strong><small>${d + 1}번째 말씀 · ${Math.max(1, Math.round(strokesOf(x.b, x.c) / 300))}분쯤</small><button class="go primary" data-ic="pen" data-next="${d + 1}">${ch ? (partial[saveKey(x.b, x.c)] ? '이어 쓰기' : '오늘 말씀 쓰기') : '오늘부터 시작하기'}</button>`;
-    $('#season').innerHTML = `<div class="hero" style="--img:url(cards/w-${S.art}.jpg);--hb:${S.hb};color:${S.light ? '#fff' : CARDS[S.art].ink}">
-      <div${S.light ? ' style="text-shadow:0 1px 10px rgba(0,0,0,.45)"' : ''}><p>${S.tag}${left ? ` · ${goalName}까지 ${left}일` : ''}</p><h2>${S.title}</h2><p>${S.say}</p></div>
-      <div class="hero-cards"><div><h3>오늘의 말씀<span>${wrote || all ? '완료' : '0 / 1'}</span></h3>${mission}</div>
-      <div><h3>${S.name}<span>${n} / ${S.days}</span></h3><div class="stamps">${plan.map((p, i) => { const ok = !!ch && p.every((y) => ch.done[y.k]); return `<i class="${ok ? 'on' : i === d && !all ? 'next' : ''}" title="${itemName(p[0])}"${ok ? ` style="background-image:url(cards/s-${S.art}.jpg)" role="img" aria-label="${i + 1}번째 완료"` : ''}>${ok ? '' : i + 1}</i>`; }).join('')}<button data-gift style="background-image:url(cards/s-${S.art}.jpg) !important" aria-label="선물 카드"${all ? '' : ' disabled'}></button></div><p class="tip">${all ? '받은 디자인은 책갈피 카드에도 쓸 수 있어요.' : `${S.days}개를 모두 쓰면 ${CARDS[S.art].n} 말씀 카드를 선물로 드려요.`}</p></div></div></div>`;
+    // 완주한 챌린지의 카드 디자인을 열어 둠 (챌린지를 지워도 남음)
+    let fresh = '';
+    for (const ch of chals) if (!got[artOf(ch)] && whole(ch)) { fresh = artOf(ch); got[fresh] = Date.now(); }
+    if (fresh) { store.set('tt.got', got); changed(3000); toast(`${CARDS[fresh].n} 카드를 선물로 받았어요! 책갈피에서 쓸 수 있어요.`); }
+    const today = ymd(), S = SEASONS[seasonOf(today)[0]], ch = seasonChal(S);
+    const plan = planOf(ch || S), n = ch ? doneN(ch) : 0, all = !!ch && whole(ch), card = CARDS[S.art].n;
+    const x = plan.flat().find((y) => !ch || !ch.done[y.k]);
+    const go = all ? '선물 카드 보기' : !ch ? '참여하기' : joinedOn(ch).has(today) ? `${itemName(x)} 미리 쓰기` : partial[saveKey(x.b, x.c)] ? `${itemName(x)} 이어 쓰기` : `${itemName(x)} 쓰기`;
+    $('#season').innerHTML = `<div class="hero tone" style="${toneOf(S.art)};--img:url(cards/w-${S.art}.jpg);--hb:${S.hb}${/lent|easter/.test(S.art) ? ';--y:80%' : ''};color:${S.light ? '#fff' : CARDS[S.art].ink}${S.light ? ';text-shadow:0 1px 10px rgba(0,0,0,.45)' : ''}">
+      <p>${S.tag}<b class="dday">${ddayOf(today)}</b></p><h2>${S.title}</h2><p>${S.say}</p><p>${all ? `${card} 카드를 선물로 받았어요!` : `${n ? `${S.days - n}장 더` : `${S.days}장을 다`} 쓰면 ${card} 카드를 선물로 드려요.`}</p>
+      <button class="primary" data-ic="${all ? 'heart' : 'pen'}">${go}</button></div>`;
   }
   $('#season').addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const S = SEASONS[seasonOf(ymd())[0]], ch = chals.find((x) => samePlan(x, S) && utcOf(ymd()) - utcOf(x.start) < 150 * 864e5);
-    if ('gift' in b.dataset) { if (!isMarked(S.verse)) picked[S.verse] = S.art; return openCard(S.verse); }
-    if (!b.dataset.next) return;
-    if (!ch) return beginChal(S, ymd());
-    const d = +b.dataset.next, x = planOf(ch)[d - 1].find((y) => !ch.done[y.k]);
-    if (x) startWrite(x.b, x.c, { id: ch.id, d });
+    if (!e.target.closest('button')) return;
+    const S = SEASONS[seasonOf(ymd())[0]], ch = seasonChal(S);
+    if (!ch) return askJoin(S);
+    if (whole(ch)) {
+      if (!isMarked(S.verse)) picked[S.verse] = S.art;
+      return openCard(S.verse);
+    }
+    const d = planOf(ch).findIndex((p) => p.some((y) => !ch.done[y.k])), x = planOf(ch)[d].find((y) => !ch.done[y.k]);
+    startWrite(x.b, x.c, { id: ch.id, d: d + 1 });
   });
+  // 절기 챌린지는 그 절기가 끝나고 일주일이 지나면 화면에서 감춤 (기록은 지우지 않음)
+  const thisYear = (ch) => utcOf(ymd()) - utcOf(ch.start) < 150 * 864e5; // 지난해 것은 빼고
+  const seasonChal = (S) => chals.find((ch) => samePlan(ch, S) && thisYear(ch));
+  function live(ch) {
+    if (!Object.values(SEASONS).some((S) => samePlan(ch, S)) || ended(ch) || Date.now() - (ch.joined || 0) < 7 * 864e5) return true;
+    return thisYear(ch) && [0, 1, 2, 3, 4, 5, 6, 7].some((n) => samePlan(ch, SEASONS[seasonOf(strOf(utcOf(ymd()) - n * 864e5))[0]]));
+  }
 
+  // 옆으로 넘길 챌린지가 있을 때만 화살표를 보임
+  function mineArrows() {
+    const m = $('#chalMine'), end = m.scrollWidth - m.clientWidth, [a, b] = $('#mineMove').children;
+    $('#mineMove').hidden = end < 2; a.disabled = m.scrollLeft < 2; b.disabled = m.scrollLeft > end - 2;
+  }
+  $('#chalMine').addEventListener('scroll', mineArrows);
+  new ResizeObserver(mineArrows).observe($('#chalMine'));
+  $('#mineMove').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) $('#chalMine').scrollBy({ left: b.dataset.ic === 'left' ? -318 : 318, behavior: 'smooth' }); });
   function renderChal() {
     renderSeason();
-    $('#mineBox').hidden = !chals.length;
-    $('#chalMine').innerHTML = chals.map(chalCard).join('');
-    $('#menu a[href="#challenge"]').classList.toggle('dot', chals.some((ch) => leftOn(ch, dayNo(ch)) > 0));
-    $('#addList').innerHTML = ALL.map(presetBtn).join('');
-    $('#logList').hidden = !chals.length;
-    $('#logList').innerHTML = `<h3>챌린지 기록</h3>${chals.map((ch) => `<button class="log-row" data-ic="cal" data-log="${ch.id}">${esc(ch.name)}<span>${joinedOn(ch).size}일 참여 · ${streakOf(ch)}일 연속</span></button>`).join('')}`;
+    const mine = chals.filter((ch) => (ended(ch) ? lastDay(ch) === ymd() : live(ch))); // 완주한 챌린지는 다음 날부터 내 기록에서만 보임
+    $('#mineBox').hidden = !mine.length;
+    $('#chalMine').innerHTML = mine.map(chalCard).join('');
+    mineArrows();
+    renderRecord();
+    $('#menu a[href="#challenge"]').classList.toggle('dot', chals.some((ch) => live(ch) && leftOn(ch, dayNo(ch)) > 0));
+    const S = SEASONS[seasonOf(ymd())[0]]; // 지금 절기의 챌린지를 맨 앞에
+    $('#addList').innerHTML = [{ ...S, season: true, img: `w-${S.art}`, desc: S.say }, ...ALL].map(presetBtn).join('');
   }
+  // ── 내 기록: 완료한 챌린지와 쓴 기간 ──
+  const lastDay = (ch) => [...joinedOn(ch)].sort().pop() || '';
+  function renderRecord() {
+    const list = chals.filter(ended).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
+    $('#recSub').textContent = `챌린지 ${list.length}개 완료 · 지금까지 쓴 말씀 ${countDone().toLocaleString()}장`;
+    $('#recList').innerHTML = list.map((ch) => {
+      const a = [...joinedOn(ch)].sort()[0], b = lastDay(ch), y = (t) => `${+t.slice(0, 4)}년 `;
+      const S = Object.values(SEASONS).find((x) => samePlan(ch, x)), P = ALL.find((x) => samePlan(ch, x));
+      const id = `data-id="${ch.id}"`, n = new Set(planOf(ch).flat().map((x) => keyOf(x.b, x.c))).size;
+      return `<div class="card"><div class="rec"><i style="background-image:url(cards/${S ? `s-${S.art}` : P ? P.img : 's-hanji'}.jpg)"></i><div><strong>${esc(ch.name)}</strong><p>${y(a)}${dayText(a)}${a === b ? '' : ` ~ ${y(a) === y(b) ? '' : y(b)}${dayText(b)}`}</p><small>${joinedOn(ch).size}일 참여 · ${n}장${ch.min ? ` · 타임 ${ch.min}분` : ''}</small></div></div>
+        <div class="tail"><button ${id} data-act="share" data-ic="share">공유</button><button ${id} data-act="drop" data-ic="trash">삭제</button></div>${matesHtml(ch)}</div>`;
+    }).join('') || '<p class="none">아직 완료한 챌린지가 없어요.</p><button class="primary" data-ic="flag" data-go>챌린지 보러 가기</button>';
+  }
+  $('#recList').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if ('go' in b.dataset) return goPage('challenge');
+    if (b.dataset.act === 'share') openShare(b.dataset.id); else askDrop(b.dataset.id);
+  });
   const samePlan = (a, b) => a.from === b.from && a.to === b.to && a.days === b.days && !!a.psalms === !!b.psalms && (a.set || '') === (b.set || '') && !a.min;
   function presetBtn(p) {
-    const on = chals.some((ch) => samePlan(ch, p) && !ended(ch)); // 끝난 것은 다시 고를 수 있음
-    return `<button class="preset" data-preset="${ALL.indexOf(p)}"${on ? ' disabled' : ''}><i style="background-image:url(cards/${p.img}.jpg)"></i><strong>${p.name}</strong><span>${p.desc}</span><small>${p.has}</small><span class="len" data-ic="${on ? 'check' : 'cal'}" title="1분에 300타로 칠 때">${on ? '하는 중' : `<b>${p.days}일</b>하루 ${minsOf(p)}분쯤`}</span></button>`;
+    const same = chals.filter((ch) => samePlan(ch, p) && (!p.season || thisYear(ch)));
+    const on = same.some((ch) => !ended(ch)) ? '진행 중' : p.season && same.length ? '완료' : ''; // 끝난 것은 다시 고를 수 있음 (절기는 한 해에 한 번)
+    return `<button class="preset calm" data-preset="${p.season ? 'season' : ALL.indexOf(p)}"${on ? ' disabled' : ''}><i style="background-image:url(cards/${p.img}.jpg)"></i>${p.season ? `<b class="dday">${ddayOf(ymd())}</b>` : ''}<strong>${p.name}</strong><span>${p.desc}</span><small>${booksOf(p)}</small><span class="len" data-ic="${on ? 'check' : 'cal'}" title="1분에 300타로 칠 때">${on || `<b>${p.days}일</b>· 하루 ${chapsOf(p)} (약 ${minsOf(p)}분)`}</span></button>`;
   }
   function addChal({ name, from, to, days, psalms = false, set, min }, start, cid) {
     const ch = { id: cid || Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ...(cid && { cid }), name, from, to, days, psalms, ...(set && { set }), ...(min && { min }), start, done: {}, joined: Date.now(), t: Date.now() };
@@ -1882,7 +2024,6 @@ function app(BIBLE) {
   $('#gotoClose').addEventListener('click', () => $('#goto').close());
 
   // ── 푸터 ──
-  $('#logList').addEventListener('click', (e) => { const t = e.target.closest('[data-log]'); if (t) openLog(t.dataset.log); });
   $('#footShare').addEventListener('click', async () => {
     const url = `https://${SITE}/`;
     if (navigator.share) return navigator.share({ title: '하루한장 성경 필사', text: '하루 한 장, 말씀을 따라 써요.', url }).catch(() => {});
@@ -1939,6 +2080,28 @@ function app(BIBLE) {
     if (c) $(`#chaps [data-c="${c}"]`).focus({ preventScroll: true });
   });
   // 만들자마자 첫날 말씀 쓰기로
+  // 챌린지 전체 범위. 여러 권을 통째로 쓰면 한 줄로 묶음
+  function scopeOf(p) {
+    const books = new Map();
+    for (const x of planOf(p).flat()) books.set(x.b, (books.get(x.b) || new Set()).add(x.c));
+    const bs = [...books.keys()].sort((a, b) => a - b), last = bs[bs.length - 1];
+    if (bs.length > 3 && last - bs[0] === bs.length - 1 && bs.every((b) => books.get(b).size === BIBLE[b].c.length)) return [[`${BIBLE[bs[0]].n} ~ ${BIBLE[last].n}`, `${bs.length}권 전체`]];
+    return bs.map((b) => [BIBLE[b].n, rangeName([...books.get(b)].sort((i, j) => i - j).map((c) => ({ b, c }))).slice(BIBLE[b].n.length + 1)]);
+  }
+  let joining = null;
+  function askJoin(p) {
+    const n = new Set(planOf(p).flat().map((x) => keyOf(x.b, x.c))).size, end = strOf(utcOf(ymd()) + (p.days - 1) * 864e5);
+    joining = p;
+    $('#joinPic').style.backgroundImage = `url(cards/${p.img || `w-${p.art}`}.jpg)`;
+    $('#joinName').textContent = p.name; $('#joinDesc').textContent = p.desc || p.say;
+    $('#joinSum').innerHTML = [['기간', `${p.days}일`], ['하루', chapsOf(p)], ['모두', `${n.toLocaleString()}장`]]
+      .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+    $('#joinList').innerHTML = scopeOf(p).map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+    $('#joinNote').innerHTML = `오늘 시작하면 ${end.slice(0, 4) === ymd().slice(0, 4) ? '' : `${end.slice(0, 4)}년 `}${dayText(end)}까지, 하루 약 ${minsOf(p)}분<br>완주 선물: ${CARDS[p.art].n} 카드`;
+    $('#join').showModal(); $('#join').scrollTop = 0;
+  }
+  $('#joinNo').addEventListener('click', () => $('#join').close());
+  $('#joinYes').addEventListener('click', () => { $('#join').close(); beginChal(joining, ymd()); });
   function beginChal(p, start) {
     const ch = addChal(p, start), d = dayNo(ch);
     $('#add').close();
@@ -1965,7 +2128,7 @@ function app(BIBLE) {
     if (!t) return;
     const { id, go, open, preset, inv, d, f, act } = t.dataset;
     if (inv !== undefined) return shareChal(id);
-    if (preset) return beginChal(ALL[preset], ymd());
+    if (preset) return askJoin(preset === 'season' ? SEASONS[seasonOf(ymd())[0]] : ALL[preset]);
     if (open) { const [b, c] = open.split(':').map(Number); return startWrite(b, c, { id, d: +d }); }
     if (act === 'share') return openShare(id);
     if (act === 'drop') return askDrop(id);
@@ -1975,14 +2138,6 @@ function app(BIBLE) {
     // 다시 그려도 누르던 버튼에 초점이 남게
     const again = $(`#pg-challenge button[data-id="${id}"][data-f="${f}"]`) || $(`#pg-challenge button[data-id="${id}"][data-act="share"]`);
     if (again) again.focus({ preventScroll: true });
-  });
-  $('#pg-challenge').addEventListener('change', (e) => {
-    const { id, k } = e.target.dataset;
-    if (!k) return;
-    const ch = chals.find((x) => x.id === id);
-    ch.done[k] = e.target.checked ? ymd() : 0; ch.t = Date.now();
-    saveChals(); renderChal(); renderWhere();
-    $(`#pg-challenge input[data-id="${id}"][data-k="${k}"]`).focus({ preventScroll: true });
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) renderChal(); }); // 날짜가 바뀌었을 수 있음
 
@@ -2060,7 +2215,7 @@ function app(BIBLE) {
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
     if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);
-    renderWhere(); renderRecords(); renderChal(); renderMe();
+    renderWhere(); renderChal(); renderMe();
     if (page === 'mark') renderMarks();
     if (page === 'write') renderBoard(); // 다른 기기에서 넣은 책갈피도 본문에 표시
   }
@@ -2418,12 +2573,13 @@ function app(BIBLE) {
   applyOpt();
   if (opt.font !== 'batang') applyFont();
   // 따라 쓰던 챌린지가 있으면 오늘 쓸 장을 펼쳐 둠. 쓰다 만 장이 있으면 그대로
+  if (ctxChal() && !live(ctxChal())) setCtx(null); // 지난 절기 챌린지에서는 빠져나옴
   const mine = ctxChal(), at = saveKey(bpos.b, bpos.c);
   if (mine && (mine.min || !partial[at])) {
     const d = dayNo(mine), x = (planOf(mine)[d - 1] || []).find((y) => !mine.done[y.k]);
     if (x) { setCtx({ id: mine.id, d }); bpos = { b: x.b, c: x.c }; }
   }
-  openChapter(bpos.b, bpos.c, mine && leftOn(mine, ctx.d) ? mine.min : 0); renderChal(); renderRecords();
+  openChapter(bpos.b, bpos.c, mine && leftOn(mine, ctx.d) ? mine.min : 0); renderChal();
   if (!location.hash) history.replaceState(null, '', `#${firstPage()}`); // 뒤로 가기로 같은 페이지에 돌아오게
   showPage(pageOf() || firstPage());
   if (store.get('tt.ver', 'krv') === 'web') setVer('web'); else $('#verSel').value = 'krv';

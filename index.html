@@ -289,6 +289,16 @@
   #recList:has(.card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
   #recList .card { min-width: 0; margin: 0; background: var(--raise); }
   #recList .none { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
+  #dayBox { margin-bottom: 80px; }
+  #dayList { margin: 0; }
+  #dayList div { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  #dayList div:last-child { border-bottom: 1px solid var(--line); }
+  #dayList dt { flex: none; min-width: 132px; font-size: 15px; color: var(--muted); }
+  #dayList dt b { margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
+  #dayList dd { flex: 1; margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; word-break: keep-all; }
+  #dayList dd + dd { flex: none; font-size: 14px; font-weight: 400; color: var(--muted); }
+  #dayBox .none { margin: 0; font-size: 15px; color: var(--muted); }
+  #dayMore { display: flex; margin: 16px auto 0; }
   .rec { display: flex; align-items: center; gap: 18px; }
   .rec i { flex: none; width: 72px; height: 90px; border-radius: 12px; background: center / cover; }
   .rec p { margin: 6px 0 4px; font-size: 14px; word-break: keep-all; }
@@ -335,22 +345,19 @@
   .picker .shut i { opacity: .5; }
   /* 챌린지를 시작하기 전에 범위를 보여 주는 창 */
   #join { max-width: 440px; max-height: calc(100dvh - 32px); overflow-y: auto; }
-  #joinPic { display: block; height: 120px; margin: -30px -30px 24px; background: 50% 72% / cover; }
+  #joinPic { display: block; height: 120px; margin: -30px -30px 32px; background: 50% 72% / cover; }
   #joinName { font-size: 26px; line-height: 1.3; }
-  #joinDesc { margin: 4px 0 22px; font-size: 15px; color: var(--muted); }
-  #joinSum { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 18px 0; border-radius: 14px; background: var(--accent-soft); text-align: center; }
-  #joinSum div { display: flex; flex-direction: column; }
+  #joinDesc { margin: 8px 0 32px; font-size: 15px; color: var(--muted); }
+  #joinSum { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; padding: 22px 0; border-radius: 14px; background: var(--accent-soft); text-align: center; }
+  #joinSum div { display: flex; flex-direction: column; gap: 4px; }
   #joinSum div + div { border-left: 1px solid var(--line); }
   #joinSum dt { font-size: 13px; color: var(--muted); }
   #joinSum dd { margin: 0; font-size: min(24px, 5.4vw); font-weight: 700; line-height: 1.4; }
-  #join h4 { margin: 26px 0 4px; font-size: 16px; font-weight: 700; }
-  #joinList { margin: 0; padding: 0; list-style: none; font-size: 15px; }
-  #joinList li { display: flex; gap: 16px; padding: 9px 0; border-bottom: 1px solid var(--line); }
-  #joinList li:last-child { border: 0; }
-  #joinList b { flex: none; min-width: 88px; font-weight: 500; }
-  #joinList span { color: var(--muted); word-break: keep-all; }
-  #joinNote { margin: 10px 0 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-  #join .actions { position: sticky; bottom: -30px; margin: 8px -30px -30px; padding: 14px 30px 24px; background: var(--raise); }
+  #join h4 { margin: 32px 0 0; font-size: 16px; font-weight: 700; }
+  #joinScope { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+  #joinScope b { font-weight: 500; color: var(--ink); }
+  #joinNote { margin: 28px 0 0; font-size: 13px; line-height: 1.8; color: var(--muted); }
+  #join .actions { position: sticky; bottom: -30px; margin: 16px -30px -30px; padding: 16px 30px 30px; background: var(--raise); }
   /* 챌린지 추가하기 창 */
   #add { max-width: 620px; max-height: calc(100dvh - 32px); overflow-y: auto; }
   .chaps { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; max-height: 190px; overflow-y: auto; margin-top: 8px; }
@@ -466,6 +473,10 @@
     #chalMine { gap: 12px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
     #chalMine .card { flex-basis: min(304px, 84vw); }
     #mineMove { display: none; }
+    #dayList div { flex-wrap: wrap; gap: 4px 12px; padding: 18px 0; }
+    #dayList dt { flex: 1; }
+    #dayList dd { order: 1; flex: 1 0 100%; }
+    #dayList dd + dd { order: 0; }
     .cats button { padding: 8px 14px; font-size: 14px; }
     .tools button { padding-inline: 8px; }
     .where { margin: 8px 0 6px; }
@@ -550,6 +561,12 @@
   </div>
 
   <div class="page" id="pg-record" hidden>
+    <div id="dayBox">
+      <div class="page-top"><div><h2>날짜별 기록</h2><p id="daySub"></p></div></div>
+      <dl id="dayList"></dl>
+      <p class="none" id="dayNone">아직 끝까지 쓴 장이 없어요.</p>
+      <button id="dayMore">지난 기록 더 보기</button>
+    </div>
     <div class="page-top"><div><h2>완료한 챌린지</h2><p id="recSub"></p></div></div>
     <div id="recList"></div>
   </div>
@@ -615,8 +632,8 @@
   <h3 id="joinName"></h3>
   <p id="joinDesc"></p>
   <dl id="joinSum"></dl>
-  <h4>쓸 말씀</h4>
-  <ul id="joinList"></ul>
+  <h4>범위</h4>
+  <p id="joinScope"></p>
   <p id="joinNote"></p>
   <div class="actions"><button id="joinNo">닫기</button><button class="primary" id="joinYes" data-ic="pen" autofocus>시작하기</button></div>
 </dialog>
@@ -1295,7 +1312,7 @@ function app(BIBLE) {
     const recs = store.get('tt.records', []);
     const prevBest = recs.reduce((m, r) => Math.max(m, r.cpm), 0);
     recs.unshift({ t: Date.now(), title, cpm, acc: accuracy, ms, chars: acc.chars });
-    store.set('tt.records', recs.slice(0, 500));
+    store.set('tt.records', recs.slice(0, 2000));
     changed(500);
 
     $('#rTitle').textContent = `${title} · 전체 ${countDone().toLocaleString()} / ${TOTAL.toLocaleString()}장`;
@@ -1962,11 +1979,42 @@ function app(BIBLE) {
     const S = SEASONS[seasonOf(ymd())[0]]; // 지금 절기의 챌린지를 맨 앞에
     $('#addList').innerHTML = [{ ...S, season: true, img: `w-${S.art}`, desc: S.say }, ...ALL].map(presetBtn).join('');
   }
+  // ── 내 기록: 날짜별로 쓴 장 ──
+  // 같은 책은 묶고 이어진 장은 "1장~3장"으로
+  function wroteText(titles) {
+    const books = new Map(), other = [];
+    for (const t of titles) {
+      const m = t.match(/^(.+) (\d+)(장?)$/);
+      if (!m) { other.push(t); continue; }
+      const k = m[1] + '|' + (m[1] === BIBLE[PSALMS].n ? '편' : m[3]);
+      books.set(k, [...(books.get(k) || []), +m[2]]);
+    }
+    return [...[...books].map(([k, list]) => {
+      const [name, u] = k.split('|'), runs = [];
+      for (const c of list.sort((a, b) => a - b)) { const r = runs[runs.length - 1]; if (r && c === r[1] + 1) r[1] = c; else runs.push([c, c]); }
+      return `${name} ${runs.map(([a, b]) => a + u + (b > a ? `~${b}${u}` : '')).join(', ')}`;
+    }), ...other].join(' · ');
+  }
+  let dayShow = 7;
+  function renderDays() {
+    const days = new Map(), now = ymd();
+    for (const r of [...store.get('tt.records', [])].sort((a, b) => b.t - a.t)) {
+      const d = ymd(new Date(r.t));
+      if (!days.has(d)) days.set(d, new Set());
+      days.get(d).add(r.title);
+    }
+    $('#daySub').textContent = days.size ? `지금까지 ${countDone().toLocaleString()}장` : '';
+    $('#dayList').innerHTML = [...days].slice(0, dayShow).map(([d, set]) => `<div><dt>${d.slice(0, 4) === now.slice(0, 4) ? '' : `${d.slice(0, 4)}년 `}${dayText(d)} (${'일월화수목금토'[new Date(utcOf(d)).getUTCDay()]})${d === now ? '<b>오늘</b>' : ''}</dt><dd>${esc(wroteText([...set].reverse()))}</dd><dd>${set.size}장</dd></div>`).join('');
+    $('#dayNone').hidden = days.size > 0;
+    $('#dayMore').hidden = days.size <= dayShow;
+  }
+  $('#dayMore').addEventListener('click', () => { dayShow += 30; renderDays(); });
   // ── 내 기록: 완료한 챌린지와 쓴 기간 ──
   const lastDay = (ch) => [...joinedOn(ch)].sort().pop() || '';
   function renderRecord() {
+    renderDays();
     const list = chals.filter(ended).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
-    $('#recSub').textContent = `챌린지 ${list.length}개 완료 · 지금까지 쓴 말씀 ${countDone().toLocaleString()}장`;
+    $('#recSub').textContent = list.length ? `모두 ${list.length}개` : '';
     $('#recList').innerHTML = list.map((ch) => {
       const a = [...joinedOn(ch)].sort()[0], b = lastDay(ch), y = (t) => `${+t.slice(0, 4)}년 `;
       const S = Object.values(SEASONS).find((x) => samePlan(ch, x)), P = ALL.find((x) => samePlan(ch, x));
@@ -2096,7 +2144,7 @@ function app(BIBLE) {
     $('#joinName').textContent = p.name; $('#joinDesc').textContent = p.desc || p.say;
     $('#joinSum').innerHTML = [['기간', `${p.days}일`], ['하루', chapsOf(p)], ['모두', `${n.toLocaleString()}장`]]
       .map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-    $('#joinList').innerHTML = scopeOf(p).map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('');
+    $('#joinScope').innerHTML = scopeOf(p).map(([a, b]) => `<span><b>${a}</b> ${b}</span>`).join(' ');
     $('#joinNote').innerHTML = `오늘 시작하면 ${end.slice(0, 4) === ymd().slice(0, 4) ? '' : `${end.slice(0, 4)}년 `}${dayText(end)}까지, 하루 약 ${minsOf(p)}분<br>완주 선물: ${CARDS[p.art].n} 카드`;
     $('#join').showModal(); $('#join').scrollTop = 0;
   }
@@ -2197,7 +2245,7 @@ function app(BIBLE) {
     m.marks = { ...a.marks };
     for (const k in b.marks || {}) m.marks[k] = newer(m.marks[k], b.marks[k]);
     const recs = new Map([...(a.records || []), ...(b.records || [])].map((r) => [r.t, r]));
-    m.records = [...recs.values()].sort((x, y) => y.t - x.t).slice(0, 500);
+    m.records = [...recs.values()].sort((x, y) => y.t - x.t).slice(0, 2000);
     const cs = new Map();
     for (const c of [...(a.chals || []), ...(b.chals || [])]) {
       const o = cs.get(c.id);

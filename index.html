@@ -348,16 +348,21 @@
   .grass-wrap { flex: 1; min-width: 0; overflow-x: auto; padding-bottom: 6px; }
   .grass { display: grid; grid-template-rows: 22px repeat(7, var(--c)); grid-auto-flow: column; grid-auto-columns: var(--c); gap: 4px; width: max-content; font-size: 11px; color: var(--muted); }
   .grass i, .grass-key i { display: block; width: var(--c, 13px); height: var(--c, 13px); border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
-  .grass .l1, .grass-key .l1 { background: color-mix(in srgb, var(--accent) 35%, transparent); }
-  .grass .l2, .grass-key .l2 { background: color-mix(in srgb, var(--accent) 60%, transparent); }
-  .grass .l3, .grass-key .l3 { background: color-mix(in srgb, var(--accent) 82%, transparent); }
-  .grass .l4, .grass-key .l4 { background: var(--accent); }
+  .grass .l1, .grass-key .l1 { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .grass .l2, .grass-key .l2 { background: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .grass .l3, .grass-key .l3 { background: color-mix(in srgb, var(--accent) 58%, transparent); }
+  .grass .l4, .grass-key .l4 { background: color-mix(in srgb, var(--accent) 76%, transparent); }
+  .grass .l5, .grass-key .l5 { background: var(--accent); }
+  .grass .l6, .grass-key .l6 { background: color-mix(in srgb, var(--accent) 72%, var(--ink)); }
   .grass .today { outline: 2px solid var(--ink); outline-offset: 1px; }
   .grass .off { visibility: hidden; }
   .grass em { font-style: normal; white-space: nowrap; }
   .grass-key { --c: 12px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 14px 0 0; font-size: 12px; color: var(--muted); }
-  .grass-key i:first-child { margin-left: 4px; }
-  .grass-key i:last-child { margin-right: 4px; }
+  .grass-key i:first-of-type { margin-left: 4px; }
+  .grass-key i:last-of-type { margin-right: 4px; }
+  .grass-help { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; margin-left: 10px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); font-size: 11px; font-weight: 700; cursor: help; }
+  .grass-help::after { content: attr(data-tip); position: absolute; right: -6px; bottom: calc(100% + 8px); z-index: 5; width: max-content; max-width: 220px; padding: 9px 12px; border-radius: 10px; background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 400; line-height: 1.6; white-space: pre-line; text-align: left; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .grass-help:is(:hover, :focus-visible)::after { opacity: 1; }
   .rec i { position: relative; display: block; height: 120px; margin: 0 -20px 16px; background: center / cover; }
   .rec i b { position: absolute; left: 14px; bottom: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 600; font-style: normal; backdrop-filter: blur(4px); }
   .rec strong { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.35; word-break: keep-all; }
@@ -775,7 +780,7 @@
       <div class="page-top"><div><h2>매일 쓴 기록</h2></div><div class="cats" id="grassYears" role="group" aria-label="연도"></div></div>
       <div class="streak" id="grassStat"></div>
       <div class="grass-card" id="grassCard"><div class="grass-body"><div class="grass-days" aria-hidden="true"><em>Mon</em><em>Wed</em><em>Fri</em></div><div class="grass-wrap" id="grassWrap"><div class="grass" id="grass"></div></div></div>
-      <p class="grass-key" aria-hidden="true">Less<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</p></div>
+      <p class="grass-key"><span aria-hidden="true">Less</span><i title="안 쓴 날" aria-hidden="true"></i><i class="l1" title="1~9절" aria-hidden="true"></i><i class="l2" title="10~19절" aria-hidden="true"></i><i class="l3" title="20~29절" aria-hidden="true"></i><i class="l4" title="30~59절" aria-hidden="true"></i><i class="l5" title="60~99절" aria-hidden="true"></i><i class="l6" title="100절 이상" aria-hidden="true"></i><span aria-hidden="true">More</span><span class="grass-help" tabindex="0" role="note" aria-label="하루에 쓴 절 수, 1단계: 1~9절, 2단계: 10~19절, 3단계: 20~29절, 4단계: 30~59절, 5단계: 60~99절, 6단계: 100절 이상" data-tip="하루에 쓴 절 수&#10;1단계: 1~9절&#10;2단계: 10~19절&#10;3단계: 20~29절&#10;4단계: 30~59절&#10;5단계: 60~99절&#10;6단계: 100절 이상">?</span></p></div>
     </div>
     <div class="page-top"><div><h2>완료한 챌린지</h2><p id="recSub"></p></div></div>
     <div id="recList"></div>
@@ -1286,8 +1291,10 @@ function app(BIBLE) {
     acc.judged += judged;
     acc.chars += target.length;
     done.push({ target, typed, s: { keys: s.keys, correct: s.correct, judged, chars: target.length } });
+    const again = backed > 0;
     if (backed) backed--;
     idx++;
+    if (!again && (idx >= lines.length || verseOf[idx] !== verseOf[idx - 1])) { verses[ymd()] = (verses[ymd()] || 0) + 1; store.set('tt.verses', verses); }
     typer.value = '';
     const k = saveKey(bpos.b, bpos.c);
     const full = idx >= lines.length, v = verseOf[idx - 1];
@@ -1659,6 +1666,19 @@ function app(BIBLE) {
     for (const r of store.get('tt.records', [])) { const d = ymd(new Date(r.t)); days[d] = (days[d] || 0) + 1; }
     store.set('tt.days', days);
   }
+  // 날마다 쓴 절 수 { '2026-12-09': 42 }. 잔디는 이걸로 10절마다 한 단계씩 진해짐. 처음에는 지난 기록의 장 이름으로 채움
+  let verses = store.get('tt.verses', null);
+  if (!verses) {
+    verses = {};
+    const at = Object.fromEntries(BIBLE.map((x, b) => [x.n, b]));
+    for (const r of store.get('tt.records', [])) {
+      const m = /^(.+) (\d+)장?$/.exec(r.title || ''), b = m && at[m[1]], ch = b != null && BIBLE[b].c[m[2] - 1];
+      const d = ymd(new Date(r.t)); verses[d] = (verses[d] || 0) + (ch ? ch.length : Math.max(1, Math.round((r.chars || 0) / 50)));
+    }
+    store.set('tt.verses', verses);
+  }
+  const wroteOn = (d) => (verses[d] || 0) > 0 || (days[d] || 0) > 0;
+  const allDays = () => [...new Set([...Object.keys(days), ...Object.keys(verses)])].filter(wroteOn);
   // 일정은 쓴 만큼만 나아감. 안 쓴 날은 저절로 다음 날로 밀리고, 미리 쓰면 그만큼 빨리 끝남
   const doneDay = (ch, i) => planOf(ch)[i - 1].reduce((m, x) => (ch.done[x.k] > m ? ch.done[x.k] : m), ''); // 다 쓴 날짜
   const undone = (ch) => planOf(ch).flatMap((p, i) => (p.some((x) => !ch.done[x.k]) ? [i + 1] : []));
@@ -2226,20 +2246,21 @@ function app(BIBLE) {
   }
   // 매일 쓴 기록: 연속으로 쓴 날과 한 해의 잔디
   let grassYear = '';
+  const STEPS = [1, 10, 20, 30, 60, 100]; // 잔디 단계: 하루에 쓴 절 수가 이만큼 넘으면 한 단계씩 진해짐
   function streaks() {
-    const set = Object.keys(days).filter((d) => days[d] > 0).map(utcOf).sort((a, b) => a - b), D = 864e5;
+    const set = allDays().map(utcOf).sort((a, b) => a - b), D = 864e5;
     let best = 0, run = 0;
     set.forEach((u, i) => { run = i && u - set[i - 1] === D ? run + 1 : 1; best = Math.max(best, run); });
     const today = utcOf(ymd()), end = set[set.length - 1];
     return { best, now: end === today || end === today - D ? run : 0 };
   }
   function renderGrass() {
-    const now = ymd().slice(0, 4), years = [...new Set([now, ...Object.keys(days).filter((d) => days[d] > 0).map((d) => d.slice(0, 4))])].sort().reverse();
+    const now = ymd().slice(0, 4), years = [...new Set([now, ...allDays().map((d) => d.slice(0, 4))])].sort().reverse();
     const y = years.includes(grassYear) ? grassYear : now, D = 864e5, today = ymd();
-    $('#grassYears').innerHTML = Object.values(days).some((n) => n > 0) ? years.map((x) => `<button data-y="${x}" aria-pressed="${x === y}">${x}년</button>`).join('') : '';
-    const inYear = Object.keys(days).filter((d) => d.startsWith(y) && days[d] > 0), { best, now: run } = streaks();
+    $('#grassYears').innerHTML = allDays().length ? years.map((x) => `<button data-y="${x}" aria-pressed="${x === y}">${x}년</button>`).join('') : '';
+    const inYear = allDays().filter((d) => d.startsWith(y)), { best, now: run } = streaks();
     const tile = (label, n, unit, cls = '') => `<div class="${cls}"><span>${label}</span><b>${n.toLocaleString()}<small>${unit}</small></b></div>`;
-    $('#grassStat').innerHTML = tile('지금 연속', run, '일', 'now') + tile('최고 연속', best, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 날`, inYear.length, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 장`, inYear.reduce((n, d) => n + days[d], 0), '장');
+    $('#grassStat').innerHTML = tile('지금 연속', run, '일', 'now') + tile('최고 연속', best, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 날`, inYear.length, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 절`, inYear.reduce((n, d) => n + (verses[d] || 0), 0), '절');
     const wrote = {};
     for (const r of store.get('tt.records', [])) { const d = ymd(new Date(r.t)); if (d.startsWith(y)) (wrote[d] ||= new Set()).add(r.title); }
     const first = utcOf(`${y}-01-01`), last = utcOf(`${y}-12-31`), start = first - new Date(first).getUTCDay() * D;
@@ -2248,9 +2269,9 @@ function app(BIBLE) {
       const one = [0, 1, 2, 3, 4, 5, 6].map((k) => new Date(w + k * D)).find((x) => x.getUTCDate() === 1 && +x >= first && +x <= last); // 그 달 1일이 든 주에 달 이름
       html += `<em>${one ? 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[one.getUTCMonth()] : ''}</em>`;
       for (let k = 0; k < 7; k++) {
-        const u = w + k * D, d = strOf(u), n = days[d] || 0;
+        const u = w + k * D, d = strOf(u), n = days[d] || 0, v = verses[d] || 0;
         if (u < first || u > last) { html += '<i class="off"></i>'; continue; }
-        html += `<i class="${n ? `l${n >= 5 ? 4 : n >= 3 ? 3 : n}` : ''}${d === today ? ' today' : ''}" title="${dayText(d)}${n ? ` · ${n}장${wrote[d] ? `
+        html += `<i class="${v || n ? `l${STEPS.filter((x) => v >= x).length || 1}` : ''}${d === today ? ' today' : ''}" title="${dayText(d)}${v || n ? ` · ${v}절${n ? ` · ${n}장` : ''}${wrote[d] ? `
 ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
       }
     }
@@ -2477,7 +2498,7 @@ ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
     return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? `<img src="cards/f-${FACE[p][0]}.jpg" alt="">` : PERSON}</span>`;
   }
 
-  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got, days });
+  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got, days, verses });
   const newer = (a, b, k = 't') => (!a ? b : !b ? a : (b[k] || 0) > (a[k] || 0) ? b : a) || null;
   const maxMap = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = Math.max(o[k] || 0, b[k]); return o; };
   // 두 기기의 기록을 합침. 어느 쪽에서 쓴 것도 잃지 않게
@@ -2494,7 +2515,7 @@ ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
       if (!o || n.left > o.left || (n.left === o.left && n.chars > o.chars)) m.timed[k] = n;
     }
     m.got = maxMap(a.got, b.got);
-    m.days = maxMap(a.days, b.days);
+    m.days = maxMap(a.days, b.days); m.verses = maxMap(a.verses, b.verses);
     m.marks = { ...a.marks };
     for (const k in b.marks || {}) m.marks[k] = newer(m.marks[k], b.marks[k]);
     const recs = new Map([...(a.records || []), ...(b.records || [])].map((r) => [r.t, r]));
@@ -2511,8 +2532,8 @@ ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
   }
   function load(m) {
     bibleDone = new Set(m.done || []); partial = m.partial || {}; partT = m.partT || {}; cut = m.cut || {}; gone = m.gone || {};
-    last = m.last || null; chals = m.chals || []; prof = m.prof || null; marks = m.marks || {}; got = m.got || {}; days = m.days || {};
-    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, marks, got, days, records: m.records || [], timed: m.timed || {} };
+    last = m.last || null; chals = m.chals || []; prof = m.prof || null; marks = m.marks || {}; got = m.got || {}; days = m.days || {}; verses = m.verses || {};
+    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, marks, got, days, verses, records: m.records || [], timed: m.timed || {} };
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
     if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);

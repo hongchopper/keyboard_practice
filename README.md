@@ -1,6 +1,6 @@
 # 하루한장 성경 필사
 
-https://haruhanjang-bible.web.app/
+https://ttobak-bible.web.app/
 
 성경 66권 1,189장을 한 장씩 따라 치는 타자 연습 사이트입니다.
 

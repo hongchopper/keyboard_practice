@@ -9,8 +9,8 @@
 
 ## 페이지
 
-- [필사 시작하기](https://haruhanjang-bible.web.app/): 사이트 첫 화면
-- [성경 필사 방법과 자주 묻는 질문](https://haruhanjang-bible.web.app/guide.html): 쓰는 방법, 챌린지 기간표, 질문과 답
+- [필사 시작하기](https://ttobak-bible.web.app/): 사이트 첫 화면
+- [성경 필사 방법과 자주 묻는 질문](https://ttobak-bible.web.app/guide.html): 쓰는 방법, 챌린지 기간표, 질문과 답
 
 ## English
 

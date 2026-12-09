@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://haruhanjang-bible.web.app/sitemap.xml
+Sitemap: https://ttobak-bible.web.app/sitemap.xml

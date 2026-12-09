@@ -6,27 +6,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>또박말씀 - 무료 온라인 성경 타자, 성경 필사</title>
 <meta name="description" content="가입 없이 바로 쓰는 무료 온라인 성경 필사. 개역한글과 영어 성경 66권을 컴퓨터와 휴대폰으로 따라 치며 성경쓰기, 성경 타자 통독, 1년 1독 챌린지를 함께해요.">
-<link rel="canonical" href="https://haruhanjang-bible.web.app/">
+<link rel="canonical" href="https://ttobak-bible.web.app/">
 <link rel="icon" type="image/png" sizes="192x192" href="icon.png?v=2">
 <link rel="apple-touch-icon" href="icon.png?v=2">
 <meta property="og:type" content="website">
 <meta property="og:title" content="또박말씀 - 무료 온라인 성경 타자">
 <meta property="og:description" content="가입 없이 무료로 쓰는 온라인 성경 필사. 하루 한 장, 말씀을 따라 치며 마음에 새겨요.">
-<meta property="og:url" content="https://haruhanjang-bible.web.app/">
+<meta property="og:url" content="https://ttobak-bible.web.app/">
 <meta property="og:site_name" content="또박말씀">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:image" content="https://haruhanjang-bible.web.app/og.png?v=2">
+<meta property="og:image" content="https://ttobak-bible.web.app/og.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "또박말씀", "alternateName": ["또박 말씀", "또박말씀 성경 타자", "하루한장 성경 필사"], "url": "https://haruhanjang-bible.web.app/", "inLanguage": "ko"}, {"@type": "WebApplication", "name": "또박말씀", "url": "https://haruhanjang-bible.web.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "개역한글과 영어 성경 66권을 따라 치는 무료 온라인 성경 필사, 성경 타자 통독 사이트", "featureList": ["성경 66권 타자 필사", "성경 통독 챌린지", "절기별 말씀 추천", "말씀 카드 만들기", "영어 성경 필사"], "image": "https://haruhanjang-bible.web.app/og.png?v=2"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "또박말씀", "alternateName": ["또박 말씀", "또박말씀 성경 타자", "하루한장 성경 필사"], "url": "https://ttobak-bible.web.app/", "inLanguage": "ko"}, {"@type": "WebApplication", "name": "또박말씀", "url": "https://ttobak-bible.web.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "browserRequirements": "JavaScript", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "개역한글과 영어 성경 66권을 따라 치는 무료 온라인 성경 필사, 성경 타자 통독 사이트", "featureList": ["성경 66권 타자 필사", "성경 통독 챌린지", "절기별 말씀 추천", "말씀 카드 만들기", "영어 성경 필사"], "image": "https://ttobak-bible.web.app/og.png?v=2"}]}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>
+  // 예전 주소로 온 사람은 쓰던 기록과 함께 새 주소로 보냄. 기록은 주소의 # 뒤에 담아서 서버로는 가지 않음
+  (() => {
+    const OLD = ['haruhanjang-bible.web.app', 'hongchopper.github.io'], LS = /^tt\./;
+    try {
+      if (OLD.includes(location.hostname)) {
+        const all = {};
+        try { for (const k of Object.keys(localStorage)) if (LS.test(k)) all[k] = localStorage.getItem(k); } catch {}
+        const bin = Array.from(new TextEncoder().encode(JSON.stringify(all)), (c) => String.fromCharCode(c)).join('');
+        location.replace(`https://ttobak-bible.web.app/${location.search}#move=${btoa(bin)}&to=${location.hash.startsWith('#move=') ? '' : location.hash.slice(1)}`);
+        return;
+      }
+      const m = location.hash.match(/^#move=([\w+/=]*)&to=(.*)$/);
+      if (!m) return;
+      history.replaceState(null, '', location.pathname + location.search + (m[2] ? '#' + m[2] : ''));
+      const from = document.referrer && new URL(document.referrer).hostname;
+      if (!OLD.includes(from) || localStorage.getItem('moved.' + from)) return; // 예전 주소에서 온 것만, 한 번만 받음
+      const all = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1]), (c) => c.charCodeAt(0))));
+      const a = localStorage.getItem('tt.uid'), b = all['tt.uid'];
+      if (a && b && a !== 'null' && b !== 'null' && a !== b) return; // 다른 사람 기록과 섞이지 않게
+      for (const k in all) if (LS.test(k) && (localStorage.getItem(k) === null || (k === 'tt.uid' && a === 'null'))) localStorage.setItem(k, all[k]);
+      window.MOVED = { from, all }; // 나머지는 아래에서 합침
+    } catch (e) { console.warn('move', e); }
+  })();
+</script>
 <script>try { const t = JSON.parse(localStorage.getItem('tt.theme')); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; const k = JSON.parse(localStorage.getItem('tt.skin')); if (k) { const el = document.createElement('style'); el.id = 'skin'; el.textContent = k; document.head.append(el); } } catch {} // 고른 밝기와 색을 첫 화면부터
 </script>
 <script>
   // 방문자 수 세기 (구글 애널리틱스). 실제 사이트에서만 켜고, 초대 링크 주소와 쓴 내용은 보내지 않음
   window.hit = () => {};
-  if (location.hostname === 'haruhanjang-bible.web.app') {
+  if (location.hostname === 'ttobak-bible.web.app') {
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
     window.hit = (name, info) => gtag('event', name, info || {});
@@ -871,9 +896,9 @@
 <div class="toast" id="toast" role="status" popover="manual"></div>
 
 <dialog id="moved" aria-labelledby="movedTitle">
-  <h3 id="movedTitle">새 주소로 이사했어요</h3>
-  <p class="note">이제 <b>haruhanjang-bible.web.app</b>에서 만나요. 여기서 쓴 기록을 가져가려면 먼저 구글로 로그인해 주세요. 새 주소에서 다시 로그인하면 이어져요.</p>
-  <div class="actions"><button data-ic="in" id="movedClose">여기서 로그인하기</button><button data-ic="send" class="primary" id="movedGo">새 주소로 가기</button></div>
+  <h3 id="movedTitle">하루한장이 또박말씀이 되었어요</h3>
+  <p class="note" id="movedMsg" style="word-break:keep-all"></p>
+  <div class="actions"><button data-ic="in" id="movedIn">구글로 로그인</button><button data-ic="pen" class="primary" id="movedClose">이어서 쓰기</button></div>
 </dialog>
 
 <dialog id="settings" aria-labelledby="setTitle">
@@ -1769,7 +1794,7 @@ function app(BIBLE) {
   });
 
   // ── 공유하기: 오늘 쓴 것을 그림 한 장으로 ──
-  const SITE = 'haruhanjang-bible.web.app';
+  const SITE = 'ttobak-bible.web.app';
   let shareFile = null, shareText = '';
   async function openShare(id) {
     const ch = chals.find((x) => x.id === id);
@@ -2420,7 +2445,7 @@ ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
   const FB_CONFIG = { // 공개되어도 되는 값. 데이터는 firestore.rules로 지킴
     apiKey: 'AIzaSyC0gA0s0gT7e7Qd1HSVEeUfNw1gVdQf73k',
     // 구글 로그인 창에 보이는 주소. 새 주소에서는 사이트 주소 그대로
-    authDomain: location.hostname === 'haruhanjang-bible.web.app' ? location.hostname : 'bible-keyboard-92677.firebaseapp.com',
+    authDomain: location.hostname === 'ttobak-bible.web.app' ? location.hostname : 'bible-keyboard-92677.firebaseapp.com',
     projectId: 'bible-keyboard-92677',
     appId: '1:1005702070495:web:389a0593872a52f7fe296a',
   };
@@ -2925,13 +2950,19 @@ ${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
   $('#fsDown').addEventListener('click', () => setFs(fs - 2));
   $('#fsUp').addEventListener('click', () => setFs(fs + 2));
 
-  // 예전 주소(GitHub)로 온 사람은 새 주소로. 여기에 쓴 기록이 있으면 먼저 물어봄
-  if (location.hostname === 'hongchopper.github.io') {
-    const go = () => location.replace('https://haruhanjang-bible.web.app/' + location.hash);
-    if (!last && !chals.length) return go();
-    $('#movedGo').addEventListener('click', go);
-    $('#movedClose').addEventListener('click', () => $('#moved').close());
-    $('#moved').showModal();
+  // 예전 주소에서 가져온 기록을 합침
+  if (window.MOVED) {
+    const { from, all } = window.MOVED, b = {};
+    for (const k in all) b[k === 'tt.bibleDone' ? 'done' : k.slice(3)] = JSON.parse(all[k]);
+    load(merge(dump(), b));
+    try { localStorage.setItem('moved.' + from, '1'); } catch {}
+    if (last || chals.length || b.uid) {
+      $('#movedIn').hidden = !b.uid;
+      $('#movedMsg').textContent = b.uid ? '주소도 새로 바뀌었어요. 구글로 한 번만 다시 로그인하면 쓰던 그대로 이어져요.' : '주소도 새로 바뀌었어요. 쓰던 기록은 그대로 가져왔으니 이어서 쓰면 돼요.';
+      $('#movedClose').addEventListener('click', () => $('#moved').close());
+      $('#movedIn').addEventListener('click', () => { $('#moved').close(); if (!user) login(); });
+      $('#moved').showModal();
+    }
   }
 
   applyOpt();

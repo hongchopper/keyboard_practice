@@ -286,23 +286,55 @@
   .hero .dday::before { content: "·"; margin: 0 7px; }
   .hero button { min-height: 50px; margin-top: 40px; padding: 0 28px; font-size: 15px; text-shadow: none; box-shadow: 0 6px 20px rgba(0,0,0,.2); }
   .dday { white-space: nowrap; padding: 5px 12px; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 700; text-shadow: none; font-variant-numeric: tabular-nums; }
-  #recList:has(.card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; align-items: start; }
-  #recList .card { min-width: 0; margin: 0; background: var(--raise); }
+  #recList:has(.card) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 18px; align-items: start; }
+  #recList .card { min-width: 0; margin: 0; padding: 0 20px 18px; overflow: hidden; background: var(--raise); border-radius: 18px; }
   #recList .none { margin: 0 0 22px; font-size: 15px; color: var(--muted); }
-  #dayBox { margin-bottom: 80px; }
-  #dayList { margin: 0; }
-  #dayList div { display: flex; align-items: baseline; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
-  #dayList div:last-child { border-bottom: 1px solid var(--line); }
-  #dayList dt { flex: none; min-width: 132px; font-size: 15px; color: var(--muted); }
-  #dayList dt b { margin-left: 8px; font-size: 13px; font-weight: 700; color: var(--accent); }
-  #dayList dd { flex: 1; margin: 0; font-size: 16px; font-weight: 500; line-height: 1.6; word-break: keep-all; }
-  #dayList dd + dd { flex: none; font-size: 14px; font-weight: 400; color: var(--muted); }
-  #dayBox .none { margin: 0; font-size: 15px; color: var(--muted); }
-  #dayMore { display: flex; margin: 16px auto 0; }
-  .rec { display: flex; align-items: center; gap: 18px; }
-  .rec i { flex: none; width: 72px; height: 90px; border-radius: 12px; background: center / cover; }
-  .rec p { margin: 6px 0 4px; font-size: 14px; word-break: keep-all; }
-  .rec small { font-size: 13px; color: var(--muted); }
+  /* 매일 쓴 기록: 잔디처럼 하루 한 칸 */
+  #grassBox { margin-bottom: 80px; }
+  #grassBox .page-top { flex-wrap: wrap; }
+  #grassYears button { padding: 7px 14px; font-size: 14px; }
+  .streak { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; border: 1px solid var(--line); border-radius: 18px; }
+  .streak div { display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; }
+  .streak div + div { border-left: 1px solid var(--line); }
+  .streak span { font-size: 13px; color: var(--muted); }
+  .streak b { font-size: 26px; font-weight: 700; line-height: 1.3; }
+  .streak b small { margin-left: 2px; font-size: 15px; font-weight: 500; }
+  .streak .now b { color: var(--accent); }
+  .grass-card { padding: 26px 26px 20px; border: 1px solid var(--line); border-radius: 18px; }
+  .grass-card { --c: 14px; }
+  .grass-body { display: flex; gap: 8px; }
+  .grass-days { display: grid; grid-template-rows: 22px repeat(7, var(--c)); gap: 4px; flex: none; font-size: 11px; color: var(--muted); }
+  .grass-days em { font-style: normal; line-height: var(--c); }
+  .grass-days em:nth-child(1) { grid-row: 3; } .grass-days em:nth-child(2) { grid-row: 5; } .grass-days em:nth-child(3) { grid-row: 7; }
+  .grass-wrap { flex: 1; min-width: 0; overflow-x: auto; padding-bottom: 6px; }
+  .grass { display: grid; grid-template-rows: 22px repeat(7, var(--c)); grid-auto-flow: column; grid-auto-columns: var(--c); gap: 4px; width: max-content; font-size: 11px; color: var(--muted); }
+  .grass i, .grass-key i { display: block; width: var(--c, 13px); height: var(--c, 13px); border-radius: 4px; background: color-mix(in srgb, var(--ink) 7%, transparent); }
+  .grass .l1, .grass-key .l1 { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .grass .l2, .grass-key .l2 { background: color-mix(in srgb, var(--accent) 60%, transparent); }
+  .grass .l3, .grass-key .l3 { background: color-mix(in srgb, var(--accent) 82%, transparent); }
+  .grass .l4, .grass-key .l4 { background: var(--accent); }
+  .grass .today { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .grass .off { visibility: hidden; }
+  .grass em { font-style: normal; white-space: nowrap; }
+  .grass-key { --c: 12px; display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin: 14px 0 0; font-size: 12px; color: var(--muted); }
+  .grass-key i:first-child { margin-left: 4px; }
+  .grass-key i:last-child { margin-right: 4px; }
+  .rec i { position: relative; display: block; height: 120px; margin: 0 -20px 16px; background: center / cover; }
+  .rec i b { position: absolute; left: 14px; bottom: 12px; padding: 3px 10px; border-radius: 99px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; font-weight: 600; font-style: normal; backdrop-filter: blur(4px); }
+  .rec strong { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.35; word-break: keep-all; }
+  .rec p { margin: 6px 0 12px; font-size: 14px; color: var(--muted); word-break: keep-all; }
+  .rec-stat { display: flex; flex-wrap: wrap; gap: 6px; }
+  .rec-stat span { padding: 4px 10px; border-radius: 8px; background: var(--line); font-size: 13px; }
+  .rec-stat b { font-weight: 700; }
+  .rec-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 34px 24px 30px; border: 1px dashed var(--line); border-radius: 18px; }
+  .rec-stack { position: relative; width: 150px; height: 96px; margin-bottom: 22px; }
+  .rec-stack i { position: absolute; top: 8px; left: 47px; width: 56px; height: 76px; border-radius: 10px; background: center / cover; box-shadow: 0 4px 14px rgba(0,0,0,.12); opacity: .55; }
+  .rec-stack i:nth-child(1) { transform: translateX(-38px) rotate(-10deg); }
+  .rec-stack i:nth-child(3) { transform: translateX(38px) rotate(10deg); }
+  .rec-stack i:nth-child(2) { top: 0; z-index: 1; opacity: 1; }
+  .rec-empty strong { font-family: var(--serif); font-size: 19px; }
+  .rec-empty p { max-width: 300px; margin: 10px 0 20px; font-family: var(--serif); font-size: 14px; line-height: 1.7; color: var(--muted); word-break: keep-all; }
+  .rec-empty p small { display: block; margin-top: 4px; font-family: var(--sans); font-size: 12px; }
   #mineBox { margin-bottom: 80px; }
   /* 진행 중인 챌린지: 옆으로 넘겨 봄 */
   #chalMine { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -473,11 +505,12 @@
     #chalMine { gap: 12px; margin: 0 -20px; padding: 0 20px; scroll-padding: 0 20px; }
     #chalMine .card { flex-basis: min(304px, 84vw); }
     #mineMove { display: none; }
-    #dayList div { flex-wrap: wrap; gap: 4px 12px; padding: 18px 0; }
-    #dayList dt { flex: 1; }
-    #dayList dd { order: 1; flex: 1 0 100%; }
-    #dayList dd + dd { order: 0; }
-    .cats button { padding: 8px 14px; font-size: 14px; }
+    .streak { grid-template-columns: repeat(2, 1fr); }
+    .streak div:nth-child(3) { border-left: 0; }
+    .streak div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .streak div { padding: 16px 18px; }
+    .grass-card { padding: 20px 18px 16px; }
+            .cats button { padding: 8px 14px; font-size: 14px; }
     .tools button { padding-inline: 8px; }
     .where { margin: 8px 0 6px; }
     .board-head { padding: 18px 18px 14px; }
@@ -561,11 +594,11 @@
   </div>
 
   <div class="page" id="pg-record" hidden>
-    <div id="dayBox">
-      <div class="page-top"><div><h2>날짜별 기록</h2><p id="daySub"></p></div></div>
-      <dl id="dayList"></dl>
-      <p class="none" id="dayNone">아직 끝까지 쓴 장이 없어요.</p>
-      <button id="dayMore">지난 기록 더 보기</button>
+    <div id="grassBox">
+      <div class="page-top"><div><h2>매일 쓴 기록</h2></div><div class="cats" id="grassYears" role="group" aria-label="연도"></div></div>
+      <div class="streak" id="grassStat"></div>
+      <div class="grass-card" id="grassCard"><div class="grass-body"><div class="grass-days" aria-hidden="true"><em>Mon</em><em>Wed</em><em>Fri</em></div><div class="grass-wrap" id="grassWrap"><div class="grass" id="grass"></div></div></div>
+      <p class="grass-key" aria-hidden="true">Less<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>More</p></div>
     </div>
     <div class="page-top"><div><h2>완료한 챌린지</h2><p id="recSub"></p></div></div>
     <div id="recList"></div>
@@ -1301,6 +1334,7 @@ function app(BIBLE) {
     const title = chapName(bpos.b, bpos.c);
     bibleDone.add(saveKey(bpos.b, bpos.c));
     store.set('tt.bibleDone', [...bibleDone]);
+    days[ymd()] = (days[ymd()] || 0) + 1; store.set('tt.days', days);
     renderBoard(); renderWhere(); renderChal();
     $('#bar').style.width = '100%';
     const ms = Math.max(active, 1000);
@@ -1430,6 +1464,13 @@ function app(BIBLE) {
   const ymd = (d = new Date()) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
   const utcOf = (t) => { const [y, m, d] = t.split('-').map(Number); return Date.UTC(y, m - 1, d); };
   const strOf = (u) => new Date(u).toISOString().slice(0, 10);
+  // 날마다 끝까지 쓴 장 수 { '2026-12-09': 3 }. 처음에는 지난 기록에서 만듦
+  let days = store.get('tt.days', null);
+  if (!days) {
+    days = {};
+    for (const r of store.get('tt.records', [])) { const d = ymd(new Date(r.t)); days[d] = (days[d] || 0) + 1; }
+    store.set('tt.days', days);
+  }
   // 일정은 쓴 만큼만 나아감. 안 쓴 날은 저절로 다음 날로 밀리고, 미리 쓰면 그만큼 빨리 끝남
   const doneDay = (ch, i) => planOf(ch)[i - 1].reduce((m, x) => (ch.done[x.k] > m ? ch.done[x.k] : m), ''); // 다 쓴 날짜
   const undone = (ch) => planOf(ch).flatMap((p, i) => (p.some((x) => !ch.done[x.k]) ? [i + 1] : []));
@@ -1995,33 +2036,56 @@ function app(BIBLE) {
       return `${name} ${runs.map(([a, b]) => a + u + (b > a ? `~${b}${u}` : '')).join(', ')}`;
     }), ...other].join(' · ');
   }
-  let dayShow = 7;
-  function renderDays() {
-    const days = new Map(), now = ymd();
-    for (const r of [...store.get('tt.records', [])].sort((a, b) => b.t - a.t)) {
-      const d = ymd(new Date(r.t));
-      if (!days.has(d)) days.set(d, new Set());
-      days.get(d).add(r.title);
-    }
-    $('#daySub').textContent = days.size ? `지금까지 ${countDone().toLocaleString()}장` : '';
-    $('#dayList').innerHTML = [...days].slice(0, dayShow).map(([d, set]) => `<div><dt>${d.slice(0, 4) === now.slice(0, 4) ? '' : `${d.slice(0, 4)}년 `}${dayText(d)} (${'일월화수목금토'[new Date(utcOf(d)).getUTCDay()]})${d === now ? '<b>오늘</b>' : ''}</dt><dd>${esc(wroteText([...set].reverse()))}</dd><dd>${set.size}장</dd></div>`).join('');
-    $('#dayNone').hidden = days.size > 0;
-    $('#dayMore').hidden = days.size <= dayShow;
+  // 매일 쓴 기록: 연속으로 쓴 날과 한 해의 잔디
+  let grassYear = '';
+  function streaks() {
+    const set = Object.keys(days).filter((d) => days[d] > 0).map(utcOf).sort((a, b) => a - b), D = 864e5;
+    let best = 0, run = 0;
+    set.forEach((u, i) => { run = i && u - set[i - 1] === D ? run + 1 : 1; best = Math.max(best, run); });
+    const today = utcOf(ymd()), end = set[set.length - 1];
+    return { best, now: end === today || end === today - D ? run : 0 };
   }
-  $('#dayMore').addEventListener('click', () => { dayShow += 30; renderDays(); });
+  function renderGrass() {
+    const now = ymd().slice(0, 4), years = [...new Set([now, ...Object.keys(days).filter((d) => days[d] > 0).map((d) => d.slice(0, 4))])].sort().reverse();
+    const y = years.includes(grassYear) ? grassYear : now, D = 864e5, today = ymd();
+    $('#grassYears').innerHTML = Object.values(days).some((n) => n > 0) ? years.map((x) => `<button data-y="${x}" aria-pressed="${x === y}">${x}년</button>`).join('') : '';
+    const inYear = Object.keys(days).filter((d) => d.startsWith(y) && days[d] > 0), { best, now: run } = streaks();
+    const tile = (label, n, unit, cls = '') => `<div class="${cls}"><span>${label}</span><b>${n.toLocaleString()}<small>${unit}</small></b></div>`;
+    $('#grassStat').innerHTML = tile('지금 연속', run, '일', 'now') + tile('최고 연속', best, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 날`, inYear.length, '일') + tile(`${y === now ? '올해' : `${y}년`} 쓴 장`, inYear.reduce((n, d) => n + days[d], 0), '장');
+    const wrote = {};
+    for (const r of store.get('tt.records', [])) { const d = ymd(new Date(r.t)); if (d.startsWith(y)) (wrote[d] ||= new Set()).add(r.title); }
+    const first = utcOf(`${y}-01-01`), last = utcOf(`${y}-12-31`), start = first - new Date(first).getUTCDay() * D;
+    let html = '', weeks = 0;
+    for (let w = start; w <= last; w += 7 * D, weeks++) {
+      const one = [0, 1, 2, 3, 4, 5, 6].map((k) => new Date(w + k * D)).find((x) => x.getUTCDate() === 1 && +x >= first && +x <= last); // 그 달 1일이 든 주에 달 이름
+      html += `<em>${one ? 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[one.getUTCMonth()] : ''}</em>`;
+      for (let k = 0; k < 7; k++) {
+        const u = w + k * D, d = strOf(u), n = days[d] || 0;
+        if (u < first || u > last) { html += '<i class="off"></i>'; continue; }
+        html += `<i class="${n ? `l${n >= 5 ? 4 : n >= 3 ? 3 : n}` : ''}${d === today ? ' today' : ''}" title="${dayText(d)}${n ? ` · ${n}장${wrote[d] ? `
+${esc(wroteText([...wrote[d]].reverse()))}` : ''}` : ''}"></i>`;
+      }
+    }
+    $('#grass').innerHTML = html;
+    const wrap = $('#grassWrap');
+    $('#grassCard').style.setProperty('--c', `${Math.max(11, Math.min(18, Math.floor((wrap.clientWidth + 4) / weeks) - 4))}px`); // 넓으면 폭을 채우고, 좁으면 옆으로 넘김
+    const go = () => { wrap.scrollLeft = y === now ? wrap.scrollWidth : 0; }; go(); setTimeout(go); // 휴대폰에서는 오늘이 보이게
+  }
+  new ResizeObserver(() => { if (page === 'record') renderGrass(); }).observe($('#grassWrap'));
+  $('#grassYears').addEventListener('click', (e) => { const t = e.target.closest('[data-y]'); if (t) { grassYear = t.dataset.y; renderGrass(); } });
   // ── 내 기록: 완료한 챌린지와 쓴 기간 ──
   const lastDay = (ch) => [...joinedOn(ch)].sort().pop() || '';
   function renderRecord() {
-    renderDays();
+    renderGrass();
     const list = chals.filter(ended).sort((a, b) => lastDay(b).localeCompare(lastDay(a)));
     $('#recSub').textContent = list.length ? `모두 ${list.length}개` : '';
     $('#recList').innerHTML = list.map((ch) => {
       const a = [...joinedOn(ch)].sort()[0], b = lastDay(ch), y = (t) => `${+t.slice(0, 4)}년 `;
       const S = Object.values(SEASONS).find((x) => samePlan(ch, x)), P = ALL.find((x) => samePlan(ch, x));
       const id = `data-id="${ch.id}"`, n = new Set(planOf(ch).flat().map((x) => keyOf(x.b, x.c))).size;
-      return `<div class="card"><div class="rec"><i style="background-image:url(cards/${S ? `s-${S.art}` : P ? P.img : 's-hanji'}.jpg)"></i><div><strong>${esc(ch.name)}</strong><p>${y(a)}${dayText(a)}${a === b ? '' : ` ~ ${y(a) === y(b) ? '' : y(b)}${dayText(b)}`}</p><small>${joinedOn(ch).size}일 참여 · ${n}장${ch.min ? ` · 타임 ${ch.min}분` : ''}</small></div></div>
+      return `<div class="card"><div class="rec"><i style="background-image:url(cards/${S ? `s-${S.art}` : P ? P.img : 's-hanji'}.jpg)"><b>완주</b></i><strong>${esc(ch.name)}</strong><p>${y(a)}${dayText(a)}${a === b ? '' : ` ~ ${y(a) === y(b) ? '' : y(b)}${dayText(b)}`}</p><div class="rec-stat"><span><b>${joinedOn(ch).size}</b>일 참여</span><span><b>${n}</b>장</span>${ch.min ? `<span>타임 <b>${ch.min}</b>분</span>` : ''}</div></div>
         <div class="tail"><button ${id} data-act="share" data-ic="share">공유</button><button ${id} data-act="drop" data-ic="trash">삭제</button></div>${matesHtml(ch)}</div>`;
-    }).join('') || '<p class="none">아직 완료한 챌린지가 없어요.</p><button class="primary" data-ic="flag" data-go>챌린지 보러 가기</button>';
+    }).join('') || `<div class="rec-empty"><div class="rec-stack" aria-hidden="true">${['s-dawn', 's-leaf', 's-night'].map((x) => `<i style="background-image:url(cards/${x}.jpg)"></i>`).join('')}</div><strong>아직 완주한 챌린지 없음</strong><p>포기하지 아니하면 때가 이르매 거두리라<small>갈라디아서 6:9</small></p><button class="primary" data-ic="flag" data-go>챌린지 보러 가기</button></div>`;
   }
   $('#recList').addEventListener('click', (e) => {
     const b = e.target.closest('button');
@@ -2225,7 +2289,7 @@ function app(BIBLE) {
     return `<span class="face">${/^https:\/\/lh\d\.googleusercontent\.com\//.test(p) ? `<img src="${esc(p)}" alt="" referrerpolicy="no-referrer">` : FACES.includes(p) ? `<img src="cards/f-${FACE[p][0]}.jpg" alt="">` : PERSON}</span>`;
   }
 
-  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got });
+  const dump = () => ({ done: [...bibleDone], partial, partT, cut, last, records: store.get('tt.records', []), timed: store.get('tt.timed', {}), chals, gone, prof, marks, got, days });
   const newer = (a, b, k = 't') => (!a ? b : !b ? a : (b[k] || 0) > (a[k] || 0) ? b : a) || null;
   const maxMap = (a = {}, b = {}) => { const o = { ...a }; for (const k in b) o[k] = Math.max(o[k] || 0, b[k]); return o; };
   // 두 기기의 기록을 합침. 어느 쪽에서 쓴 것도 잃지 않게
@@ -2242,6 +2306,7 @@ function app(BIBLE) {
       if (!o || n.left > o.left || (n.left === o.left && n.chars > o.chars)) m.timed[k] = n;
     }
     m.got = maxMap(a.got, b.got);
+    m.days = maxMap(a.days, b.days);
     m.marks = { ...a.marks };
     for (const k in b.marks || {}) m.marks[k] = newer(m.marks[k], b.marks[k]);
     const recs = new Map([...(a.records || []), ...(b.records || [])].map((r) => [r.t, r]));
@@ -2258,8 +2323,8 @@ function app(BIBLE) {
   }
   function load(m) {
     bibleDone = new Set(m.done || []); partial = m.partial || {}; partT = m.partT || {}; cut = m.cut || {}; gone = m.gone || {};
-    last = m.last || null; chals = m.chals || []; prof = m.prof || null; marks = m.marks || {}; got = m.got || {};
-    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, marks, got, records: m.records || [], timed: m.timed || {} };
+    last = m.last || null; chals = m.chals || []; prof = m.prof || null; marks = m.marks || {}; got = m.got || {}; days = m.days || {};
+    const all = { bibleDone: [...bibleDone], partial, partT, cut, gone, last, chals, prof, marks, got, days, records: m.records || [], timed: m.timed || {} };
     for (const k in all) store.set('tt.' + k, all[k]);
     // 지금 펼친 장을 다른 기기에서 더 많이 썼으면 거기서부터
     if (!timed && !finished && (partial[saveKey(bpos.b, bpos.c)] || []).length > idx + backed) openChapter(bpos.b, bpos.c);
